@@ -116,7 +116,7 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
 
   return (
     <>
-      <nav className="py-20 fixed left-0 top-0 z-50 hidden h-dvh w-16 flex-col items-center gap-1 border-r border-white/6 bg-light-black md:flex">
+      <nav className="py-20 fixed left-0 top-0 z-50 hidden h-dvh w-16 flex-col items-center gap-1 border-r border-white/6 bg-light-black md:flex print:hidden">
         <Link
           href="/dashboard"
           aria-label="DashClue home"
@@ -190,7 +190,7 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
 
       {/* MOBILE NAVIGATION */}
 
-      <nav className="order-last flex w-full shrink-0 items-center justify-around border-t border-white/6 bg-light-black px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+      <nav className="order-last flex w-full shrink-0 items-center justify-around border-t border-white/6 bg-light-black px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden print:hidden">
         <NavLink
           href="/dashboard"
           icon={HomeIcon}

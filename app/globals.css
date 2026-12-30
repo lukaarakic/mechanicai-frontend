@@ -230,6 +230,18 @@
   }
 }
 
+/* Printed pages: dark text on white paper, whatever the screen theme is. */
+@media print {
+  html,
+  body,
+  body * {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #111 !important;
+    border-color: #bbb !important;
+  }
+}
+
 /* NOTE: the @theme block above redefines some spacing steps as pixel values
    (e.g. h-10 = 10px, py-20 = 20px, not Tailwind's 40px/80px). New code that
    expects Tailwind's defaults should use steps not listed there (11, 12, 24…). */

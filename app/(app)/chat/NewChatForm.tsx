@@ -7,6 +7,7 @@ import createChatAction from "@/app/lib/actions/chat/create-chat";
 import { MESSAGE_MAX_LENGTH } from "@/app/lib/validations/chat-validation";
 import { Car } from "@/app/types/car";
 import { cn } from "@/app/lib/cn";
+import { PRO_MESSAGES_PER_MONTH } from "@/app/lib/site";
 import {
   clearPendingProblem,
   savePendingProblem,
@@ -87,8 +88,9 @@ const NewChatForm = ({
       {freeChatsRemaining === 0 ? (
         <div className="flex flex-col items-start gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5">
           <p className="text-sm text-white/50">
-            You&apos;ve used your free diagnostics for this month. Upgrade to
-            Pro for unlimited diagnostics, or come back next month.
+            You&apos;ve used your free diagnostics for this month. Get Pro for up
+            to {PRO_MESSAGES_PER_MONTH} messages a month, or come back next
+            month.
           </p>
           <ButtonLink href="/settings/subscription">Upgrade to Pro</ButtonLink>
         </div>

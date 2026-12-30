@@ -17,7 +17,7 @@ const MessageForm = ({
   onChange,
   isPending,
   serverError,
-  messagesRemaining,
+  remaining,
   question,
   onSend,
 }: {
@@ -25,7 +25,8 @@ const MessageForm = ({
   onChange: (value: string) => void;
   isPending: boolean;
   serverError?: SendMessageState["error"];
-  messagesRemaining: number | null;
+  // How many messages are left, if a limit is near.
+  remaining?: string;
   // Which question the user is answering; unset once they have a diagnosis.
   question?: number;
   onSend: (content: string) => void;
@@ -98,8 +99,7 @@ const MessageForm = ({
       <FormMessage error={serverError?.general} />
 
       <p className="text-center text-white/20 text-xs mt-3">
-        {messagesRemaining !== null &&
-          `${messagesRemaining} free ${messagesRemaining === 1 ? "message" : "messages"} left in this chat · `}
+        {remaining && `${remaining} · `}
         DashClue can make mistakes. Always consult a professional.
       </p>
     </div>

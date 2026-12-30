@@ -2,7 +2,7 @@ import DiagnosisCard from "@/app/components/chat/DiagnosisCard";
 import type { Diagnosis } from "@/app/types/chat";
 
 // Sample data rendered with the same card the chat uses for a real diagnosis.
-const SAMPLE: Diagnosis = {
+export const SAMPLE_DIAGNOSIS: Diagnosis = {
   summary: "Squealing from the front wheels when braking",
   vehicle: "2019 Volkswagen Golf 1.5 TSI",
   severity: "Moderate",
@@ -47,6 +47,6 @@ const SAMPLE: Diagnosis = {
   cost_note: "Prices vary by region.",
 };
 
-const SampleDiagnosis = () => <DiagnosisCard diagnosis={SAMPLE} />;
+const SampleDiagnosis = () => <DiagnosisCard diagnosis={SAMPLE_DIAGNOSIS} />;
 
 export default SampleDiagnosis;

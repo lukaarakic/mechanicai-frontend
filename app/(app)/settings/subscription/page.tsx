@@ -3,7 +3,14 @@ import SubscribeButton from "./SubscribeButton";
 import CancelButton from "./CancelButton";
 import Section from "@/app/components/ui/Section";
 import { buttonClassName } from "@/app/components/ui/Button";
-import { CONTACT_EMAIL } from "@/app/lib/site";
+import { FREE_FEATURES, PRO_FEATURES } from "@/app/content/offers";
+import { getUser } from "@/app/lib/get-user";
+import {
+  CONTACT_EMAIL,
+  PRO_MESSAGES_PER_MONTH,
+  PRO_PRICE,
+  REPORT_PRICE,
+} from "@/app/lib/site";
 import { cn } from "@/app/lib/cn";
 import { getSubscription } from "@/app/lib/actions/settings/subscription/get-subscription";
 
@@ -12,24 +19,7 @@ export const metadata: Metadata = {
   description: "Manage your DashClue plan and billing details.",
 };
 
-// Display price; keep in sync with the Paddle price (NEXT_PUBLIC_PADDLE_PRICE_ID).
-const PRO_PRICE = process.env.NEXT_PUBLIC_PRO_PRICE_LABEL ?? "$7";
-
-const FREE_FEATURES = [
-  "3 diagnostics per month",
-  "6 messages per diagnostic",
-  "1 vehicle",
-  "Standard AI model",
-  "No history access",
-];
-
-const PRO_FEATURES = [
-  "Unlimited diagnostics",
-  "Unlimited follow-up questions",
-  "Multiple vehicles",
-  "Our most capable AI model",
-  "Full diagnostic history",
-];
+const FREE_PLAN = [...FREE_FEATURES, "Standard AI model", "No history access"];
 
 const Check = ({ muted = false }: { muted?: boolean }) => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
@@ -44,7 +34,10 @@ const Check = ({ muted = false }: { muted?: boolean }) => (
 );
 
 const SubscriptionPage = async () => {
-  const subscription = await getSubscription();
+  const [subscription, user] = await Promise.all([
+    getSubscription(),
+    getUser(),
+  ]);
   const isPro = subscription.subscribed;
   const isPastDue = !isPro && subscription.status === "past_due";
   const isCancelling = subscription.cancel_at_period_end;
@@ -117,9 +110,13 @@ const SubscriptionPage = async () => {
                 </span>
               </div>
               <span className="self-start text-sm font-medium text-white sm:self-auto">
-                {PRO_PRICE} / month
+                {PRO_PRICE} / year
               </span>
             </div>
+            <p className="text-xs text-white/50">
+              {user.pro_messages_remaining ?? 0} of {PRO_MESSAGES_PER_MONTH}{" "}
+              messages left this month.
+            </p>
             {subscription.renews_at && (
               <p className="text-xs text-white/30">
                 {isCancelling
@@ -136,7 +133,7 @@ const SubscriptionPage = async () => {
         description={
           isPro
             ? "You're on the Pro plan."
-            : "Unlock unlimited diagnostics and more."
+            : `A Shop Report for every problem, and up to ${PRO_MESSAGES_PER_MONTH} messages a month. Only have one problem? Get a Shop Report for ${REPORT_PRICE} under its diagnosis.`
         }
       >
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -153,7 +150,7 @@ const SubscriptionPage = async () => {
               <p className="text-xs text-white/30">forever</p>
             </div>
             <ul className="flex flex-col gap-2">
-              {FREE_FEATURES.map((f) => (
+              {FREE_PLAN.map((f) => (
                 <li key={f} className="flex items-center gap-2">
                   <Check muted />
                   <span className="text-xs text-white/40">{f}</span>
@@ -191,7 +188,7 @@ const SubscriptionPage = async () => {
               <p className="mt-0.5 text-2xl font-semibold text-white">
                 {PRO_PRICE}
               </p>
-              <p className="text-xs text-white/30">per month</p>
+              <p className="text-xs text-white/30">per year</p>
             </div>
             <ul className="flex flex-col gap-2">
               {PRO_FEATURES.map((f) => (

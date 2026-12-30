@@ -62,7 +62,7 @@ const RemoveCarForm = ({ car }: { car: Car }) => {
       {confirmed && (
         <div className="flex flex-col gap-3 border-t border-white/[0.06] pt-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/50">
-            This also deletes every diagnostic for this car.
+            This also deletes every diagnostic and Shop Report for this car.
           </p>
           <div className="flex gap-2">
             <Button

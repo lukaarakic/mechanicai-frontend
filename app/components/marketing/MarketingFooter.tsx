@@ -13,7 +13,7 @@ const LINKS = [
 ];
 
 const MarketingFooter = () => (
-  <footer id="site-footer" className="border-t border-white/6">
+  <footer id="site-footer" className="border-t border-white/6 print:hidden">
     <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-start md:justify-between">
       <div className="max-w-sm">
         <div className="flex items-center gap-2">

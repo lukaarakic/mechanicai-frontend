@@ -10,11 +10,17 @@ import {
   useState,
   useTransition,
 } from "react";
-import { ChatMessagesProps, Message, SendMessageState } from "@/app/types/chat";
+import {
+  ChatMessagesProps,
+  ChatPlan,
+  Message,
+  SendMessageState,
+} from "@/app/types/chat";
 import { QUESTIONS_BEFORE_DIAGNOSIS } from "@/app/lib/validations/chat-validation";
 import Avatar from "@/app/components/ui/Avatar";
 import { ButtonLink } from "@/app/components/ui/Button";
 import DiagnosisCard from "@/app/components/chat/DiagnosisCard";
+import { PRO_MESSAGES_PER_MONTH, REPORT_FOLLOW_UPS } from "@/app/lib/site";
 
 // Links in AI replies open in a new tab and never pass referrer/rank.
 const markdownComponents: Components = {
@@ -29,6 +35,21 @@ const markdownComponents: Components = {
   ),
 };
 
+const plural = (n: number, noun: string) =>
+  `${n} ${noun}${n === 1 ? "" : "s"}`;
+
+const REMAINING: Record<ChatPlan, (n: number) => string> = {
+  free: (n) => `${plural(n, "free message")} left in this chat`,
+  report: (n) => `${plural(n, "follow-up question")} left with your Shop Report`,
+  pro: (n) => `${plural(n, "message")} left this month`,
+};
+
+const LIMIT_REACHED: Record<ChatPlan, string> = {
+  free: "You've used all free messages in this chat. A Shop Report or Pro lets you keep asking.",
+  report: `You've used the ${REPORT_FOLLOW_UPS} follow-up questions that come with your Shop Report.`,
+  pro: `You've used your ${PRO_MESSAGES_PER_MONTH} messages for this month. They reset on the 1st.`,
+};
+
 // The chat scrolls inside the app's <main>, not the window.
 const scrollToBottom = (el: HTMLElement | null, behavior: ScrollBehavior) => {
   const scroller = el?.closest("main");
@@ -38,6 +59,8 @@ const scrollToBottom = (el: HTMLElement | null, behavior: ScrollBehavior) => {
 const ChatMessages = ({
   messages,
   messagesRemaining,
+  plan = "free",
+  afterDiagnosis,
   user,
   sendMessage,
   footer,
@@ -131,8 +154,9 @@ const ChatMessages = ({
               </div>
 
               {message.diagnosis ? (
-                <div className="sm:ml-9">
+                <div className="flex flex-col gap-4 sm:ml-9">
                   <DiagnosisCard diagnosis={message.diagnosis} />
+                  {afterDiagnosis}
                 </div>
               ) : (
                 <div className="ml-9 rounded-2xl rounded-tl-sm border border-white/[0.06] bg-white/[0.03] px-4 py-4">
@@ -172,9 +196,11 @@ const ChatMessages = ({
       ) : limitReached ? (
         <div className="sticky bottom-0 mt-auto flex flex-col items-center gap-3 bg-black/80 pb-6 pt-4 text-center backdrop-blur-sm">
           <p className="text-sm text-white/50">
-            You&apos;ve used all free messages in this chat.
+            {LIMIT_REACHED[plan]}
           </p>
-          <ButtonLink href="/settings/subscription">Upgrade to Pro</ButtonLink>
+          {plan !== "pro" && (
+            <ButtonLink href="/settings/subscription">See plans</ButtonLink>
+          )}
         </div>
       ) : (
         <MessageForm
@@ -183,7 +209,11 @@ const ChatMessages = ({
           onSend={handleSend}
           isPending={isPending}
           serverError={serverError}
-          messagesRemaining={messagesRemaining}
+          remaining={
+            messagesRemaining === null
+              ? undefined
+              : REMAINING[plan](messagesRemaining)
+          }
           question={
             question <= QUESTIONS_BEFORE_DIAGNOSIS ? question : undefined
           }

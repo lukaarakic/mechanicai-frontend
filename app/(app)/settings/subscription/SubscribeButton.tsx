@@ -1,90 +1,31 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import Button from "@/app/components/ui/Button";
 import FormMessage from "@/app/components/ui/FormMessage";
-import { subscribeAction } from "@/app/lib/actions/settings/subscription/subscribe";
 import { getSubscription } from "@/app/lib/actions/settings/subscription/get-subscription";
-import { Environments, initializePaddle, Paddle } from "@paddle/paddle-js";
-import { CONTACT_EMAIL } from "@/app/lib/site";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { subscribeAction } from "@/app/lib/actions/settings/subscription/subscribe";
+import { CONTACT_EMAIL, PRO_PRICE } from "@/app/lib/site";
+import { usePaddle } from "@/app/lib/use-paddle";
 
-const PADDLE_TOKEN = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN;
-const PRICE_ID = process.env.NEXT_PUBLIC_PADDLE_PRICE_ID;
-const PADDLE_ENV: Environments =
-  process.env.NEXT_PUBLIC_PADDLE_ENV === "production"
-    ? "production"
-    : "sandbox";
-
-// Paddle confirms the purchase to our API by webhook, which can lag a few
-// seconds behind the checkout closing.
-const POLL_INTERVAL_MS = 2000;
-const POLL_ATTEMPTS = 10;
+// Not the old NEXT_PUBLIC_PADDLE_PRICE_ID, which is the monthly price: until
+// this one is set, checkout stays off instead of charging the wrong amount.
+const PRICE_ID = process.env.NEXT_PUBLIC_PADDLE_YEARLY_PRICE_ID;
 
 const SubscribeButton = () => {
-  const [paddle, setPaddle] = useState<Paddle>();
-  const [error, setError] = useState<string | null>(
-    PADDLE_TOKEN && PRICE_ID ? null : "Checkout is not available right now.",
-  );
-  const [activating, setActivating] = useState(false);
-  // Paid, but the webhook hasn't reached our API yet.
-  const [delayed, setDelayed] = useState(false);
-  const [isPending, startTransition] = useTransition();
   const router = useRouter();
-  const cancelled = useRef(false);
-  const paddleRef = useRef<Paddle>(undefined);
-
-  useEffect(() => {
-    cancelled.current = false;
-    const token = PADDLE_TOKEN;
-    if (!token || !PRICE_ID) return;
-
-    const waitForActivation = async () => {
-      setActivating(true);
-      for (let i = 0; i < POLL_ATTEMPTS && !cancelled.current; i++) {
-        await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
-        try {
-          if ((await getSubscription()).subscribed) {
-            router.refresh();
-            return;
-          }
-        } catch {
-          // Keep polling.
-        }
-      }
-      if (!cancelled.current) setDelayed(true);
-    };
-
-    initializePaddle({
-      environment: PADDLE_ENV,
-      token,
-      eventCallback: (event) => {
-        if (event.name === "checkout.completed") {
-          paddleRef.current?.Checkout.close();
-          void waitForActivation();
-        }
-      },
-    })
-      .then((instance) => {
-        paddleRef.current = instance;
-        setPaddle(instance);
-      })
-      .catch(() =>
-        setError("Checkout failed to load. Please refresh the page."),
-      );
-
-    return () => {
-      cancelled.current = true;
-    };
-  }, [router]);
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+  const { ready, open, loadError, activating, delayed } = usePaddle({
+    isActive: async () => (await getSubscription()).subscribed,
+    onActive: () => router.refresh(),
+  });
 
   const handleClick = () => {
     setError(null);
     startTransition(async () => {
-      if (!paddle || !PRICE_ID) {
-        setError("Checkout is still loading. Please try again.");
-        return;
-      }
+      if (!PRICE_ID) return;
 
       const result = await subscribeAction();
       if (result.error !== null) {
@@ -92,7 +33,7 @@ const SubscribeButton = () => {
         return;
       }
 
-      paddle.Checkout.open({
+      open({
         customer: { id: result.customerId },
         items: [{ priceId: PRICE_ID, quantity: 1 }],
       });
@@ -104,8 +45,8 @@ const SubscribeButton = () => {
     return (
       <p role="status" className="text-sm text-white/70">
         Thanks, your payment went through. Pro is taking longer than usual to
-        switch on. Refresh this page in a few minutes, and if it still says Free,
-        write to {CONTACT_EMAIL}.
+        switch on. Refresh this page in a few minutes, and if it still says
+        Free, write to {CONTACT_EMAIL}.
       </p>
     );
   }
@@ -114,16 +55,22 @@ const SubscribeButton = () => {
     <div className="flex flex-col gap-2">
       <Button
         onClick={handleClick}
-        disabled={!paddle || isPending || activating}
+        disabled={!ready || !PRICE_ID || isPending || activating}
         className="w-full"
       >
         {activating
           ? "Activating your plan..."
           : isPending
             ? "Opening checkout..."
-            : "Upgrade to Pro →"}
+            : `Get Pro for ${PRO_PRICE} a year →`}
       </Button>
-      <FormMessage error={error} />
+      <FormMessage
+        error={
+          error ??
+          loadError ??
+          (PRICE_ID ? null : "Checkout is not available right now.")
+        }
+      />
     </div>
   );
 };

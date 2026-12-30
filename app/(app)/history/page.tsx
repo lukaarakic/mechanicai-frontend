@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import LockedHistory from "@/app/components/history/LockedHistory";
 import PaginatedHistory from "@/app/components/history/PaginatedHistory";
 import { getChats } from "@/app/lib/actions/chat/get-chats";
+import ShopReportList from "@/app/components/report/ShopReportList";
+import { getShopReports } from "@/app/lib/shop-report";
 import { getUser } from "@/app/lib/get-user";
 
 export const metadata: Metadata = {
@@ -11,7 +13,9 @@ export const metadata: Metadata = {
 
 const History = async () => {
   const { subscribed } = await getUser();
-  const chats = subscribed ? await getChats() : [];
+  const [chats, reports] = subscribed
+    ? [await getChats(), []]
+    : [[], await getShopReports()];
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8">
@@ -33,7 +37,10 @@ const History = async () => {
       {subscribed ? (
         <PaginatedHistory initialChats={chats} />
       ) : (
-        <LockedHistory />
+        <>
+          {reports.length > 0 && <ShopReportList reports={reports} />}
+          <LockedHistory />
+        </>
       )}
     </div>
   );

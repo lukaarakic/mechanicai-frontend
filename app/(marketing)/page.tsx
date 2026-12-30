@@ -18,7 +18,18 @@ import ProblemGrid from "../components/landing/ProblemGrid";
 import MobileStickyCta from "../components/landing/MobileStickyCta";
 import StartLink from "../components/marketing/StartLink";
 import JsonLd, { faqPage } from "../components/marketing/JsonLd";
-import { CONTACT_EMAIL, PRO_PRICE, SITE_URL } from "../lib/site";
+import { ButtonLink } from "../components/ui/Button";
+import { OFFERS } from "../content/offers";
+import { registerHref } from "../lib/signup-path";
+import {
+  CONTACT_EMAIL,
+  PRO_MESSAGES_PER_MONTH,
+  PRO_PRICE,
+  REPORT_DAYS,
+  REPORT_FOLLOW_UPS,
+  REPORT_PRICE,
+  SITE_URL,
+} from "../lib/site";
 
 const DESCRIPTION =
   "Describe your car problem, answer a few quick questions, and see what's likely wrong, how serious it is, and what it should cost to fix. Free to start.";
@@ -76,35 +87,6 @@ const ANSWERS = [
   },
 ];
 
-const PLANS = [
-  {
-    name: "Free",
-    tagline: "For the occasional problem.",
-    price: "$0",
-    features: [
-      { text: "3 diagnostics per month", included: true },
-      { text: "6 messages per diagnostic", included: true },
-      { text: "1 car", included: true },
-      { text: "Standard AI model", included: true },
-      { text: "History of past diagnostics", included: false },
-    ],
-    highlighted: false,
-  },
-  {
-    name: "Pro",
-    tagline: "For drivers who want answers anytime.",
-    price: PRO_PRICE,
-    features: [
-      { text: "Unlimited diagnostics", included: true },
-      { text: "Unlimited follow-up questions", included: true },
-      { text: "Multiple cars", included: true },
-      { text: "Our most capable AI model", included: true },
-      { text: "History of past diagnostics", included: true },
-    ],
-    highlighted: true,
-  },
-];
-
 const FAQ = [
   {
     q: "Is it really free?",
@@ -123,12 +105,16 @@ const FAQ = [
     a: "Most passenger cars. You add the make, model, year, engine size and power once, and every diagnosis is tailored to it.",
   },
   {
+    q: "What is a Shop Report?",
+    a: `A page to take to the repair shop, written from your diagnosis. It checks the shop's quote line by line, lists what to ask before you say yes, and gives you up to ${REPORT_FOLLOW_UPS} follow-up questions for ${REPORT_DAYS} days. It costs ${REPORT_PRICE} once, for one problem.`,
+  },
+  {
     q: "What does Pro add?",
-    a: `Unlimited diagnostics and follow-up questions, multiple cars, your full diagnostic history and our most capable AI model, for ${PRO_PRICE} a month.`,
+    a: `A Shop Report for every problem, up to ${PRO_MESSAGES_PER_MONTH} messages a month, several cars, your full diagnostic history and our most capable AI model, for ${PRO_PRICE} a year.`,
   },
   {
     q: "Can I cancel anytime?",
-    a: "Yes, in Settings. You keep Pro until the end of the month you paid for, and your first payment comes with a 14-day refund.",
+    a: "Yes, in Settings. You keep Pro until the end of the year you paid for. You can get a full refund within 14 days of your first Pro payment or of buying a Shop Report.",
   },
   {
     q: "What happens to my data?",
@@ -148,15 +134,12 @@ const appJsonLd = {
   operatingSystem: "Web",
   url: SITE_URL,
   description: DESCRIPTION,
-  offers: [
-    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-    {
-      "@type": "Offer",
-      name: "Pro",
-      price: PRO_PRICE.replace(/[^0-9.]/g, ""),
-      priceCurrency: "USD",
-    },
-  ],
+  offers: OFFERS.map(({ name, price }) => ({
+    "@type": "Offer",
+    name,
+    price: price.replace(/[^0-9.]/g, ""),
+    priceCurrency: "USD",
+  })),
 };
 
 // Tells search engines and AI assistants who is behind the site.
@@ -305,10 +288,10 @@ const Landing = () => (
         Simple and transparent.
       </h2>
       <p className="mt-3 text-white/70">
-        Start for free and upgrade anytime if you need more.
+        The diagnosis is free. Pay only if you want help at the repair shop.
       </p>
-      <div className="mt-12 grid gap-4 md:grid-cols-2">
-        {PLANS.map((plan) => (
+      <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        {OFFERS.map((plan) => (
           <div
             key={plan.name}
             className={
@@ -328,7 +311,7 @@ const Landing = () => (
               {plan.price}
               <span className="text-base font-normal text-white/50">
                 {" "}
-                / month
+                {plan.period}
               </span>
             </p>
             <ul className="mt-6 flex flex-col gap-2.5">
@@ -351,18 +334,30 @@ const Landing = () => (
                 </li>
               ))}
             </ul>
-            <StartLink className="mt-8 w-full">
-              Start free diagnosis
-            </StartLink>
-            {plan.highlighted && (
+            {plan.name === "Pro" ? (
+              <ButtonLink href={registerHref("/")} className="mt-8 w-full">
+                {plan.cta}
+              </ButtonLink>
+            ) : (
+              <StartLink className="mt-8 w-full">{plan.cta}</StartLink>
+            )}
+            {plan.name === "Shop Report" && (
               <p className="mt-3 text-center text-xs text-white/50">
-                Start free, upgrade anytime. 14-day refund on your first
-                payment.
+                <Link
+                  href="/sample-report"
+                  className="underline underline-offset-2 hover:text-white"
+                >
+                  See a sample report
+                </Link>
               </p>
             )}
           </div>
         ))}
       </div>
+      <p className="mt-6 text-sm text-white/60">
+        Full refund within 14 days of your first Pro payment or of buying a Shop
+        Report.
+      </p>
     </section>
 
     {/* FAQ */}
