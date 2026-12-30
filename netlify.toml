@@ -1,0 +1,8 @@
+# Used only when the site is hosted on Netlify. Vercel ignores this file.
+# Secrets and other settings from .env.example go in Netlify's own settings.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

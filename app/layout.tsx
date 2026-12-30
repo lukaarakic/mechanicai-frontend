@@ -47,7 +47,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
         {children}
-        <SiteAnalytics />
+        {process.env.ON_VERCEL && <SiteAnalytics />}
       </body>
     </html>
   );

@@ -60,8 +60,11 @@ async function clientIpHeaders(): Promise<Record<string, string>> {
   if (!secret) return {};
 
   const h = await headers();
-  const ip =
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip");
+  // Netlify sets its own header, and only there can it be trusted: on any other
+  // host a visitor could send it themselves to get around the rate limits.
+  const ip = process.env.ON_NETLIFY
+    ? h.get("x-nf-client-connection-ip")
+    : h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip");
   return ip ? { "X-Client-IP": ip, "X-Internal-Secret": secret } : {};
 }
 

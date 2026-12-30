@@ -36,7 +36,7 @@ DashClue lets users describe a car problem in plain language and receive a struc
 
 ```
 Browser
-  ├── Next.js (Vercel)
+  ├── Next.js (Vercel or Netlify)
   |     ├── Server Actions (auth, onboarding, chat, subscription mutations)
   |     ├── RSC (history, settings pages — data fetched server-side)
   |     └── Paddle.js overlay (subscription checkout)
