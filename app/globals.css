@@ -223,16 +223,6 @@
     text-decoration-thickness: 2px;
   }
 
-  @media (max-width: 48rem), (pointer: coarse) {
-    :is(.markdown, .legal) a {
-      display: inline-block;
-      min-width: 44px;
-      max-width: 100%;
-      min-height: 44px;
-      padding-block: 0.75rem;
-    }
-  }
-
   :is(.markdown, .legal) pre {
     white-space: pre-wrap;
   }

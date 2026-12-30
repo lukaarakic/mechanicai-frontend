@@ -35,7 +35,7 @@ const PROBLEMS = [
   { label: "Something else", icon: CircleQuestionMark },
 ];
 
-// Each tile starts a diagnosis with the area pre-filled after signup.
+// Each area starts a diagnosis with the problem pre-filled after signup.
 const ProblemGrid = () => {
   const router = useRouter();
 
@@ -49,22 +49,22 @@ const ProblemGrid = () => {
   };
 
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-x-4 border-y-2 border-ink sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
       {PROBLEMS.map(({ label, icon: Icon }) => (
-        <li key={label}>
+        <li
+          key={label}
+          className="border-b border-rule last:col-span-full last:border-b-0"
+        >
           <button
             type="button"
             onClick={() => start(label)}
-            className="group flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.02] px-4 py-4 text-left text-sm text-white/80 transition-colors hover:border-white/20 hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-1 py-2 text-left text-sm font-semibold transition-colors duration-150 hover:text-accent sm:text-base"
           >
-            <span className="flex items-center gap-3">
-              <Icon className="h-5 w-5 text-white/60" aria-hidden />
+            <span className="flex items-center gap-2 max-[22rem]:gap-1 sm:gap-3">
+              <Icon className="size-5 shrink-0 text-ink-muted" aria-hidden />
               {label}
             </span>
-            <ArrowRight
-              className="h-4 w-4 text-white/30 transition-transform group-hover:translate-x-0.5 group-hover:text-white/70"
-              aria-hidden
-            />
+            <ArrowRight className="size-4 shrink-0 text-accent" aria-hidden />
           </button>
         </li>
       ))}

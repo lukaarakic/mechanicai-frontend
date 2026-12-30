@@ -2,12 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, useTransition } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import { savePendingProblem } from "@/app/lib/pending-problem";
 import {
   MESSAGE_MAX_LENGTH,
   MessageContentSchema,
 } from "@/app/lib/validations/chat-validation";
+import Button from "../ui/Button";
 import FormMessage from "../ui/FormMessage";
 import { cn } from "@/app/lib/cn";
 
@@ -50,13 +51,13 @@ const ProblemInput = ({
   };
 
   return (
-    <div className={className}>
+    <div className={cn("min-w-0 rounded-sm bg-paper p-4 text-ink", className)}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           submit();
         }}
-        className="relative"
+        className="flex flex-col"
       >
         <label htmlFor={id} className="sr-only">
           What&apos;s wrong with your car?
@@ -78,23 +79,24 @@ const ProblemInput = ({
               submit();
             }
           }}
-          placeholder="What's wrong with your car?"
+          placeholder="Describe your car problem…"
           aria-describedby={error ? `${id}-error` : undefined}
-          className="block w-full resize-none rounded-2xl border border-white/15 bg-white/[0.04] py-4 pr-16 pl-4 text-base text-white shadow-2xl shadow-black/40 outline-none transition-colors placeholder:text-white/40 focus:border-white/30 focus:bg-white/[0.07]"
+          className="form-control min-h-28 resize-none rounded-b-none border-ink p-4 focus-visible:-outline-offset-3"
         />
-        <button
+        <Button
           type="submit"
           disabled={isPending}
           aria-label="Diagnose my car"
-          className="absolute top-1/2 right-3 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl bg-white text-black transition-transform hover:bg-white/90 active:scale-95 disabled:opacity-50"
+          className="min-h-14 w-full rounded-t-none text-base"
         >
-          <ArrowRight className="h-5 w-5" aria-hidden />
-        </button>
+          Diagnose my car
+          <ArrowRight className="size-5 shrink-0" aria-hidden />
+        </Button>
       </form>
 
-      <FormMessage id={`${id}-error`} error={error} />
+      <FormMessage id={`${id}-error`} error={error} className="mt-2" />
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         {EXAMPLES.map((example) => (
           <button
             key={example}
@@ -104,20 +106,18 @@ const ProblemInput = ({
               setError(null);
               textareaRef.current?.focus();
             }}
-            className={cn(
-              "min-h-9 cursor-pointer rounded-full border border-white/10 bg-white/[0.04] px-3 text-sm text-white/70 transition-colors",
-              "hover:border-white/25 hover:text-white",
-            )}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-sm border border-rule bg-surface px-2 text-left text-[0.8125rem] font-medium transition-colors duration-150 hover:border-accent hover:text-accent sm:text-sm"
           >
+            <Plus className="size-4 shrink-0 text-accent" aria-hidden />
             {example}
           </button>
         ))}
       </div>
 
-      <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/60">
+      <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
         {["Free", "No card needed", "Answer in about 2 minutes"].map((item) => (
           <span key={item} className="inline-flex items-center gap-1.5">
-            <Check className="h-4 w-4 text-emerald-400" aria-hidden />
+            <Check className="size-4 shrink-0 text-ink" aria-hidden />
             {item}
           </span>
         ))}

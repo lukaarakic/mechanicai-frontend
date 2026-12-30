@@ -1,5 +1,5 @@
 import Link from "next/link";
-import WhiteLogo from "@/app/assets/logo-white.svg";
+import LogoDark from "@/app/assets/logo-dark.svg";
 import { CONTACT_EMAIL } from "@/app/lib/site";
 
 const LINKS = [
@@ -12,18 +12,21 @@ const LINKS = [
   { href: "/cookie-policy", label: "Cookies" },
 ];
 
+const linkClassName =
+  "flex min-h-11 items-center border-t border-rule transition-colors duration-150 hover:text-accent";
+
 const MarketingFooter = () => (
-  <footer id="site-footer" className="border-t border-white/6">
-    <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-start md:justify-between">
-      <div className="max-w-sm">
-        <div className="flex items-center gap-2">
-          <WhiteLogo className="h-6 w-6" aria-hidden />
-          <span className="text-sm font-semibold text-white">DashClue</span>
+  <footer id="site-footer" className="border-t border-ink bg-surface text-ink">
+    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-2 md:gap-12 md:py-12">
+      <div className="max-w-md">
+        <div className="flex items-center gap-2 font-display text-3xl uppercase">
+          <LogoDark className="size-9" aria-hidden />
+          DashClue
         </div>
-        <p className="mt-2 text-sm text-white/60">
+        <p className="mt-3 font-medium">
           Your AI mechanic, on call 24/7.
         </p>
-        <p className="mt-4 text-xs leading-relaxed text-white/50">
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           DashClue gives guidance, not a professional inspection. If your
           brakes, steering or a warning light feel unsafe, stop driving and
           contact a mechanic.
@@ -32,28 +35,23 @@ const MarketingFooter = () => (
 
       <nav
         aria-label="Footer"
-        className="flex flex-wrap gap-x-6 gap-y-3 text-sm"
+        className="grid grid-cols-2 gap-x-4 self-start text-sm font-medium"
       >
         {LINKS.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="text-white/60 transition-colors hover:text-white"
-          >
+          <Link key={link.href} href={link.href} className={linkClassName}>
             {link.label}
           </Link>
         ))}
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className="text-white/60 transition-colors hover:text-white"
-        >
+        <a href={`mailto:${CONTACT_EMAIL}`} className={linkClassName}>
           Contact
         </a>
       </nav>
     </div>
-    <p className="mx-auto max-w-6xl px-4 pb-8 text-xs text-white/40 sm:px-6">
-      © {new Date().getFullYear()} DashClue. All rights reserved.
-    </p>
+    <div className="border-t border-rule bg-paper">
+      <p className="mx-auto max-w-6xl px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-sm text-ink-muted sm:px-6">
+        © {new Date().getFullYear()} DashClue. All rights reserved.
+      </p>
+    </div>
   </footer>
 );
 
