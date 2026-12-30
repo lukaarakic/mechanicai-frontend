@@ -47,11 +47,16 @@ DashClue is an AI-powered vehicle diagnostics SaaS. Users describe a car problem
 
 ### Settings — Subscription
 - View current plan (Free vs. Pro)
-- Upgrade to Pro ($7/month) via Paddle.js checkout overlay
+- Upgrade to Pro ($39/year) via Paddle.js checkout overlay
 - Cancel subscription with confirmation prompt
 - Shows next billing date for active Pro subscribers
 - Free tier limits: 3 diagnostics/month, 1 vehicle, basic AI model, no history
-- Pro tier: unlimited diagnostics, multiple vehicles, GPT-5 model, full history, priority support
+- Pro tier: a Shop Report for every problem, up to 300 messages a month, multiple vehicles, GPT-5 model, full history, priority support
+
+### Shop Report ($9 once, for one diagnosed problem)
+- Checks the shop's quote, lists questions to ask, and can be printed or shared by link
+- Opens 30 days of follow-up questions (up to 100) in that chat
+- Offered under every diagnosis; severity and safety advice stay free
 
 ### Navigation
 - Desktop: fixed left sidebar with home, history, new chat, settings, and user profile popover
@@ -199,5 +204,5 @@ type DiagnosticCategory =
 ```env
 API_URL=http://localhost:3001            # Backend Rails API URL
 NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=...     # Paddle checkout token
-NEXT_PUBLIC_PADDLE_PRICE_ID=...         # Paddle price ID for Pro plan
+NEXT_PUBLIC_PADDLE_YEARLY_PRICE_ID=...  # Paddle price ID for Pro plan
 ```

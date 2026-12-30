@@ -16,7 +16,7 @@ const linkClassName =
   "flex min-h-12 items-center border-t border-rule transition-colors hover:bg-ink hover:text-paper";
 
 const MarketingFooter = () => (
-  <footer id="site-footer" className="section-rule bg-paper text-ink">
+  <footer id="site-footer" className="section-rule bg-paper text-ink print:hidden">
     <div className="grid gap-8 px-[clamp(1.25rem,3vw,3.5rem)] py-12 md:grid-cols-2 md:py-16">
       <div className="max-w-md">
         <div className="flex items-center gap-2.5 text-[1.6rem] font-extrabold tracking-[-0.05em]">

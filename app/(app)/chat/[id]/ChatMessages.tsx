@@ -1,6 +1,5 @@
 "use client";
 
-import { PRO_PRICE } from "@/app/lib/site";
 import Markdown, { Components } from "react-markdown";
 import MessageForm from "./MessageForm";
 import { Clock3 } from "lucide-react";
@@ -11,11 +10,17 @@ import {
   useState,
   useTransition,
 } from "react";
-import { ChatMessagesProps, Message, SendMessageState } from "@/app/types/chat";
+import {
+  ChatMessagesProps,
+  ChatPlan,
+  Message,
+  SendMessageState,
+} from "@/app/types/chat";
 import { QUESTIONS_BEFORE_DIAGNOSIS } from "@/app/lib/validations/chat-validation";
 import { cn } from "@/app/lib/cn";
 import { ButtonLink } from "@/app/components/ui/Button";
 import DiagnosisCard from "@/app/components/chat/DiagnosisCard";
+import { PRO_MESSAGES_PER_MONTH, REPORT_FOLLOW_UPS } from "@/app/lib/site";
 
 // Links in AI replies open in a new tab and never pass referrer/rank.
 const markdownComponents: Components = {
@@ -30,6 +35,21 @@ const markdownComponents: Components = {
   ),
 };
 
+const plural = (n: number, noun: string) =>
+  `${n} ${noun}${n === 1 ? "" : "s"}`;
+
+const REMAINING: Record<ChatPlan, (n: number) => string> = {
+  free: (n) => `${plural(n, "free message")} left in this chat`,
+  report: (n) => `${plural(n, "follow-up question")} left with your Shop Report`,
+  pro: (n) => `${plural(n, "message")} left this month`,
+};
+
+const LIMIT_REACHED: Record<ChatPlan, string> = {
+  free: "You've used all free messages in this chat. A Shop Report or Pro lets you keep asking.",
+  report: `You've used the ${REPORT_FOLLOW_UPS} follow-up questions that come with your Shop Report.`,
+  pro: `You've used your ${PRO_MESSAGES_PER_MONTH} messages for this month. They reset on the 1st.`,
+};
+
 // The chat scrolls inside the app's <main>, not the window.
 const scrollToBottom = (el: HTMLElement | null, behavior: ScrollBehavior) => {
   const scroller = el?.closest("main");
@@ -39,6 +59,8 @@ const scrollToBottom = (el: HTMLElement | null, behavior: ScrollBehavior) => {
 const ChatMessages = ({
   messages,
   messagesRemaining,
+  plan = "free",
+  afterDiagnosis,
   sendMessage,
   footer,
 }: ChatMessagesProps) => {
@@ -127,7 +149,10 @@ const ChatMessages = ({
               {message.role === "user" ? "You" : "DashClue"}
             </span>
             {message.diagnosis ? (
-              <DiagnosisCard diagnosis={message.diagnosis} />
+              <div className="flex flex-col gap-6">
+                <DiagnosisCard diagnosis={message.diagnosis} />
+                {afterDiagnosis}
+              </div>
             ) : (
               <div
                 className={cn(
@@ -166,17 +191,14 @@ const ChatMessages = ({
         footer
       ) : limitReached ? (
         <div className="section-rule sticky bottom-0 mt-auto flex flex-col gap-3 bg-paper py-4 sm:flex-row sm:items-center sm:justify-between sm:py-5">
-          <div>
-            <p className="text-lg leading-tight font-bold tracking-tight">
-              You&apos;ve used all free messages in this chat.
-            </p>
-            <p className="mt-1 text-base text-ink-muted">
-              Keep asking questions with Pro for {PRO_PRICE} a month.
-            </p>
-          </div>
-          <ButtonLink href="/settings/subscription" className="shrink-0">
-            Upgrade to Pro
-          </ButtonLink>
+          <p className="text-lg leading-tight font-bold tracking-tight">
+            {LIMIT_REACHED[plan]}
+          </p>
+          {plan !== "pro" && (
+            <ButtonLink href="/settings/subscription" className="shrink-0">
+              See plans
+            </ButtonLink>
+          )}
         </div>
       ) : (
         <MessageForm
@@ -185,7 +207,11 @@ const ChatMessages = ({
           onSend={handleSend}
           isPending={isPending}
           serverError={serverError}
-          messagesRemaining={messagesRemaining}
+          remaining={
+            messagesRemaining === null
+              ? undefined
+              : REMAINING[plan](messagesRemaining)
+          }
           question={
             question <= QUESTIONS_BEFORE_DIAGNOSIS ? question : undefined
           }

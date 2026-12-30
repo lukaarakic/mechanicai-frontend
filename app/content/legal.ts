@@ -1,6 +1,6 @@
 // Legal texts for the public pages. Have them reviewed before launch, and
 // update LEGAL_UPDATED whenever the wording changes.
-export const LEGAL_UPDATED = "October 2, 2026";
+export const LEGAL_UPDATED = "December 30, 2026";
 
 const OWNER = "Luka Rakić, doing business as DashClue";
 const EMAIL = "[dashclue.contact@gmail.com](mailto:dashclue.contact@gmail.com)";
@@ -14,7 +14,7 @@ You must be at least 18 years old. You agree to use the Services only for lawful
 
 ## 2. What DashClue does
 
-DashClue uses artificial intelligence to suggest likely causes of car problems, how serious they may be, whether you could fix them yourself, and what repairs may cost. Answers are generated automatically from what you tell us and **may be wrong or incomplete**. Cost figures are rough estimates in US dollars and vary by region and repair shop.
+DashClue uses artificial intelligence to suggest likely causes of car problems, how serious they may be, whether you could fix them yourself, and what repairs may cost. Answers are generated automatically from what you tell us and **may be wrong or incomplete**. This includes Shop Reports, which compare a quote you give us with typical prices. They are not a statement about any particular repair shop. Cost figures are rough estimates in US dollars and vary by region and repair shop.
 
 **DashClue is not a mechanic and does not inspect your vehicle.** It is not a substitute for a professional inspection or repair.
 
@@ -29,15 +29,16 @@ You are responsible for keeping your login details secret and for everything don
 ## 5. Plans and limits
 
 - **Free:** a limited number of diagnostics per month, messages per diagnostic and vehicles, as shown in the app.
-- **Pro:** a paid monthly subscription with higher or no limits, as shown on the pricing page.
+- **Shop Report:** a one-time purchase for one diagnosed problem. For 30 days after you buy it, you can write and update the report and ask follow-up questions, up to the limits shown before you pay. After that you can still read the report until you delete it, its car or your account.
+- **Pro:** a paid yearly subscription that includes Shop Reports and higher limits, including a monthly message limit, as shown on the pricing page.
 
-We may change what each plan includes. If a change reduces what you pay for, we will tell you in advance and it will apply from your next billing period.
+We may change what each plan includes. If a change reduces what you pay for, we will tell you in advance and it will apply from your next billing period. A Shop Report you already bought keeps what it came with.
 
 ## 6. Payments and Paddle
 
 Our order process is handled by our online reseller **Paddle.com**, which is the Merchant of Record for all orders. Paddle provides customer service for billing questions and handles returns. Paddle's [Buyer Terms](https://www.paddle.com/legal/buyer-terms) also apply to your purchase.
 
-Pro renews automatically every month until you cancel. Prices are shown before you pay and may include taxes depending on your location. If we change the price, we will tell you before it applies to your next renewal.
+A Shop Report is paid once and does not renew. Pro renews automatically every year until you cancel. Prices are shown before you pay and may include taxes depending on your location. If we change the price, we will tell you before it applies to your next renewal.
 
 ## 7. Cancelling and refunds
 
@@ -45,7 +46,7 @@ You can cancel any time in **Settings → Subscription**. You keep Pro until the
 
 ## 8. Your content
 
-You keep ownership of what you type into DashClue, such as symptoms and questions. You give us permission to process it to provide the Services, including sending it to our AI provider to generate answers. Do not submit anything illegal, harmful, or other people's personal information.
+You keep ownership of what you type into DashClue, such as symptoms, questions and quotes. You give us permission to process it to provide the Services, including sending it to our AI provider to generate answers. If you turn on sharing for a Shop Report, anyone with its link can read it until you turn sharing off. Do not submit anything illegal, harmful, or other people's personal information.
 
 ## 9. Acceptable use
 
@@ -94,21 +95,22 @@ This Privacy Policy explains how ${OWNER} ("we", "us", "our") collects and uses 
 - Profile: first name, last name and a generated avatar
 - Vehicles: make, model, year, engine size and power
 - Diagnostics: the problems you describe, your answers and the AI's replies
+- Shop Reports: the repair quote you enter and the report written from it. A report is only visible to you unless you share its link.
 - Messages you send us by email
 
 **Collected automatically:**
 - IP address, browser type and request logs, used for security and rate limiting
-- When you sign up, which DashClue page you came from, and when you first open checkout, so we can see what works and improve it
+- When you sign up, which DashClue page you came from, and when you first see a paid offer, open checkout and buy a Shop Report, so we can see what works and improve it
 - A login cookie that keeps you signed in (see our [Cookie Policy](/cookie-policy))
 
-**From Paddle:** your subscription status, plan and billing dates. Paddle does not share your full card details with us.
+**From Paddle:** your purchases, subscription status, plan and billing dates. Paddle does not share your full card details with us.
 
 ## 2. Why we use it
 
 | Purpose | Legal basis |
 | --- | --- |
 | Create your account and provide diagnoses | Performance of our contract with you |
-| Process subscriptions and payments | Performance of contract |
+| Process purchases and subscriptions | Performance of contract |
 | Send account emails (verification, password reset) | Performance of contract |
 | Prevent abuse, fraud and attacks | Legitimate interests |
 | See which pages bring signups and where people get stuck | Legitimate interests |
@@ -122,8 +124,8 @@ We share data only with service providers who help us run DashClue, under contra
 
 | Provider | What they do | Data involved |
 | --- | --- | --- |
-| OpenAI | Generates diagnoses | Your car details and the messages in a diagnostic chat |
-| Paddle | Payments, invoices and tax (Merchant of Record) | Email, billing details, subscription |
+| OpenAI | Generates diagnoses | Your car details, the messages in a diagnostic chat and a repair quote you enter |
+| Paddle | Payments, invoices and tax (Merchant of Record) | Email, billing details, purchases |
 | Resend | Sends account emails | Email address |
 | Cloud hosting providers | Run our website, app and database | All data we store |
 | DiceBear | Generates avatar images | Your IP address and a random seed when your avatar loads |
@@ -138,9 +140,9 @@ Some providers process data outside Serbia and the European Economic Area, inclu
 
 ## 5. How long we keep it
 
-- **Account, vehicles and diagnostics:** until you delete them or close your account.
+- **Account, vehicles, diagnostics and Shop Reports:** until you delete them or close your account.
 - **Questions answered without an account:** your car details and answers are deleted after about 7 days, unless you sign up.
-- **When you close your account:** your vehicles, diagnostics, name and avatar are deleted immediately. We keep your email address and a closed-account record so billing records stay linked to an owner.
+- **When you close your account:** your vehicles, diagnostics, Shop Reports, name and avatar are deleted immediately. We keep your email address and a closed-account record so billing records stay linked to an owner.
 - **Billing records:** as long as tax and accounting laws require; Paddle keeps its own records as Merchant of Record.
 - **Server logs:** up to 30 days.
 
@@ -164,19 +166,23 @@ If we change this policy in a significant way, we will tell you by email or in t
 `;
 
 export const REFUND = `
-We want DashClue Pro to be worth it. If it isn't, here is how refunds work.
+We want what you pay for to be worth it. If it isn't, here is how refunds work.
 
 ## Payments are handled by Paddle
 
 Our order process is conducted by our online reseller **Paddle.com**, the Merchant of Record for all orders. Paddle processes refund requests on our behalf.
 
-## 14-day refund on your first payment
+## 14-day refund on a Shop Report
+
+If you are not happy with a Shop Report, you can ask for a full refund within **14 days of buying it**. No questions asked. After a refund, updates and follow-up questions for that report stop.
+
+## 14-day refund on your first Pro payment
 
 If you are not happy with Pro, you can ask for a full refund within **14 days of your first payment**. No questions asked.
 
-## Renewals
+## Pro renewals
 
-You can cancel any time in **Settings → Subscription**, and you will not be charged again. You keep Pro until the end of the month you paid for. We do not give partial refunds for unused time in a renewal period, except where the law requires it.
+You can cancel any time in **Settings → Subscription**, and you will not be charged again. You keep Pro until the end of the year you paid for. We do not give partial refunds for unused time in a renewal period, except where the law requires it.
 
 ## Billing mistakes
 
@@ -198,7 +204,7 @@ This Cookie Policy explains which cookies ${OWNER} uses on DashClue.
 | --- | --- | --- | --- |
 | auth_token | DashClue | Keeps you signed in. Not readable by page scripts. | 30 days, or until you sign out |
 | guest_chat | DashClue | Keeps the questions you answered before signing up, so your diagnosis is waiting in your account. Not readable by page scripts. | 7 days, or until you open your diagnosis |
-| Checkout cookies | Paddle | Run the checkout and help prevent payment fraud. Only set when you open the upgrade checkout. | Set by Paddle ([Paddle privacy notice](https://www.paddle.com/legal/privacy)) |
+| Checkout cookies | Paddle | Run the checkout and help prevent payment fraud. Only set on pages where you can buy something. | Set by Paddle ([Paddle privacy notice](https://www.paddle.com/legal/privacy)) |
 
 We only use cookies that are **strictly necessary** for the service you ask for, so we do not show a consent banner. We do not use advertising or tracking cookies.
 

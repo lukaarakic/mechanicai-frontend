@@ -12,6 +12,8 @@ export type User = {
   subscribed: boolean;
   // Diagnostics left this month on the free plan; null for Pro.
   free_chats_remaining: number | null;
+  // Messages left this month on Pro; null on the free plan.
+  pro_messages_remaining?: number | null;
   // Questions answered before signing up are waiting; see /claim.
   guest_chat_waiting?: boolean;
 };

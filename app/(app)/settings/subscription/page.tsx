@@ -4,7 +4,14 @@ import SubscribeButton from "./SubscribeButton";
 import CancelButton from "./CancelButton";
 import Section from "@/app/components/ui/Section";
 import { buttonClassName } from "@/app/components/ui/Button";
-import { CONTACT_EMAIL, PRO_PRICE } from "@/app/lib/site";
+import { FREE_FEATURES, PRO_FEATURES } from "@/app/content/offers";
+import { getUser } from "@/app/lib/get-user";
+import {
+  CONTACT_EMAIL,
+  PRO_MESSAGES_PER_MONTH,
+  PRO_PRICE,
+  REPORT_PRICE,
+} from "@/app/lib/site";
 import { cn } from "@/app/lib/cn";
 import { getSubscription } from "@/app/lib/actions/settings/subscription/get-subscription";
 
@@ -13,24 +20,13 @@ export const metadata: Metadata = {
   description: "Manage your DashClue plan and billing details.",
 };
 
-const FREE_FEATURES = [
-  "3 diagnostics per month",
-  "6 messages per diagnostic",
-  "1 vehicle",
-  "Standard AI model",
-  "No history access",
-];
-
-const PRO_FEATURES = [
-  "Unlimited diagnostics",
-  "Unlimited follow-up questions",
-  "Multiple vehicles",
-  "Our most capable AI model",
-  "Full diagnostic history",
-];
+const FREE_PLAN = [...FREE_FEATURES, "Standard AI model", "No history access"];
 
 const SubscriptionPage = async () => {
-  const subscription = await getSubscription();
+  const [subscription, user] = await Promise.all([
+    getSubscription(),
+    getUser(),
+  ]);
   const isPro = subscription.subscribed;
   const isPastDue = !isPro && subscription.status === "past_due";
   const isCancelling = subscription.cancel_at_period_end;
@@ -87,13 +83,17 @@ const SubscriptionPage = async () => {
                     : `Renews on ${new Date(subscription.renews_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`}
                 </p>
               )}
+              <p className="mt-2 text-base text-rule">
+                {user.pro_messages_remaining ?? 0} of {PRO_MESSAGES_PER_MONTH}{" "}
+                messages left this month.
+              </p>
             </div>
           )}
           <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-none font-bold">
             <span className="text-[clamp(3.75rem,12cqw,5rem)] tracking-[-0.065em] wrap-anywhere text-accent">
               {PRO_PRICE}
             </span>
-            <span className="tracking-tight">a month</span>
+            <span className="tracking-tight">a year</span>
           </p>
         </div>
 
@@ -109,6 +109,10 @@ const SubscriptionPage = async () => {
           {!isPro && !isPastDue && (
             <div className="mt-5">
               <SubscribeButton />
+              <p className="mt-3 text-base">
+                Only have one problem? Get a Shop Report for {REPORT_PRICE}{" "}
+                under its diagnosis.
+              </p>
               <p className="mt-3 text-sm text-rule">
                 Cancel anytime. You can request a refund within 14 days of
                 your first payment.
@@ -123,7 +127,7 @@ const SubscriptionPage = async () => {
         description={isPro ? "$0 forever" : "Current plan · $0 forever"}
       >
         <ul className="divide-y divide-rule text-base text-ink-muted">
-          {FREE_FEATURES.map((feature) => (
+          {FREE_PLAN.map((feature) => (
             <li key={feature} className="py-2 first:pt-0 last:pb-0">
               {feature}
             </li>

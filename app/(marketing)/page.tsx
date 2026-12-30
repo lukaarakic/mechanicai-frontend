@@ -8,10 +8,19 @@ import styles from "../components/landing/Landing.module.css";
 import Reveal from "../components/ui/Reveal";
 import SampleDiagnosis from "../components/landing/SampleDiagnosis";
 import ProblemGrid from "../components/landing/ProblemGrid";
+import OfferPricing from "../components/landing/OfferPricing";
 import MobileStickyCta from "../components/landing/MobileStickyCta";
-import StartLink from "../components/marketing/StartLink";
 import JsonLd, { faqPage } from "../components/marketing/JsonLd";
-import { CONTACT_EMAIL, PRO_PRICE, SITE_URL } from "../lib/site";
+import { OFFERS } from "../content/offers";
+import {
+  CONTACT_EMAIL,
+  PRO_MESSAGES_PER_MONTH,
+  PRO_PRICE,
+  REPORT_DAYS,
+  REPORT_FOLLOW_UPS,
+  REPORT_PRICE,
+  SITE_URL,
+} from "../lib/site";
 
 const DESCRIPTION =
   "Describe your car problem, answer a few quick questions, and see what's likely wrong, how serious it is, and what it should cost to fix. Free to start.";
@@ -27,33 +36,6 @@ const HERO_INPUT_ID = "hero-problem";
 const FINAL_CTA_ID = "get-started";
 // Stable reference so the sticky CTA doesn't re-subscribe on every render.
 const STICKY_CTA_HIDE_IDS = [HERO_ID, FINAL_CTA_ID, "site-footer"];
-
-const PLANS = [
-  {
-    name: "Free",
-    price: "$0",
-    features: [
-      { text: "3 diagnostics per month", included: true },
-      { text: "6 messages per diagnostic", included: true },
-      { text: "1 car", included: true },
-      { text: "Standard AI model", included: true },
-      { text: "History of past diagnostics", included: false },
-    ],
-    highlighted: false,
-  },
-  {
-    name: "Pro",
-    price: PRO_PRICE,
-    features: [
-      { text: "Unlimited diagnostics", included: true },
-      { text: "Unlimited follow-up questions", included: true },
-      { text: "Multiple cars", included: true },
-      { text: "Our most capable AI model", included: true },
-      { text: "History of past diagnostics", included: true },
-    ],
-    highlighted: true,
-  },
-];
 
 const mechanicQuestion = {
   q: "Does it replace a mechanic?",
@@ -75,12 +57,16 @@ const FAQ = [
     a: "Most passenger cars. You add the make, model, year, engine size and power once, and every diagnosis is tailored to it.",
   },
   {
+    q: "What is a Shop Report?",
+    a: `A page to take to the repair shop, written from your diagnosis. It checks the shop's quote line by line, lists what to ask before you say yes, and gives you up to ${REPORT_FOLLOW_UPS} follow-up questions for ${REPORT_DAYS} days. It costs ${REPORT_PRICE} once, for one problem.`,
+  },
+  {
     q: "What does Pro add?",
-    a: `Unlimited diagnostics and follow-up questions, multiple cars, your full diagnostic history and our most capable AI model, for ${PRO_PRICE} a month.`,
+    a: `A Shop Report for every problem, up to ${PRO_MESSAGES_PER_MONTH} messages a month, several cars, your full diagnostic history and our most capable AI model, for ${PRO_PRICE} a year.`,
   },
   {
     q: "Can I cancel anytime?",
-    a: "Yes, in Settings. You keep Pro until the end of the month you paid for, and your first payment comes with a 14-day refund.",
+    a: "Yes, in Settings. You keep Pro until the end of the year you paid for. You can get a full refund within 14 days of your first Pro payment or of buying a Shop Report.",
   },
   {
     q: "What happens to my data?",
@@ -100,15 +86,12 @@ const appJsonLd = {
   operatingSystem: "Web",
   url: SITE_URL,
   description: DESCRIPTION,
-  offers: [
-    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-    {
-      "@type": "Offer",
-      name: "Pro",
-      price: PRO_PRICE.replace(/[^0-9.]/g, ""),
-      priceCurrency: "USD",
-    },
-  ],
+  offers: OFFERS.map(({ name, price }) => ({
+    "@type": "Offer",
+    name,
+    price: price.replace(/[^0-9.]/g, ""),
+    priceCurrency: "USD",
+  })),
 };
 
 // Tells search engines and AI assistants who is behind the site.
@@ -254,59 +237,9 @@ const Landing = () => (
       </Reveal>
     </section>
 
-    <section id="pricing" className="grid scroll-mt-24 md:grid-cols-[1fr_1.5fr]">
+    <section id="pricing" className="scroll-mt-24">
       <h2 className="sr-only">Pricing</h2>
-      {PLANS.map((plan) => (
-        <div
-          key={plan.name}
-          className={`min-w-0 px-(--gutter) py-[clamp(3rem,5vw,5rem)] ${
-            plan.highlighted ? "bg-ink text-paper" : "bg-paper text-ink"
-          }`}
-        >
-          <h3 className="section-heading text-[clamp(1.8rem,2.6vw,2.6rem)]">
-            {plan.name}
-          </h3>
-          <p
-            className={`mt-2 mb-6 flex flex-wrap items-baseline gap-x-4 leading-[0.95] font-bold ${
-              plan.highlighted ? "text-accent" : ""
-            }`}
-          >
-            <span className="-ml-[0.04em] text-[36vw] tracking-[-0.075em] md:text-[clamp(6rem,14vw,14rem)]">
-              {plan.price}
-            </span>
-            <span className={plan.highlighted ? "text-[1.4rem] tracking-tight" : "sr-only"}>
-              a month
-            </span>
-          </p>
-          <ul className="mb-7 text-[1.15rem]">
-            {plan.features.map((feature) => (
-              <li
-                key={feature.text}
-                className={`border-t py-2.5 ${
-                  plan.highlighted ? "border-paper/25" : "border-ink/20"
-                }`}
-              >
-                {feature.included ? (
-                  feature.text
-                ) : (
-                  <span className="text-ink-muted">
-                    <span aria-hidden>No {feature.text.toLowerCase()}</span>
-                    <span className="sr-only">{feature.text} (not included)</span>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <StartLink variant={plan.highlighted ? "primary" : "outline"}>
-            Start free diagnosis
-          </StartLink>
-          {plan.highlighted && (
-            <p className="mt-4 text-base text-rule">
-              Start free, upgrade anytime. 14-day refund on your first payment.
-            </p>
-          )}
-        </div>
-      ))}
+      <OfferPricing />
     </section>
 
     <section
