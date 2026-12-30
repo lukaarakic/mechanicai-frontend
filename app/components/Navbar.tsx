@@ -4,16 +4,22 @@ import { FC, useState } from "react";
 import { Popover } from "react-tiny-popover";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  Car,
+  ChevronsUpDown,
+  History,
+  House,
+  LogOut,
+  Plus,
+  Settings,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/app/lib/cn";
-
-import NewChatIcon from "@/app/assets/icons/new-chat-icon.svg";
-import WhiteLogo from "@/app/assets/logo-white.svg";
-import HomeIcon from "@/app/assets/icons/home-icon.svg";
-import HistoryIcon from "@/app/assets/icons/history-icon.svg";
-import SettingsIcon from "@/app/assets/icons/settings-icon.svg";
+import LogoDark from "@/app/assets/logo-dark.svg";
 import { User } from "../types/user";
 import { logoutAction } from "@/app/lib/actions/auth/logout";
 import Avatar from "./ui/Avatar";
+import { ButtonLink } from "./ui/Button";
 
 interface NavbarProps {
   user: User;
@@ -26,21 +32,25 @@ const NavLink = ({
   label,
 }: {
   href: string;
-  icon: React.FC<React.SVGProps<SVGSVGElement>>;
+  icon: LucideIcon;
   active: boolean;
   label: string;
 }) => (
   <Link
     href={href}
     aria-label={label}
+    aria-current={active ? "page" : undefined}
+    title={label}
     className={cn(
-      "flex items-center justify-center rounded-xl p-2.5 transition-all duration-150",
+      "flex min-h-14 flex-col items-center justify-center gap-1 border-t-[3px] pb-[3px] text-xs font-semibold transition-colors duration-150 focus-visible:-outline-offset-3",
+      "md:min-h-12 md:flex-row md:gap-3 md:border-t-0 md:border-l-[3px] md:pr-[3px] md:pb-0 md:text-sm lg:justify-start lg:px-5",
       active
-        ? "bg-white/10 text-white"
-        : "text-white/30 hover:bg-white/5 hover:text-white/70",
+        ? "border-accent bg-paper text-accent"
+        : "border-surface text-ink-muted hover:bg-paper hover:text-accent md:text-ink",
     )}
   >
-    <Icon className="h-5 w-5 fill-current" />
+    <Icon className="size-6 shrink-0 md:size-5" aria-hidden />
+    <span className="md:hidden lg:inline">{label}</span>
   </Link>
 );
 
@@ -54,6 +64,7 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
   };
 
   const isSubscribed = user.subscribed;
+  const avatarRing = isSubscribed ? "ring-2 ring-accent" : "ring-1 ring-rule";
 
   const popoverContent = (
     offsetClassName: string,
@@ -61,52 +72,38 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
   ) => (
     <div
       className={cn(
-        "min-w-56 rounded-xl border border-white/10 bg-light-black p-4 shadow-2xl shadow-black/60",
+        "w-72 max-w-[calc(100vw-2rem)] rounded-sm border border-ink bg-surface px-4 text-ink",
         offsetClassName,
       )}
     >
-      <div className="mb-3 flex items-center gap-3 border-b border-white/6 pb-3">
+      <div className="flex items-center gap-3 border-b-2 border-ink py-4">
         <Avatar src={user.avatar} name={user.first_name} size={36} />
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-white">
+          <p className="truncate text-sm font-semibold">
             {user.first_name} {user.last_name}
           </p>
-          <p className="truncate text-xs text-white/30">{user.email}</p>
+          <p className="truncate text-sm text-ink-muted">{user.email}</p>
+          <p className="mt-1 font-mono text-xs tracking-wider text-ink-muted uppercase">
+            {isSubscribed ? "Pro" : "Free plan"}
+          </p>
         </div>
       </div>
 
-      <div className="mb-3 flex items-center gap-2">
-        <span
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
-            isSubscribed
-              ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-              : "border border-white/10 bg-white/5 text-white/30",
-          )}
-        >
-          <span
-            className={cn(
-              "h-1.5 w-1.5 rounded-full",
-              isSubscribed ? "bg-emerald-400" : "bg-white/20",
-            )}
-          />
-          {isSubscribed ? "Pro" : "Free plan"}
-        </span>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
+      <div className="divide-y divide-rule py-1">
         <Link
           href="/settings/cars"
           onClick={onActionClick}
-          className="cursor-pointer rounded-lg border border-white/10 bg-white/4 px-3 py-1.5 text-center text-xs text-white/60 transition-all hover:border-white/20 hover:bg-white/8 hover:text-white"
+          className="flex min-h-12 items-center gap-3 text-sm font-semibold transition-colors duration-150 hover:text-accent"
         >
+          <Car className="size-5" aria-hidden />
           Manage cars
         </Link>
         <form action={logoutAction}>
           <button
             type="submit"
-            className="w-full cursor-pointer rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-400 transition-all hover:bg-red-500/20 hover:text-red-300"
+            className="flex min-h-12 w-full cursor-pointer items-center gap-3 text-sm font-semibold transition-colors duration-150 hover:text-accent"
           >
+            <LogOut className="size-5" aria-hidden />
             Sign out
           </button>
         </form>
@@ -116,46 +113,43 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
 
   return (
     <>
-      <nav className="py-20 fixed left-0 top-0 z-50 hidden h-dvh w-16 flex-col items-center gap-1 border-r border-white/6 bg-light-black md:flex">
+      <nav className="fixed top-0 left-0 z-50 hidden h-dvh w-16 flex-col overflow-y-auto border-r border-ink bg-surface text-ink md:flex lg:w-[220px]">
         <Link
           href="/dashboard"
           aria-label="DashClue home"
-          className="mb-4 flex items-center justify-center"
+          className="flex min-h-[4.75rem] items-center justify-center gap-2 border-b border-rule font-display text-3xl uppercase focus-visible:-outline-offset-3 lg:justify-start lg:px-5"
         >
-          <WhiteLogo className="h-7 w-7" />
+          <LogoDark className="size-9" aria-hidden />
+          <span className="hidden lg:inline">DashClue</span>
         </Link>
 
-        <div className="mb-3 h-px w-8 bg-white/10" />
-
-        <Link
-          href={"/chat"}
+        <ButtonLink
+          href="/chat"
           aria-label="New chat"
-          className={cn(
-            "mb-3 flex items-center justify-center cursor-pointer rounded-xl p-2.5 transition-all",
-            isActive("/chat")
-              ? "bg-white text-black"
-              : "border border-white/10 bg-white/4 text-white/50 hover:border-white/20 hover:bg-white/8 hover:text-white",
-          )}
+          aria-current={isActive("/chat") ? "page" : undefined}
+          title="New chat"
+          className="mx-2 my-5 shrink-0 px-0 aria-[current=page]:bg-accent-hover lg:mx-3 lg:justify-start lg:gap-3 lg:px-2.5"
         >
-          <NewChatIcon className="h-5 w-5 fill-current" />
-        </Link>
+          <Plus className="size-5 shrink-0" aria-hidden />
+          <span className="hidden lg:inline">New chat</span>
+        </ButtonLink>
 
-        <div className="flex flex-1 flex-col gap-1">
+        <div className="flex flex-1 flex-col gap-1 pb-5">
           <NavLink
             href="/dashboard"
-            icon={HomeIcon}
+            icon={House}
             active={isActive("/dashboard")}
             label="Home"
           />
           <NavLink
             href="/history"
-            icon={HistoryIcon}
+            icon={History}
             active={isActive("/history")}
             label="History"
           />
           <NavLink
             href="/settings"
-            icon={SettingsIcon}
+            icon={Settings}
             active={isActive("/settings")}
             label="Settings"
           />
@@ -173,33 +167,36 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
             onClick={() => setIsDesktopPopoverOpen((s) => !s)}
             aria-label="Account menu"
             aria-expanded={isDesktopPopoverOpen}
-            className="relative rounded-full cursor-pointer transition-opacity hover:opacity-80"
+            title="Account menu"
+            className="flex cursor-pointer items-center justify-center gap-3 border-t border-rule py-4 transition-colors duration-150 hover:bg-paper focus-visible:-outline-offset-3 aria-expanded:bg-paper lg:px-5"
           >
             <Avatar
               src={user.avatar}
               name={user.first_name}
               size={36}
-              className="ring-1 ring-white/10"
+              className={avatarRing}
             />
-            {isSubscribed && (
-              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-light-black bg-emerald-400" />
-            )}
+            <span className="hidden flex-1 text-left lg:block">
+              <span className="block text-sm font-semibold">Account</span>
+              <span className="block font-mono text-xs tracking-wider text-ink-muted uppercase">
+                {isSubscribed ? "Pro" : "Free plan"}
+              </span>
+            </span>
+            <ChevronsUpDown className="hidden size-4 lg:block" aria-hidden />
           </button>
         </Popover>
       </nav>
 
-      {/* MOBILE NAVIGATION */}
-
-      <nav className="order-last flex w-full shrink-0 items-center justify-around border-t border-white/6 bg-light-black px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+      <nav className="order-last grid w-full shrink-0 grid-cols-5 border-t border-ink bg-surface pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-ink md:hidden">
         <NavLink
           href="/dashboard"
-          icon={HomeIcon}
+          icon={House}
           active={isActive("/dashboard")}
           label="Home"
         />
         <NavLink
           href="/history"
-          icon={HistoryIcon}
+          icon={History}
           active={isActive("/history")}
           label="History"
         />
@@ -207,14 +204,16 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
         <Link
           href="/chat"
           aria-label="New chat"
-          className="flex items-center justify-center rounded-xl border border-white/15 bg-white/10 p-3 text-white transition-all active:scale-95"
+          aria-current={isActive("/chat") ? "page" : undefined}
+          className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-b-sm bg-accent px-0.5 text-center text-xs font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:-outline-offset-3 focus-visible:outline-accent-ink aria-[current=page]:bg-accent-hover"
         >
-          <NewChatIcon className="h-5 w-5 fill-current" />
+          <Plus className="size-6" aria-hidden />
+          New chat
         </Link>
 
         <NavLink
           href="/settings"
-          icon={SettingsIcon}
+          icon={Settings}
           active={isActive("/settings")}
           label="Settings"
         />
@@ -229,7 +228,7 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
         >
           <button
             onClick={() => setIsMobilePopoverOpen((s) => !s)}
-            className="relative"
+            className="flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors duration-150 hover:bg-paper focus-visible:-outline-offset-3 aria-expanded:bg-paper aria-expanded:text-accent"
             aria-label="Account menu"
             aria-expanded={isMobilePopoverOpen}
           >
@@ -237,11 +236,9 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
               src={user.avatar}
               name={user.first_name}
               size={32}
-              className="ring-1 ring-white/10"
+              className={cn("max-h-6 max-w-6", avatarRing)}
             />
-            {isSubscribed && (
-              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-light-black bg-emerald-400" />
-            )}
+            Account
           </button>
         </Popover>
       </nav>
