@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { format } from "date-fns";
-import { getPosts, sanityImageUrl } from "@/app/lib/blog";
+import { getPosts, postCover } from "@/app/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -30,7 +30,7 @@ const Blog = async () => {
       ) : (
         <ul className="page-wrap">
           {posts.map((post) => {
-            const image = sanityImageUrl(post.mainImage, 800);
+            const image = postCover(post, 800);
             return (
               <li key={post.slug} className="section-rule first:border-0">
                 <Link
@@ -39,8 +39,8 @@ const Blog = async () => {
                 >
                   {image && (
                     <Image
-                      src={image}
-                      alt={post.imageAlt ?? ""}
+                      src={image.src}
+                      alt={image.alt}
                       width={800}
                       height={450}
                       className="aspect-video w-full rounded-sm border-2 border-ink object-cover"

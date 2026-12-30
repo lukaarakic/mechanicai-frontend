@@ -69,6 +69,32 @@ export async function getPost(slug: string): Promise<Post | null> {
   );
 }
 
+// These posts' covers in Sanity still have the old look, so their covers come
+// from public/images/blog. Posts not listed here use their Sanity image.
+const LOCAL_COVERS = new Set([
+  "check-engine-light-on-try-this-ai-car-diagnostic-tool",
+  "check-engine-light-on-what-it-means-and-how-to-fix-it",
+  "the-mistake-that-costs-drivers-thousands-every-year",
+  "why-does-my-car-shake-when-i-brake",
+  "why-is-my-car-making-a-clicking-noise",
+  "why-won-t-my-car-start-5-common-causes-and-solutions",
+]);
+
+export const localCover = (slug: string) =>
+  LOCAL_COVERS.has(slug) ? `/images/blog/${slug}.png` : null;
+
+export function postCover(
+  { slug, mainImage, imageAlt }: PostSummary,
+  width: number,
+): { src: string; alt: string } | null {
+  const local = localCover(slug);
+  // Only repeats the title next to it, so screen readers skip it.
+  if (local) return { src: local, alt: "" };
+
+  const src = sanityImageUrl(mainImage, width);
+  return src ? { src, alt: imageAlt ?? "" } : null;
+}
+
 // Sanity image refs look like "image-<id>-<width>x<height>-<format>".
 // With a height, the image is center-cropped to exactly width x height.
 export function sanityImageUrl(
