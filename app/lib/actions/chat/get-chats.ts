@@ -14,9 +14,11 @@ export async function getLatestChat(): Promise<ChatSummary | null> {
 export async function getChats({
   limit = HISTORY_PAGE_SIZE,
   before,
-}: { limit?: number; before?: string } = {}): Promise<ChatSummary[]> {
+  carId,
+}: { limit?: number; before?: string; carId?: string } = {}): Promise<ChatSummary[]> {
   const params = new URLSearchParams({ limit: String(limit) });
   if (before) params.set("before", before);
+  if (carId) params.set("car_id", carId);
 
   const res = await apiFetch<ChatSummary[]>(`/chats?${params}`);
   if (!res.ok) throw new Error(`Failed to load history (${res.status})`);

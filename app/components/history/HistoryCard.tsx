@@ -2,6 +2,7 @@ import { Car, ChevronRight } from "lucide-react";
 import { format, isThisYear, isToday, isYesterday } from "date-fns";
 import { categoryLabels, isValidCategory } from "@/app/utils/categories";
 import Link from "next/link";
+import SafetyTag from "./SafetyTag";
 import { ChatSummary } from "@/app/types/history";
 
 function getDateLabel(date: string): string {
@@ -11,7 +12,7 @@ function getDateLabel(date: string): string {
 }
 
 const HistoryCard = ({ chat }: { chat: ChatSummary }) => {
-  const { id, title, created_at, category, car } = chat;
+  const { id, title, created_at, category, car, drive_safety } = chat;
 
   return (
     <Link
@@ -40,6 +41,7 @@ const HistoryCard = ({ chat }: { chat: ChatSummary }) => {
             </span>
           </>
         )}
+        <SafetyTag safety={drive_safety} />
         <time dateTime={created_at}>{getDateLabel(created_at)}</time>
       </div>
       <ChevronRight

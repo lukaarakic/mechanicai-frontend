@@ -4,6 +4,7 @@ import { getCars } from "@/app/lib/get-cars";
 import { getUser } from "@/app/lib/get-user";
 import { Car } from "@/app/types/car";
 import RemoveCarForm from "./components/RemoveCarForm";
+import BodyTypePicker from "./components/BodyTypePicker";
 import AddCar from "./components/AddCar";
 import { ButtonLink } from "@/app/components/ui/Button";
 
@@ -26,6 +27,7 @@ const CarSettings = async () => {
             {cars.map((car: Car) => (
               <li key={car.id} className="py-5 first:pt-0 last:pb-0">
                 <RemoveCarForm car={car} />
+                <BodyTypePicker car={car} />
               </li>
             ))}
           </ul>

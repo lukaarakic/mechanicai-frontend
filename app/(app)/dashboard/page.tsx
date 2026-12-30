@@ -1,95 +1,128 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight } from "lucide-react";
-import LogoDark from "@/app/assets/logo-dark.svg";
+import { ArrowRight, Plus } from "lucide-react";
+import CarDrawing from "../../components/CarDrawing";
 import { ButtonLink } from "../../components/ui/Button";
+import { bodyTypeOf } from "../../lib/body-type";
+import { getCars } from "../../lib/get-cars";
 import { getUser } from "../../lib/get-user";
 import { getGuestToken } from "../../lib/guest-chat";
+import { PRO_MESSAGES_PER_MONTH } from "../../lib/site";
 import HistoryList from "../../components/history/HistoryList";
 import LockedHistory from "../../components/history/LockedHistory";
 import { getChats, getLatestChat } from "../../lib/actions/chat/get-chats";
-import PendingProblemRedirect from "./PendingProblemRedirect";
+import ProblemForm from "./ProblemForm";
 
 export const metadata: Metadata = {
-  title: "Dashboard",
-  description: "View recent diagnostics and start a new vehicle chat.",
+  title: "Garage",
+  description: "Your cars, what's been wrong with them, and new diagnoses.",
 };
 
-const Index = async () => {
+const Garage = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ car?: string | string[] }>;
+}) => {
   const user = await getUser();
   // The API knows about a guest chat even if the user verified their email in
   // another browser; the cookie covers logging in to an existing account.
   if (user.guest_chat_waiting || (await getGuestToken())) redirect("/claim");
 
-  const latest = user.subscribed ? null : await getLatestChat();
+  const [{ car: carId }, cars, latest] = await Promise.all([
+    searchParams,
+    getCars(),
+    getLatestChat(),
+  ]);
+  // The car that was picked, or else the one last asked about.
+  const car =
+    cars.find(({ id }) => id === carId) ??
+    cars.find(({ id }) => id === latest?.car?.id) ??
+    cars[0];
+
+  if (!car) {
+    return (
+      <div>
+        <h1>Your garage is empty</h1>
+        <p>
+          Tell us what you drive so DashClue can tailor the diagnosis to your
+          car.
+        </p>
+        <ButtonLink href="/settings/cars">
+          Add your car
+          <ArrowRight className="size-5" aria-hidden />
+        </ButtonLink>
+        <CarDrawing type="sedan" sizes="50vw" preload />
+      </div>
+    );
+  }
+
+  // Free users only see their latest diagnosis.
   const chats = user.subscribed
-    ? await getChats({ limit: 3 })
-    : latest
+    ? await getChats({ limit: 5, carId: car.id })
+    : latest?.car?.id === car.id
       ? [latest]
       : [];
   const remaining = user.free_chats_remaining;
 
   return (
-    <div className="@container w-full max-w-6xl px-[clamp(1.25rem,4vw,3.5rem)] pb-12 text-ink md:pb-16">
-      <PendingProblemRedirect />
+    <div>
+      <div className="bg-accent text-accent-ink">
+        <h1>
+          {car.year} {car.model}
+        </h1>
+        <nav aria-label="Your cars">
+          <ul>
+            {cars.map(({ id, year, make, model }) => (
+              <li key={id}>
+                <Link
+                  href={`/dashboard?car=${id}`}
+                  aria-current={id === car.id ? "true" : undefined}
+                  aria-label={`${year} ${make} ${model}`}
+                >
+                  {model}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/settings/cars">
+                <Plus className="size-4" aria-hidden />
+                Add car
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <CarDrawing type={bodyTypeOf(car)} sizes="50vw" preload />
 
-      <div className="flex min-h-16 items-center gap-2 border-b-2 border-ink text-2xl font-extrabold tracking-[-0.05em] md:hidden">
-        <LogoDark className="size-8" aria-hidden />
-        DashClue
+        {remaining === 0 ? (
+          <div>
+            <p>No free diagnostics left this month</p>
+            <p>
+              They reset next month. Pro gives you up to{" "}
+              {PRO_MESSAGES_PER_MONTH} messages a month.
+            </p>
+            <ButtonLink href="/settings/subscription">See plans</ButtonLink>
+          </div>
+        ) : (
+          <ProblemForm carId={car.id} carName={car.model} />
+        )}
+        {remaining !== null && remaining > 0 && (
+          <p>
+            <strong>
+              {remaining} free {remaining === 1 ? "diagnostic" : "diagnostics"}
+            </strong>{" "}
+            left this month.
+          </p>
+        )}
       </div>
 
-      <header className="py-9 md:py-14 xl:py-16">
-        <h1 className="section-heading text-[clamp(3rem,9cqw,5rem)] tracking-[-0.06em]">
-          {user.first_name ? `Hi, ${user.first_name}.` : "Hi there."}
-        </h1>
-        <p className="mt-4 max-w-xl text-lg leading-snug tracking-tight text-pretty md:text-xl">
-          Describe what your car is doing to see likely causes, whether
-          it&apos;s safe to drive and what repairs could cost.
-        </p>
-
-        <ButtonLink
-          href="/chat"
-          className="mt-6 min-h-14 w-full justify-between gap-3 px-5 text-lg tracking-tight sm:w-auto sm:gap-12 sm:px-6 sm:text-xl"
-        >
-          Start a new diagnostic
-          <ArrowRight className="size-6 shrink-0" aria-hidden />
-        </ButtonLink>
-
-        {!user.subscribed && remaining !== null && (
-          <div className="mt-3 text-base text-ink-muted">
-            <p>
-              <strong className="text-ink">
-                {remaining} free {remaining === 1 ? "diagnostic" : "diagnostics"}
-              </strong>{" "}
-              left this month.
-            </p>
-            {remaining === 0 && (
-              <div className="flex flex-wrap items-center gap-x-3">
-                <p>Free diagnostics reset next month.</p>
-                <Link
-                  href="/settings/subscription"
-                  className="inline-flex min-h-11 items-center font-semibold text-ink text-link"
-                >
-                  Get more diagnostics with Pro
-                </Link>
-              </div>
-            )}
-          </div>
-        )}
-      </header>
-
-      <section className="section-rule grid grid-cols-1 gap-5 pt-6 @xl:grid-cols-[1fr_1.8fr] @xl:gap-8 @xl:pt-8">
-        <h2 className="section-heading text-[clamp(2rem,4.5cqw,2.75rem)]">
-          Recent diagnostics
-        </h2>
-        <div className="min-w-0">
-          <HistoryList solutions={chats} />
-          {!user.subscribed && <LockedHistory />}
-        </div>
+      <section>
+        <h2>What we&apos;ve looked at</h2>
+        <HistoryList solutions={chats} />
+        {!user.subscribed && <LockedHistory />}
       </section>
     </div>
   );
 };
 
-export default Index;
+export default Garage;

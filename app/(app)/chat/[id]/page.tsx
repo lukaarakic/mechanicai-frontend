@@ -6,6 +6,9 @@ import { apiFetch } from "@/app/lib/api";
 import sendMessageAction from "@/app/lib/actions/chat/send-message";
 import { getUser } from "@/app/lib/get-user";
 import { isUuid } from "@/app/lib/is-uuid";
+import CarDrawing from "@/app/components/CarDrawing";
+import { bodyTypeOf } from "@/app/lib/body-type";
+import type { Car } from "@/app/types/car";
 import { ChatPlan, Message } from "@/app/types/chat";
 import ShopReportOffer from "@/app/components/report/ShopReportOffer";
 import { ButtonLink } from "@/app/components/ui/Button";
@@ -17,7 +20,12 @@ export const metadata: Metadata = {
 };
 
 type ChatResponse = {
-  chat: { id: string; title: string | null; category: string | null };
+  chat: {
+    id: string;
+    title: string | null;
+    category: string | null;
+    car: Car | null;
+  };
   messages: Message[];
   messages_remaining: number | null;
   plan: ChatPlan;
@@ -54,10 +62,26 @@ const Chat = async ({ params }: { params: Promise<{ id: string }> }) => {
 
   return (
     <div className="mx-auto flex min-h-full w-full max-w-[52rem] flex-col px-4 sm:px-8">
+      {chat.car && (
+        <aside aria-label="Your car">
+          <CarDrawing type={bodyTypeOf(chat.car)} sizes="20rem" />
+          <p>
+            {chat.car.year} {chat.car.make} {chat.car.model}
+          </p>
+          <p>
+            {[
+              chat.car.size && `${chat.car.size} cc`,
+              chat.car.power && `${chat.car.power} hp`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        </aside>
+      )}
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b-2 border-ink bg-paper py-2 sm:gap-4 sm:py-3">
         <Link
           href="/dashboard"
-          aria-label="Back to dashboard"
+          aria-label="Back to your garage"
           className="grid size-11 shrink-0 place-items-center rounded-sm border-2 border-ink transition-colors hover:bg-ink hover:text-paper"
         >
           <ArrowLeft className="size-5" aria-hidden />

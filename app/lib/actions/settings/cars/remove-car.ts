@@ -16,6 +16,6 @@ export async function removeCarAction(
   }
 
   revalidatePath("/settings/cars");
-  revalidatePath("/chat");
+  revalidatePath("/dashboard");
   return { error: null };
 }

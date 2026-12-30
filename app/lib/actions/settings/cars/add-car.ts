@@ -54,6 +54,6 @@ export async function addCarAction(
   }
 
   revalidatePath("/settings/cars");
-  revalidatePath("/chat");
+  revalidatePath("/dashboard");
   return { errors: {}, success: true };
 }
