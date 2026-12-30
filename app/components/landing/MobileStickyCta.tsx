@@ -39,7 +39,7 @@ const MobileStickyCta = ({
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-accent px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
       <Button
         type="button"
         onClick={() => {

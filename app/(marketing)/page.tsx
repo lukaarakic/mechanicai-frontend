@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Check, Info, Minus, Plus, X } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import ProblemInput from "../components/landing/ProblemInput";
-import ServiceSheet from "../components/landing/ServiceSheet";
+import ExampleConversation from "../components/landing/ExampleConversation";
+import styles from "../components/landing/Landing.module.css";
 import SampleDiagnosis from "../components/landing/SampleDiagnosis";
 import ProblemGrid from "../components/landing/ProblemGrid";
 import MobileStickyCta from "../components/landing/MobileStickyCta";
@@ -25,44 +27,9 @@ const FINAL_CTA_ID = "get-started";
 // Stable reference so the sticky CTA doesn't re-subscribe on every render.
 const STICKY_CTA_HIDE_IDS = [HERO_ID, FINAL_CTA_ID, "site-footer"];
 
-const STEPS = [
-  {
-    title: "Describe the problem",
-    text: "Tell us what's happening with your car in plain words.",
-  },
-  {
-    title: "Answer a few questions",
-    text: "We ask up to 3 short questions, just like a mechanic would.",
-  },
-  {
-    title: "Get your diagnosis",
-    text: "See what's likely wrong, how serious it is, and what it should cost.",
-  },
-];
-
-const ANSWERS = [
-  {
-    title: "Is it safe to drive?",
-    text: "Know whether you can keep driving or should stop and get help.",
-  },
-  {
-    title: "What's likely wrong?",
-    text: "The most likely causes, ranked, with a quick check for each.",
-  },
-  {
-    title: "Can I fix it myself?",
-    text: "How hard the job is, which tools you need, and the main steps.",
-  },
-  {
-    title: "What will it cost?",
-    text: "A repair cost range so you know what to expect at the shop.",
-  },
-];
-
 const PLANS = [
   {
     name: "Free",
-    tagline: "For the occasional problem.",
     price: "$0",
     features: [
       { text: "3 diagnostics per month", included: true },
@@ -75,7 +42,6 @@ const PLANS = [
   },
   {
     name: "Pro",
-    tagline: "For drivers who want answers anytime.",
     price: PRO_PRICE,
     features: [
       { text: "Unlimited diagnostics", included: true },
@@ -88,6 +54,11 @@ const PLANS = [
   },
 ];
 
+const mechanicQuestion = {
+  q: "Does it replace a mechanic?",
+  a: "No. It helps you understand the problem, decide how urgent it is, and talk to a mechanic with confidence.",
+};
+
 const FAQ = [
   {
     q: "Is it really free?",
@@ -97,10 +68,7 @@ const FAQ = [
     q: "How accurate is it?",
     a: "DashClue uses your car's details and your answers to narrow down the most likely causes. It's a strong starting point, but it can't inspect your car and can be wrong, so confirm with a mechanic before expensive or safety-related repairs.",
   },
-  {
-    q: "Does it replace a mechanic?",
-    a: "No. It helps you understand the problem, decide how urgent it is, and talk to a mechanic with confidence.",
-  },
+  mechanicQuestion,
   {
     q: "Which cars does it work with?",
     a: "Most passenger cars. You add the make, model, year, engine size and power once, and every diagnosis is tailored to it.",
@@ -153,17 +121,13 @@ const organizationJsonLd = {
   description: "AI car diagnosis for drivers: likely causes, safety and repair costs.",
 };
 
-const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="font-display text-4xl leading-tight uppercase sm:text-5xl lg:text-6xl">
-    {children}
-  </h2>
-);
-
+const lead =
+  "text-[1.15rem] leading-[1.38] tracking-[-0.026em] md:text-[clamp(1.2rem,1.6vw,1.5rem)]";
 const policyLinkClassName =
-  "flex min-h-11 items-center underline underline-offset-4 hover:text-accent-hover";
+  "flex min-h-11 items-center underline underline-offset-4 transition-colors hover:bg-ink hover:text-paper";
 
 const Landing = () => (
-  <div className="bg-paper text-ink">
+  <div className="bg-paper text-ink [--gutter:clamp(1.25rem,3vw,3.5rem)] [&_:is(a,button,summary)]:scroll-my-24">
     <JsonLd
       data={[
         appJsonLd,
@@ -174,216 +138,196 @@ const Landing = () => (
 
     <section
       id={HERO_ID}
-      className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-12 px-4 py-40 sm:px-6 sm:py-14 lg:grid-cols-[1.35fr_1fr] xl:gap-16 xl:py-16"
+      className="scroll-mt-24 bg-accent px-(--gutter) pt-3 pb-6 text-accent-ink md:pt-5 md:pb-12"
     >
-      <div className="min-w-0">
-        <p className="flex items-center gap-3 font-mono text-sm tracking-widest text-accent uppercase before:h-0.5 before:w-8 before:bg-accent">
-          AI car diagnosis
+      <h1 className="poster-headline">What’s that noise?</h1>
+      <div className={styles.heroGrid}>
+        <p className={lead}>
+          Describe what your car is doing. Find out what’s likely wrong,
+          whether it’s safe to drive and what the repair should cost.
         </p>
-        <h1 className="mt-3 font-display text-[min(16.5vw,7rem)] leading-[1.05] uppercase lg:text-[min(9.5vw,6.875rem)]">
-          Car trouble<span className="text-accent">?</span>
-        </h1>
-        <p className="mt-4 max-w-xl text-pretty text-ink-muted sm:text-lg">
-          Describe the problem to see likely causes, whether it&apos;s safe to
-          drive and what repairs could cost.
-        </p>
-        <ProblemInput inputId={HERO_INPUT_ID} className="mt-6 p-0" />
+        <ProblemInput
+          inputId={HERO_INPUT_ID}
+          className={`${styles.heroInput} bg-accent p-0`}
+        />
+        <div className={styles.car}>
+          <Image
+            src="/images/car.webp"
+            alt=""
+            width={1200}
+            height={800}
+            sizes="(min-width: 768px) 54vw, 100vw"
+            className="h-auto w-full"
+            preload
+          />
+          <svg
+            viewBox="0 0 1536 1024"
+            aria-hidden
+            className="absolute inset-0 hidden size-full fill-accent stroke-ink md:block"
+            strokeWidth="7"
+          >
+            <path
+              d="M304 486L110 155M874 400L1235 122M905 730L1230 940"
+              vectorEffect="non-scaling-stroke"
+              strokeWidth="2"
+            />
+            <circle cx="304" cy="486" r="13" />
+            <circle cx="874" cy="400" r="13" />
+            <circle cx="905" cy="730" r="13" />
+          </svg>
+        </div>
       </div>
-      <ServiceSheet />
     </section>
 
-    <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 md:pb-16">
-      <div className="grid items-center gap-5 border-t-2 border-ink pt-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-8 lg:pt-8">
-        <SectionTitle>Example diagnosis</SectionTitle>
-        <div className="col-span-full min-w-0">
-          <SampleDiagnosis />
-        </div>
-        <p className="flex max-w-xl items-start gap-2 text-sm leading-relaxed text-ink-muted lg:col-start-2 lg:row-start-1 lg:justify-self-end">
-          <Info className="mt-0.5 size-5 shrink-0" aria-hidden />
+    <section className="grid items-center gap-[4vw] bg-ink px-(--gutter) py-[clamp(3rem,6vw,6rem)] text-paper md:grid-cols-[1fr_1.15fr]">
+      <div>
+        <h2 className="poster-headline text-[23vw] text-accent md:text-[clamp(4rem,9.6vw,10rem)] md:leading-[0.88]">
+          Can I<br />
+          drive it?
+        </h2>
+        <p className={`mt-8 mb-6 ${lead}`}>
+          That’s the first thing we answer. Here’s an example.
+        </p>
+        <ul className="text-[1.2rem] font-semibold tracking-[-0.03em] text-rule">
+          <li className="flex items-center gap-3 py-2.5 text-paper">
+            <span className="size-[1.1rem] rounded-full bg-warning-bg" aria-hidden />
+            Drive with caution
+          </li>
+          <li className="flex items-center gap-3 py-2.5">
+            <span className="size-[1.1rem] rounded-full bg-success-bg" aria-hidden />
+            Safe to drive for now
+          </li>
+          <li className="flex items-center gap-3 py-2.5">
+            <span className="size-[1.1rem] rounded-full bg-error" aria-hidden />
+            Stop driving
+          </li>
+        </ul>
+        <p className="mt-6 max-w-lg text-base leading-[1.55] text-rule">
           DashClue gives guidance, not a professional inspection. If your
           brakes, steering or a warning light feel unsafe, stop driving and
           contact a mechanic.
         </p>
       </div>
+      <SampleDiagnosis />
     </section>
 
     <section
       id="how-it-works"
-      className="scroll-mt-24 border-y border-rule bg-surface"
+      className="grid scroll-mt-24 gap-8 px-(--gutter) py-[clamp(4rem,7vw,7rem)] md:grid-cols-2 md:gap-[5vw]"
     >
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-        <SectionTitle>How it works</SectionTitle>
-        <ol className="mt-6 grid divide-y divide-rule border-y-2 border-ink md:mt-8 md:grid-cols-3 md:divide-x md:divide-y-0">
-          {STEPS.map(({ title, text }, i) => (
-            <li
-              key={title}
-              className="flex gap-4 py-5 md:block md:px-5 md:py-7 md:first:pl-0 md:last:pr-0 lg:px-8"
-            >
-              <span className="font-mono text-3xl leading-none text-accent md:text-5xl">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="md:mt-5">
-                <h3 className="text-lg font-bold tracking-tight lg:text-xl">
-                  {title}
-                </h3>
-                <p className="mt-1 text-pretty text-ink-muted">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16 lg:py-24">
-      <h2 className="mb-6 font-mono text-sm tracking-widest text-accent uppercase md:mb-8">
-        What you get
-      </h2>
-      <dl className="grid gap-7 md:gap-9">
-        {ANSWERS.map(({ title, text }) => (
-          <div
-            key={title}
-            className="grid items-center gap-2 md:grid-cols-[1.3fr_1fr] md:gap-8"
-          >
-            <dt className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              {title}
-            </dt>
-            <dd className="max-w-md text-pretty text-ink-muted lg:text-lg">
-              {text}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section className="border-y border-rule bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 md:mb-8">
-          <SectionTitle>Problems we cover</SectionTitle>
-          <p className="text-ink-muted">Pick an area to start a diagnosis.</p>
-        </div>
-        <ProblemGrid />
-      </div>
-    </section>
-
-    <section
-      id="pricing"
-      className="mx-auto max-w-5xl scroll-mt-24 px-4 py-12 sm:px-6 md:py-16 lg:py-24"
-    >
-      <div className="text-center">
-        <SectionTitle>Pricing</SectionTitle>
-        <p className="mt-3 text-ink-muted">
-          Start for free and upgrade anytime if you need more.
+      <div className="self-start md:sticky md:top-28">
+        <h2 className="section-heading text-[12.4vw] leading-[0.94] md:text-[clamp(3rem,6vw,6rem)]">
+          Three questions, tops.
+        </h2>
+        <p className={`mt-6 max-w-[22em] ${lead}`}>
+          Tell us what’s happening in plain words. DashClue asks up to three
+          questions, just like a mechanic, then ranks the likely causes and
+          gives you a quick check for each.
+        </p>
+        <p className="mt-4 max-w-[26em] text-ink-muted">
+          You’ll get a repair cost range for the shop. For a DIY fix, you’ll
+          see the difficulty, tools and main steps.
         </p>
       </div>
-      <div className="mt-6 grid grid-cols-2 rounded-sm bg-surface sm:mt-8">
-        {PLANS.map((plan) => (
-          <div
-            key={plan.name}
-            className={`row-span-8 grid min-w-0 grid-rows-subgrid border ${
-              plan.highlighted
-                ? "rounded-r-sm border-accent"
-                : "rounded-l-sm border-r-0 border-ink"
+      <ExampleConversation />
+    </section>
+
+    <section className="bg-accent px-(--gutter) py-[clamp(3rem,6vw,6rem)] text-accent-ink">
+      <div className="mb-40 flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
+        <h2 className="poster-headline text-[17vw] md:text-[clamp(3.5rem,9vw,9.5rem)] md:leading-[0.88]">
+          What lit up?
+        </h2>
+        <p className={`max-w-[20em] md:max-w-[40%] lg:max-w-[20em] ${lead}`}>
+          Pick a warning and start there. No light, just a noise? Type it in
+          instead.
+        </p>
+      </div>
+      <ProblemGrid />
+    </section>
+
+    <section id="pricing" className="grid scroll-mt-24 md:grid-cols-[1fr_1.5fr]">
+      <h2 className="sr-only">Pricing</h2>
+      {PLANS.map((plan) => (
+        <div
+          key={plan.name}
+          className={`min-w-0 px-(--gutter) py-[clamp(3rem,5vw,5rem)] ${
+            plan.highlighted ? "bg-ink text-paper" : "bg-paper text-ink"
+          }`}
+        >
+          <h3 className="section-heading text-[clamp(1.8rem,2.6vw,2.6rem)]">
+            {plan.name}
+          </h3>
+          <p
+            className={`mt-2 mb-6 flex flex-wrap items-baseline gap-x-4 leading-[0.95] font-bold ${
+              plan.highlighted ? "text-accent" : ""
             }`}
           >
-            <div
-              className={`flex flex-col justify-center gap-1 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4 ${
-                plan.highlighted
-                  ? "bg-accent text-accent-ink"
-                  : "bg-ink text-surface"
-              }`}
-            >
-              <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
-                {plan.name}
-              </h3>
-              {plan.highlighted && (
-                <span className="font-mono text-xs tracking-wider uppercase">
-                  Recommended
-                </span>
-              )}
-            </div>
-            <div className="px-3 py-5 sm:px-6 sm:py-6">
-              <p className="flex flex-wrap items-baseline gap-x-2 font-mono">
-                <span className="text-4xl tracking-tight sm:text-5xl">
-                  {plan.price}
-                </span>
-                <span className="text-sm text-ink-muted">/ month</span>
-              </p>
-              <p className="mt-2 text-sm text-ink-muted sm:text-base">
-                {plan.tagline}
-              </p>
-            </div>
-            <ul className="row-span-5 mx-3 grid grid-rows-subgrid sm:mx-6">
-              {plan.features.map((feature) => (
-                <li
-                  key={feature.text}
-                  className="flex items-start gap-1.5 border-t border-rule py-3 text-sm wrap-anywhere sm:gap-3 sm:text-base"
-                >
-                  {feature.included ? (
-                    <Check
-                      className="mt-0.5 size-4 shrink-0 text-accent sm:mt-1"
-                      aria-hidden
-                    />
-                  ) : (
-                    <X
-                      className="mt-0.5 size-4 shrink-0 text-ink-muted sm:mt-1"
-                      aria-hidden
-                    />
-                  )}
-                  <span
-                    className={feature.included ? "" : "text-ink-muted line-through"}
-                  >
-                    {feature.text}
-                  </span>
-                  {!feature.included && (
-                    <span className="sr-only">(not included)</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div className="flex px-3 pt-3 pb-5 sm:px-6 sm:pb-6">
-              <StartLink
-                variant={plan.highlighted ? "primary" : "outline"}
-                className="w-full px-2 text-balance"
+            <span className="-ml-[0.04em] text-[36vw] tracking-[-0.075em] md:text-[clamp(6rem,14vw,14rem)]">
+              {plan.price}
+            </span>
+            <span className={plan.highlighted ? "text-[1.4rem] tracking-tight" : "sr-only"}>
+              a month
+            </span>
+          </p>
+          <ul className="mb-7 text-[1.15rem]">
+            {plan.features.map((feature) => (
+              <li
+                key={feature.text}
+                className={`border-t py-2.5 ${
+                  plan.highlighted ? "border-paper/25" : "border-ink/20"
+                }`}
               >
-                Start free diagnosis
-              </StartLink>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 text-center text-sm text-pretty text-ink-muted">
-        Start free, upgrade anytime. 14-day refund on your first payment.
-      </p>
+                {feature.included ? (
+                  feature.text
+                ) : (
+                  <span className="text-ink-muted">
+                    <span aria-hidden>No {feature.text.toLowerCase()}</span>
+                    <span className="sr-only">{feature.text} (not included)</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <StartLink variant={plan.highlighted ? "primary" : "outline"}>
+            Start free diagnosis
+          </StartLink>
+          {plan.highlighted && (
+            <p className="mt-4 text-base text-rule">
+              Start free, upgrade anytime. 14-day refund on your first payment.
+            </p>
+          )}
+        </div>
+      ))}
     </section>
 
     <section
       id="faq"
-      className="scroll-mt-24 border-t border-rule bg-surface"
+      className="scroll-mt-24 px-(--gutter) py-[clamp(3.5rem,6vw,6rem)]"
     >
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[1fr_2fr] lg:gap-12">
-        <SectionTitle>FAQ</SectionTitle>
+      <h2 className="section-heading mb-40 text-[clamp(2.6rem,6vw,6rem)]">
+        Fair questions
+      </h2>
+      <div className="grid items-start md:grid-cols-[1fr_1.25fr] md:gap-[4vw]">
+        <details open className="rounded-sm border-2 border-ink p-6 lg:p-8">
+          <summary className="section-heading flex min-h-11 cursor-pointer list-none items-center text-[clamp(1.8rem,2.6vw,2.5rem)] hover:underline [&::-webkit-details-marker]:hidden">
+            {mechanicQuestion.q}
+          </summary>
+          <p className="mt-4">{mechanicQuestion.a}</p>
+        </details>
         <div>
-          <div className="divide-y divide-rule border-y-2 border-ink">
-            {FAQ.map(({ q, a }) => (
+          <div className="divide-y divide-rule">
+            {FAQ.filter((item) => item !== mechanicQuestion).map(({ q, a }) => (
               <details key={q} className="group">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold transition-colors duration-150 group-open:text-accent hover:text-accent sm:text-lg [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl leading-snug font-bold tracking-[-0.035em] hover:underline md:group-first:pt-0 lg:text-[1.35rem] [&::-webkit-details-marker]:hidden">
                   {q}
-                  <Plus
-                    className="size-5 shrink-0 text-accent group-open:hidden"
-                    aria-hidden
-                  />
-                  <Minus
-                    className="hidden size-5 shrink-0 text-accent group-open:block"
-                    aria-hidden
-                  />
+                  <Plus className="size-5 shrink-0 group-open:hidden" aria-hidden />
+                  <Minus className="hidden size-5 shrink-0 group-open:block" aria-hidden />
                 </summary>
-                <p className="max-w-prose pb-5 leading-relaxed text-ink-muted">
-                  {a}
-                </p>
+                <p className="max-w-prose pb-5 text-ink-muted">{a}</p>
               </details>
             ))}
           </div>
-          <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-medium text-accent">
+          <div className="mt-3 flex flex-wrap gap-x-5 text-base font-medium">
             <Link href="/terms" className={policyLinkClassName}>
               Terms
             </Link>
@@ -398,18 +342,18 @@ const Landing = () => (
       </div>
     </section>
 
-    <section id={FINAL_CTA_ID} className="scroll-mt-24 bg-accent text-accent-ink">
-      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-12 lg:py-24">
-        <div>
-          <h2 className="font-display text-6xl leading-none uppercase sm:text-7xl lg:text-8xl">
-            Your turn
-          </h2>
-          <p className="mt-4 max-w-sm text-pretty text-lg">
-            Tell us what your car is doing and get a free diagnosis in about
-            2 minutes.
-          </p>
-        </div>
-        <ProblemInput className="sm:p-6" />
+    <section
+      id={FINAL_CTA_ID}
+      className="scroll-mt-24 bg-accent px-(--gutter) py-[clamp(3rem,5vw,5rem)] text-accent-ink"
+    >
+      <h2 className="poster-headline text-[18vw] leading-[0.9]">
+        Get a clue.
+      </h2>
+      <div className="grid gap-5 pt-40 md:grid-cols-2 md:gap-8">
+        <p className={`${lead} md:pt-24`}>
+          Type the problem. Get an answer in about 2 minutes.
+        </p>
+        <ProblemInput className="bg-accent p-0" />
       </div>
     </section>
 

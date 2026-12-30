@@ -1,0 +1,84 @@
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-top: 1rem;
+}
+
+.car {
+  position: relative;
+  margin-inline: -0.5rem;
+}
+
+@media (width >= 48rem) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 2rem;
+    align-items: end;
+    padding-top: 0;
+  }
+
+  /* Keep the buttons in ProblemInput but share the car's grid area.
+     The form can grow (including validation errors) without shifting the pins. */
+  .heroInput {
+    display: contents;
+  }
+
+  .heroInput textarea {
+    min-height: 6.5rem;
+  }
+
+  .car,
+  .heroInput .examples {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    margin: -2.2vw 0 0;
+  }
+
+  .heroInput .examples {
+    position: relative;
+    z-index: 1;
+  }
+
+  .heroInput .examples button {
+    position: absolute;
+    width: max-content;
+    max-width: 44%;
+    padding-inline: clamp(0.5rem, 0.9vw, 0.8rem);
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    font-weight: 650;
+  }
+
+  /* Brakes, battery and steering, in the same order as the input examples. */
+  .heroInput .examples button:first-child {
+    left: 80%;
+    top: 92%;
+    translate: -50% -50%;
+  }
+
+  .heroInput .examples button:nth-child(2) {
+    left: 7%;
+    top: 15%;
+    translate: -35% -50%;
+  }
+
+  .heroInput .examples button:last-child {
+    left: 80%;
+    top: 12%;
+    translate: -50% -50%;
+  }
+}
+
+/* Only one light is lit, even with the pointer and keyboard on different buttons. */
+.lights:not(:has(button:is(:hover, :focus))) li:first-child button,
+.lights:not(:has(button:hover)) button:focus,
+.lights button:hover {
+  background-color: var(--color-warning-bg);
+  color: var(--color-ink);
+
+  svg {
+    stroke: currentColor;
+  }
+}
