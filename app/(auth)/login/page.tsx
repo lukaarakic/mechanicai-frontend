@@ -11,7 +11,9 @@ const LoginPage = () => {
   return (
     <Suspense
       fallback={
-        <div className="h-[42px] rounded-lg bg-white/5 animate-pulse mb-4" />
+        <p role="status" className="text-lg font-semibold">
+          Loading login form…
+        </p>
       }
     >
       <LoginForm />

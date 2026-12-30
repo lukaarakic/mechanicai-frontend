@@ -12,7 +12,7 @@ const ForgotPassword = () => {
     <>
       <AuthHeader
         title="Forgot password"
-        subtitle="No worries, we'll email you a reset link."
+        subtitle="Enter your email and we'll send you a reset link."
       />
 
       <ForgotPasswordForm />

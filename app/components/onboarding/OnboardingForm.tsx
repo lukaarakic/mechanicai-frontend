@@ -63,35 +63,29 @@ const OnboardingForm = ({ initialSeed }: { initialSeed: string }) => {
   return (
     // m-auto on the dialog, not items-center here: centring would push the top of
     // a dialog taller than a phone screen out of reach.
-    <div className="fixed inset-0 z-[70] flex overflow-y-auto bg-black/60 py-6 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[70] flex overflow-y-auto bg-ink/70 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="onboarding-title"
-        className="relative m-auto w-full max-w-lg px-4"
+        className="m-auto w-full min-w-0 max-w-lg rounded-sm border-2 border-ink bg-paper text-ink"
       >
-        <div className="absolute -inset-y-px inset-x-[15px] rounded-2xl bg-linear-to-b from-white/10 to-white/0 pointer-events-none" />
-        <div className="relative rounded-2xl border border-white/10 bg-[#0a0a0a] shadow-2xl shadow-black/60 p-6 sm:p-8">
-          <div className="mb-6">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span className="text-xs text-white/50 tracking-wide">
-                Step {step + 1} of 2
-              </span>
-            </div>
-            <h2
-              id="onboarding-title"
-              className="text-2xl font-semibold tracking-tight text-white"
-            >
-              {step === 0 ? "Set up your profile" : "Add your car"}
-            </h2>
-            <p className="mt-1.5 text-sm text-white/40">
-              {step === 0
-                ? "Personalize your profile before we get started."
-                : "DashClue tailors every diagnosis to your vehicle."}
-            </p>
-          </div>
+        <header className="border-b-2 border-ink bg-accent p-4 text-accent-ink sm:p-6">
+          <p className="text-base font-semibold">Step {step + 1} of 2</p>
+          <h2
+            id="onboarding-title"
+            className="section-heading mt-2 text-[clamp(1.9rem,8vw,2.4rem)]"
+          >
+            {step === 0 ? "Set up your profile" : "Add your car"}
+          </h2>
+          <p className="mt-2 text-base leading-snug">
+            {step === 0
+              ? "Choose an avatar and enter your name."
+              : "DashClue tailors every diagnosis to your vehicle."}
+          </p>
+        </header>
 
+        <div className="p-4 sm:p-6">
           {step === 0 && (
             <ProfileForm
               id={STEP_FORM_ID}
@@ -113,7 +107,7 @@ const OnboardingForm = ({ initialSeed }: { initialSeed: string }) => {
 
           <FormMessage error={errors.general} className="mt-4" />
 
-          <div className="mt-8 flex gap-3">
+          <div className="mt-5 flex gap-3">
             {step === 1 && (
               <Button
                 variant="outline"

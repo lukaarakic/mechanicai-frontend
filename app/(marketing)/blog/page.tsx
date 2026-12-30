@@ -15,23 +15,27 @@ const Blog = async () => {
   const posts = await getPosts();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h1 className="text-4xl font-semibold tracking-tight text-white">Blog</h1>
-      <p className="mt-3 text-white/70">
-        Car repair tips, warning light guides and maintenance advice.
-      </p>
+    <>
+      <header className="bg-accent text-accent-ink">
+        <div className="page-wrap pt-4 pb-8 md:pb-12">
+          <h1 className="page-title">Blog</h1>
+          <p className="mt-5 max-w-xl leading-snug md:text-xl">
+            Car repair tips, warning light guides and maintenance advice.
+          </p>
+        </div>
+      </header>
 
       {posts.length === 0 ? (
-        <p className="mt-12 text-white/50">No posts yet. Check back soon.</p>
+        <p className="page-wrap py-12 text-xl text-ink-muted">No posts yet. Check back soon.</p>
       ) : (
-        <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="page-wrap">
           {posts.map((post) => {
             const image = sanityImageUrl(post.mainImage, 800);
             return (
-              <li key={post.slug}>
+              <li key={post.slug} className="section-rule first:border-0">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group flex flex-col"
+                  className="page-split group items-start"
                 >
                   {image && (
                     <Image
@@ -39,28 +43,30 @@ const Blog = async () => {
                       alt={post.imageAlt ?? ""}
                       width={800}
                       height={450}
-                      className="aspect-video w-full rounded-xl border border-white/8 object-cover"
+                      className="aspect-video w-full rounded-sm border-2 border-ink object-cover"
                     />
                   )}
-                  <time
-                    dateTime={post.publishedAt}
-                    className="mt-4 text-xs text-white/50"
-                  >
-                    {format(post.publishedAt, "MMMM d, yyyy")}
-                  </time>
-                  <h2 className="mt-1 text-lg font-semibold text-white group-hover:underline">
-                    {post.title}
-                  </h2>
-                  <p className="mt-2 line-clamp-3 text-sm text-white/60">
-                    {post.description}
-                  </p>
+                  <div className="only:col-span-full">
+                    <time
+                      dateTime={post.publishedAt}
+                      className="text-base text-ink-muted"
+                    >
+                      {format(post.publishedAt, "MMMM d, yyyy")}
+                    </time>
+                    <h2 className="section-heading mt-2 text-[clamp(2rem,4vw,3.25rem)] group-hover:underline">
+                      {post.title}
+                    </h2>
+                    <p className="mt-4 max-w-[65ch] text-ink-muted">
+                      {post.description}
+                    </p>
+                  </div>
                 </Link>
               </li>
             );
           })}
         </ul>
       )}
-    </div>
+    </>
   );
 };
 

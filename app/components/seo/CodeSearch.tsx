@@ -39,7 +39,7 @@ const CodeSearch = ({ items }: { items: Item[] }) => {
           Enter an OBD2 code
         </label>
         <Search
-          className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-white/40"
+          className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-muted"
           aria-hidden
         />
         <input
@@ -49,22 +49,22 @@ const CodeSearch = ({ items }: { items: Item[] }) => {
           placeholder="Enter a code, e.g. P0420"
           autoComplete="off"
           spellCheck={false}
-          className="block w-full rounded-2xl border border-white/15 bg-white/[0.04] py-4 pr-4 pl-12 text-lg text-white uppercase outline-none transition-colors placeholder:text-white/40 placeholder:normal-case focus:border-white/30 focus:bg-white/[0.07]"
+          className="form-control block py-4 pl-12 font-semibold placeholder:font-normal md:text-lg"
         />
       </form>
 
       {results.length > 0 && (
-        <ul className="mt-3 divide-y divide-white/6 overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0b]">
+        <ul className="mt-3 divide-y divide-rule rounded-sm border-2 border-ink bg-paper text-ink">
           {results.map((item) => (
             <li key={item.code}>
               <Link
                 href={`/codes/${item.code.toLowerCase()}`}
-                className="flex gap-4 px-4 py-3 hover:bg-white/[0.04]"
+                className="index-link px-4 focus-visible:-outline-offset-4"
               >
-                <span className="w-14 shrink-0 font-mono text-sm font-semibold text-blue-300">
+                <span className="w-[4em] shrink-0 text-xl font-bold tabular-nums">
                   {item.code}
                 </span>
-                <span className="text-sm text-white/70">{item.title}</span>
+                <span className="flex-1 text-base font-normal">{item.title}</span>
               </Link>
             </li>
           ))}
@@ -72,7 +72,7 @@ const CodeSearch = ({ items }: { items: Item[] }) => {
       )}
 
       {q && results.length === 0 && (
-        <p className="mt-3 text-sm text-white/60">
+        <p className="mt-3 text-base font-medium">
           {unknownCode
             ? `We don't have a guide for ${q} yet. It may be specific to your car's make. Describe it below and DashClue will look into it for your car.`
             : "No matching codes. Try the full code, e.g. P0300."}

@@ -21,8 +21,8 @@ const Banner = ({
     role="status"
     className={
       tone === "success"
-        ? "mb-4 flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2.5 text-sm text-emerald-400"
-        : "mb-4 flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2.5 text-sm text-red-400"
+        ? "mb-5 rounded-sm bg-success-bg px-4 py-3 text-base font-medium text-success"
+        : "mb-5 rounded-sm bg-error px-4 py-3 text-base font-medium text-paper"
     }
   >
     {children}
@@ -44,7 +44,7 @@ const LoginForm = () => {
     <>
       <AuthHeader
         title="Welcome back"
-        subtitle="Log in to your account to continue"
+        subtitle="Log in to your account to continue."
       />
 
       {verified === "true" && (
@@ -102,7 +102,7 @@ const LoginForm = () => {
 
         <Link
           href="/forgot-password"
-          className="self-end text-xs text-white/40 transition-colors hover:text-white/70"
+          className="auth-link -my-2 self-end"
         >
           Forgot password?
         </Link>

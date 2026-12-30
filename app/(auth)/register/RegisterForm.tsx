@@ -1,5 +1,6 @@
 "use client";
 
+import { MailCheck } from "lucide-react";
 import BotCheck from "@/app/components/ui/BotCheck";
 import Button from "@/app/components/ui/Button";
 import Field from "@/app/components/ui/Field";
@@ -30,13 +31,13 @@ const RegisterForm = ({
     <>
       <AuthHeader
         title="Create an account"
-        subtitle="Diagnose car problems in minutes with DashClue"
+        subtitle="Start free. No card needed."
       />
 
       {(hasGuestChat || pendingProblem) && !state.success && (
         <div
           role="status"
-          className="mb-4 rounded-lg border border-blue-400/20 bg-blue-500/10 px-3 py-2.5 text-sm text-blue-200"
+          className="mb-5 rounded-sm bg-accent p-4 text-lg leading-snug font-semibold tracking-tight text-accent-ink"
         >
           {hasGuestChat
             ? "We saved your answers. Create a free account to see your diagnosis."
@@ -45,16 +46,17 @@ const RegisterForm = ({
       )}
 
       {state.success ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-6 text-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/20 text-lg">
-            ✓
-          </div>
-          <p className="text-sm text-emerald-400 font-medium">
+        <div className="flex flex-col gap-3">
+          <p
+            role="status"
+            className="flex items-center gap-3 rounded-sm bg-success-bg p-4 text-xl font-bold tracking-tight text-success"
+          >
+            <MailCheck aria-hidden className="size-6 shrink-0" />
             {state.pendingVerification
               ? "Check your email"
               : "Account created!"}
           </p>
-          <p className="text-xs text-white/50">
+          <p className="wrap-anywhere">
             {state.pendingVerification
               ? `${state.email} is already registered but not verified yet. We sent the verification link again. Open it to get started.`
               : `We sent a verification link to ${state.email}. Open it to get started.`}
@@ -65,7 +67,7 @@ const RegisterForm = ({
         <form
           action={action}
           aria-label="Register Form"
-          className="flex flex-col gap-4"
+          className="auth-form"
         >
           {signupPath && (
             <input type="hidden" name="signupPath" value={signupPath} />
@@ -111,7 +113,7 @@ const RegisterForm = ({
           <BotCheck attempt={state} />
           <FormMessage error={state.errors?.general} />
 
-          <Button className="mt-2 w-full" disabled={isPending}>
+          <Button className="w-full" disabled={isPending}>
             {isPending ? "Creating account…" : "Create account"}
           </Button>
         </form>

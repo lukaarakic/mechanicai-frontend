@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import ProblemInput from "@/app/components/landing/ProblemInput";
+import ProblemSection from "@/app/components/seo/ProblemSection";
+import { ProblemLinks } from "@/app/components/seo/GuideLinks";
 import JsonLd, { breadcrumbs } from "@/app/components/marketing/JsonLd";
-import { getProblems, groupBySystem, problemPath } from "@/app/lib/seo-content";
+import { getProblems, groupBySystem } from "@/app/lib/seo-content";
 
 // Refreshed daily so newly published pages appear in the lists.
 export const revalidate = 86400;
@@ -15,44 +15,31 @@ export const metadata: Metadata = {
 };
 
 const Problems = () => (
-  <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+  <>
     <JsonLd data={breadcrumbs([["Home", "/"], ["Car problems", "/problems"]])} />
 
-    <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-      Common car problems
-    </h1>
-    <p className="mt-4 max-w-2xl text-lg text-white/70">
-      Find your symptom to see what usually causes it, how urgent it is and what it costs to fix.
-    </p>
+    <header className="bg-accent text-accent-ink">
+      <div className="page-wrap pt-4 pb-8 md:pb-12">
+        <h1 className="page-title">Common car problems</h1>
+        <p className="mt-5 max-w-2xl leading-snug md:text-xl">
+          Find your symptom to see what usually causes it, how urgent it is and what it costs to fix.
+        </p>
+      </div>
+    </header>
 
-    <div className="mt-12 grid gap-10 md:grid-cols-2">
+    <div className="page-wrap">
       {groupBySystem(getProblems()).map(([system, entries]) => (
-        <section key={system}>
-          <h2 className="text-sm font-semibold tracking-wide text-white/50 uppercase">{system}</h2>
-          <ul className="mt-3 flex flex-col gap-2">
-            {entries.map((problem) => (
-              <li key={problem.slug}>
-                <Link
-                  href={problemPath(problem.slug)}
-                  className="text-blue-300 hover:text-blue-200"
-                >
-                  {problem.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <section key={system} className="page-split section-rule first:border-0">
+          <h2 className="section-heading">{system}</h2>
+          <ProblemLinks problems={entries} />
         </section>
       ))}
     </div>
 
-    <section className="mt-14 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-      <h2 className="text-xl font-semibold text-white">Don&apos;t see your problem?</h2>
-      <p className="mt-2 mb-5 text-sm text-white/60">
-        Describe what your car is doing and get a free diagnosis in about 2 minutes.
-      </p>
-      <ProblemInput />
-    </section>
-  </div>
+    <ProblemSection title="Don&apos;t see your problem?">
+      Describe what your car is doing and get a free diagnosis in about 2 minutes.
+    </ProblemSection>
+  </>
 );
 
 export default Problems;

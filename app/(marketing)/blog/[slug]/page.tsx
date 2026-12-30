@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
 import PostBody from "@/app/components/blog/PostBody";
-import ProblemInput from "@/app/components/landing/ProblemInput";
+import ProblemSection from "@/app/components/seo/ProblemSection";
 import { getPost, sanityImageUrl } from "@/app/lib/blog";
 import { SITE_URL } from "@/app/lib/site";
 
@@ -54,7 +54,7 @@ const BlogPost = async ({ params }: Props) => {
   };
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <article>
       <script
         type="application/ld+json"
         // Built from CMS fields; JSON.stringify output can't close the tag
@@ -64,70 +64,66 @@ const BlogPost = async ({ params }: Props) => {
         }}
       />
 
-      <Link href="/blog" className="text-sm text-white/60 hover:text-white">
-        ← All posts
-      </Link>
-      <time
-        dateTime={post.publishedAt}
-        className="mt-8 block text-sm text-white/50"
-      >
-        {format(post.publishedAt, "MMMM d, yyyy")}
-      </time>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-        {post.title}
-      </h1>
-      <p className="mt-4 text-lg text-white/70">{post.description}</p>
+      <header className="page-wrap pt-4 md:pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 text-base">
+          <Link href="/blog" className="index-link">
+            ← All posts
+          </Link>
+          <time dateTime={post.publishedAt} className="text-ink-muted">
+            {format(post.publishedAt, "MMMM d, yyyy")}
+          </time>
+        </div>
+        <h1 className="page-title section-rule mt-3 pt-6 text-[clamp(2.5rem,6vw,5.25rem)]">
+          {post.title}
+        </h1>
+        <p className="mt-5 max-w-[60ch] text-xl leading-snug tracking-tight md:text-2xl">
+          {post.description}
+        </p>
 
-      {image && (
-        <Image
-          src={image}
-          alt={post.imageAlt ?? ""}
-          width={1600}
-          height={900}
-          priority
-          className="mt-8 aspect-video w-full rounded-2xl border border-white/8 object-cover"
-        />
-      )}
+        {image && (
+          <Image
+            src={image}
+            alt={post.imageAlt ?? ""}
+            width={1600}
+            height={900}
+            priority
+            className="mt-8 aspect-video w-full rounded-sm border-2 border-ink object-cover"
+          />
+        )}
+      </header>
 
-      <div className="mt-12">
+      <div className="page-wrap py-8 md:py-12">
         <PostBody value={post.body ?? []} />
       </div>
 
       {(post.prevPost || post.nextPost) && (
-        <nav
-          aria-label="More posts"
-          className="mt-12 flex flex-col gap-3 border-t border-white/8 pt-6 text-sm sm:flex-row sm:justify-between"
-        >
-          {post.prevPost ? (
-            <Link
-              href={`/blog/${post.prevPost.slug}`}
-              className="text-blue-300 hover:text-blue-200"
-            >
-              ← {post.prevPost.title}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {post.nextPost && (
-            <Link
-              href={`/blog/${post.nextPost.slug}`}
-              className="text-blue-300 hover:text-blue-200 sm:text-right"
-            >
-              {post.nextPost.title} →
-            </Link>
-          )}
+        <nav aria-label="More posts" className="page-wrap">
+          <div className="section-rule grid grid-cols-1 gap-x-8 py-4 sm:grid-cols-2">
+            {post.prevPost ? (
+              <Link
+                href={`/blog/${post.prevPost.slug}`}
+                className="index-link"
+              >
+                ← {post.prevPost.title}
+              </Link>
+            ) : (
+              <span />
+            )}
+            {post.nextPost && (
+              <Link
+                href={`/blog/${post.nextPost.slug}`}
+                className="index-link sm:justify-end sm:text-right"
+              >
+                {post.nextPost.title} →
+              </Link>
+            )}
+          </div>
         </nav>
       )}
 
-      <section className="mt-16 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-        <h2 className="text-xl font-semibold text-white">
-          Not sure what&apos;s wrong with your car?
-        </h2>
-        <p className="mt-2 mb-5 text-sm text-white/60">
-          Describe it and get a free diagnosis in about 2 minutes.
-        </p>
-        <ProblemInput />
-      </section>
+      <ProblemSection title="Not sure what&apos;s wrong with your car?">
+        Describe it and get a free diagnosis in about 2 minutes.
+      </ProblemSection>
     </article>
   );
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { Clock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AuthHeader from "@/app/components/AuthHeader";
@@ -48,6 +49,7 @@ const ClaimGuestChat = () => {
   if (!failure) {
     return (
       <div role="status">
+        <Clock aria-hidden className="mb-4 size-12 rounded-sm bg-accent p-2 text-accent-ink" />
         <AuthHeader
           title="Preparing your diagnosis…"
           subtitle="This can take up to a minute. Please keep this page open."
@@ -57,12 +59,12 @@ const ClaimGuestChat = () => {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div>
       <AuthHeader
         title="We couldn't open your diagnosis"
         subtitle="Your description of the problem is saved for a new one."
       />
-      <FormMessage error={failure.error} />
+      <FormMessage error={failure.error} className="mb-4" />
       {failure.retry ? (
         <Button
           onClick={() => {

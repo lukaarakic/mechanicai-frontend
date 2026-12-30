@@ -38,7 +38,7 @@ const CarForm = ({ id, onSubmit, data, setData, errors }: CarFormProps) => {
   return (
     <form
       id={id}
-      className="@container section-rule flex flex-col gap-3 bg-paper pt-4 text-ink [[role=dialog]_&]:rounded-sm [[role=dialog]_&]:p-4"
+      className="@container section-rule flex flex-col gap-3 bg-paper pt-4 text-ink [[role=dialog]_&]:border-0 [[role=dialog]_&]:pt-0"
       // The dialog validates and shows its own messages.
       noValidate
       onSubmit={(e) => {
