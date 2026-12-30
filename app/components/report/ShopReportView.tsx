@@ -3,10 +3,10 @@ import type { Diagnosis } from "@/app/types/chat";
 import type { ShopReportContent, Verdict } from "@/app/types/shop-report";
 
 const VERDICT: Record<Verdict, { label: string; className: string }> = {
-  fair: { label: "Looks fair", className: "text-emerald-300" },
-  high: { label: "Looks high", className: "text-amber-300" },
-  low: { label: "Looks low", className: "text-blue-300" },
-  unclear: { label: "Can't tell", className: "text-white/70" },
+  fair: { label: "Looks fair", className: "bg-success-bg" },
+  high: { label: "Looks high", className: "bg-warning-bg" },
+  low: { label: "Looks low", className: "border-2 border-ink" },
+  unclear: { label: "Can't tell", className: "border-2 border-ink" },
 };
 
 const FITS = {
@@ -24,14 +24,16 @@ const Block = ({
   title: string;
   children: React.ReactNode;
 }) => (
-  <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
-    <h2 className="text-base font-semibold text-white">{title}</h2>
-    <div className="mt-3 text-sm text-white/70">{children}</div>
+  <section className="section-rule px-4 py-6 first:border-0 @lg:p-8 first:[&>h2]:text-[clamp(2rem,6cqw,3rem)]">
+    <h2 className="section-heading mb-4 text-[clamp(1.75rem,5cqw,2.25rem)]">
+      {title}
+    </h2>
+    {children}
   </section>
 );
 
 const Lines = ({ lines }: { lines: string[] }) => (
-  <ul className="flex list-disc flex-col gap-1.5 pl-5">
+  <ul className="list-disc space-y-2 pl-6">
     {lines.map((line) => (
       <li key={line}>{line}</li>
     ))}
@@ -49,77 +51,104 @@ const ShopReportView = ({
   const check = content.quote_check;
 
   return (
-    <div className="flex flex-col gap-4">
-      <Block title="Tell the shop">
-        <p>{content.tell_the_shop}</p>
-      </Block>
-
-      {check && (
-        <Block title="Your quote">
-          <p>
-            <strong className={VERDICT[check.verdict].className}>
-              {VERDICT[check.verdict].label}.
-            </strong>{" "}
-            {check.summary}
+    <div className="space-y-6 wrap-anywhere text-ink">
+      <div className="report-sheet @container rounded-sm border-2 border-ink bg-paper text-lg leading-snug">
+        <Block title="Tell the shop">
+          <p className="text-[clamp(1.35rem,3.8cqw,1.875rem)] leading-[1.3] font-semibold tracking-[-0.035em]">
+            {content.tell_the_shop}
           </p>
-          {check.items.length > 0 && (
-            <ul className="mt-4 flex flex-col gap-4 border-t border-white/10 pt-4">
-              {check.items.map((item, i) => (
-                <li key={i} className="break-inside-avoid">
-                  <p className="flex flex-wrap justify-between gap-x-4 font-medium text-white">
-                    <span>{item.item}</span>
-                    <span>{item.quoted}</span>
-                  </p>
-                  <p className="mt-0.5">
-                    <span className={VERDICT[item.verdict].className}>
-                      {VERDICT[item.verdict].label}
-                    </span>
-                    {item.typical &&
-                      ` · Typically ${usd(item.typical.low)} – ${usd(item.typical.high)}`}
-                    {` · ${FITS[item.fits_problem]}`}
-                  </p>
-                  {item.note && <p className="mt-0.5">{item.note}</p>}
-                </li>
-              ))}
-            </ul>
-          )}
-          {check.missing.length > 0 && (
-            <div className="mt-4 border-t border-white/10 pt-4">
-              <h3 className="mb-2 font-medium text-white">
-                Missing from the quote
-              </h3>
-              <Lines lines={check.missing} />
-            </div>
-          )}
         </Block>
-      )}
 
-      <Block title="Ask before you say yes">
-        <ol className="flex list-decimal flex-col gap-3 pl-5">
-          {content.questions.map((q) => (
-            <li key={q.question} className="break-inside-avoid">
-              <p className="font-medium text-white">{q.question}</p>
-              {q.good_answer && <p className="mt-0.5">{q.good_answer}</p>}
-            </li>
-          ))}
-        </ol>
-      </Block>
+        {check && (
+          <Block title="Your quote">
+            <p>
+              <strong
+                className={`mb-3 block w-fit rounded-sm px-4 py-2 text-2xl tracking-tight ${VERDICT[check.verdict].className}`}
+              >
+                {VERDICT[check.verdict].label}.
+              </strong>{" "}
+              {check.summary}
+            </p>
+            {check.items.length > 0 && (
+              <ul className="mt-6 divide-y divide-rule border-t border-rule">
+                {check.items.map((item, i) => (
+                  <li key={i} className="break-inside-avoid py-4 last:pb-0">
+                    <p className="grid grid-cols-[minmax(0,1fr)_fit-content(45%)] items-baseline gap-4 text-xl leading-tight font-bold tracking-[-0.035em] @lg:text-2xl">
+                      <span>{item.item}</span>
+                      <span className="text-right tabular-nums">
+                        {item.quoted}
+                      </span>
+                    </p>
+                    <p className="mt-3 flex flex-col items-start gap-1 text-base font-medium @2xl:flex-row @2xl:flex-wrap @2xl:items-baseline">
+                      <span
+                        className={`rounded-sm px-2 py-1 font-bold ${VERDICT[item.verdict].className}`}
+                      >
+                        {VERDICT[item.verdict].label}
+                      </span>
+                      {item.typical && (
+                        <span className="tabular-nums">
+                          <span className="hidden @2xl:inline">{" · "}</span>
+                          Typically {usd(item.typical.low)} –{" "}
+                          {usd(item.typical.high)}
+                        </span>
+                      )}
+                      <span>
+                        <span className="hidden @2xl:inline">{" · "}</span>
+                        {FITS[item.fits_problem]}
+                      </span>
+                    </p>
+                    {item.note && (
+                      <p className="mt-2 text-ink-muted">{item.note}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {check.missing.length > 0 && (
+              <div className="mt-6 border-t border-rule pt-4">
+                <h3 className="mb-3 text-xl font-bold tracking-tight @lg:text-2xl">
+                  Missing from the quote
+                </h3>
+                <Lines lines={check.missing} />
+              </div>
+            )}
+          </Block>
+        )}
 
-      {content.warning_signs.length > 0 && (
-        <Block title="Get a second opinion if">
-          <Lines lines={content.warning_signs} />
+        <Block title="Ask before you say yes">
+          <ol className="list-decimal divide-y divide-rule pl-8 marker:text-3xl marker:font-bold @lg:pl-12">
+            {content.questions.map((q) => (
+              <li
+                key={q.question}
+                className="break-inside-avoid py-4 pl-2 first:pt-0 last:pb-0"
+              >
+                <p className="text-xl leading-tight font-bold tracking-tight @lg:text-2xl">
+                  {q.question}
+                </p>
+                {q.good_answer && (
+                  <p className="mt-2 text-ink-muted">{q.good_answer}</p>
+                )}
+              </li>
+            ))}
+          </ol>
         </Block>
-      )}
 
-      {content.before_paying.length > 0 && (
-        <Block title="Before you pay">
-          <Lines lines={content.before_paying} />
-        </Block>
-      )}
+        {content.warning_signs.length > 0 && (
+          <Block title="Get a second opinion if">
+            <Lines lines={content.warning_signs} />
+          </Block>
+        )}
+
+        {content.before_paying.length > 0 && (
+          <Block title="Before you pay">
+            <Lines lines={content.before_paying} />
+          </Block>
+        )}
+      </div>
 
       <DiagnosisCard diagnosis={diagnosis} />
 
-      <p className="text-xs text-white/50">
+      <p className="text-base leading-normal text-ink-muted">
         Written by AI from the owner&apos;s description. DashClue has not
         inspected the car, prices are rough US estimates that vary by region and
         shop, and the report can be wrong. It does not replace a

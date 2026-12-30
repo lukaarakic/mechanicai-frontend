@@ -27,22 +27,24 @@ const History = async () => {
           {subscribed ? (
             <PaginatedHistory initialChats={chats} />
           ) : (
-            <div className="max-w-xl">
+            <>
               {reports.length > 0 && <ShopReportList reports={reports} />}
-              <h2 className="section-heading text-[1.75rem]">
-                Every past diagnosis, with Pro
-              </h2>
-              <p className="mt-3 text-lg">
-                Look back at what was wrong and what it should have cost. On
-                the free plan, your latest diagnostic stays on your Home page.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href="/settings/subscription">See Pro</ButtonLink>
-                <ButtonLink href="/dashboard" variant="outline">
-                  Go to Home
-                </ButtonLink>
+              <div className="max-w-xl">
+                <h2 className="section-heading text-[1.75rem]">
+                  Every past diagnosis, with Pro
+                </h2>
+                <p className="mt-3 text-lg">
+                  Look back at what was wrong and what it should have cost. On
+                  the free plan, your latest diagnostic stays on your Home page.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <ButtonLink href="/settings/subscription">See Pro</ButtonLink>
+                  <ButtonLink href="/dashboard" variant="outline">
+                    Go to Home
+                  </ButtonLink>
+                </div>
               </div>
-            </div>
+            </>
           )}
         </div>
       </div>

@@ -53,8 +53,8 @@ const ShareReport = ({
   }
 
   return (
-    <div className="flex w-full flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-      <label htmlFor="share-url" className="text-sm text-white/70">
+    <div className="grid w-full min-w-0 grid-cols-1 gap-4 @2xl:grid-cols-[1fr_auto]">
+      <label htmlFor="share-url" className="col-span-full text-base font-medium">
         Anyone with this link can read the report. Your name and email
         aren&apos;t on it.
       </label>
@@ -63,9 +63,9 @@ const ShareReport = ({
         readOnly
         value={url}
         onFocus={(e) => e.target.select()}
-        className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white"
+        className="form-control"
       />
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-4 @sm:flex-row">
         <Button onClick={copy}>{copied ? "Copied" : "Copy link"}</Button>
         <Button
           variant="outline"
@@ -75,7 +75,7 @@ const ShareReport = ({
           Stop sharing
         </Button>
       </div>
-      <FormMessage error={error} />
+      <FormMessage error={error} className="col-span-full" />
     </div>
   );
 };

@@ -34,13 +34,16 @@ const ReportForm = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6 print:hidden"
+      className="section-rule flex min-w-0 flex-col gap-4 pt-6 print:hidden"
     >
       <div>
-        <label htmlFor="quote" className="text-base font-semibold text-white">
+        <label
+          htmlFor="quote"
+          className="section-heading block text-[clamp(1.75rem,5cqw,2.25rem)]"
+        >
           {written ? "Got a new quote?" : "What did the shop quote you?"}
         </label>
-        <p id="quote-help" className="mt-1 text-sm text-white/60">
+        <p id="quote-help" className="mt-3 max-w-prose text-base text-ink-muted">
           Type or paste each line with its price. Leave out names, phone numbers
           and addresses.
           {!written &&
@@ -48,6 +51,7 @@ const ReportForm = ({
         </p>
       </div>
       <Textarea
+        className="min-h-48"
         id="quote"
         aria-describedby="quote-help"
         rows={5}
@@ -56,7 +60,7 @@ const ReportForm = ({
         onChange={(e) => setQuote(e.target.value)}
         placeholder={"Front brake pads $180\nLabor 1.5 h $210\nShop supplies $25"}
       />
-      <Button type="submit" disabled={isPending} className="w-fit">
+      <Button type="submit" disabled={isPending} className="w-full sm:w-fit">
         {isPending
           ? "Writing your report..."
           : written
@@ -64,13 +68,13 @@ const ReportForm = ({
             : "Write my report"}
       </Button>
       {isPending && (
-        <p role="status" className="text-sm text-white/60">
+        <p role="status" className="text-base font-medium text-ink-muted">
           This can take up to a minute.
         </p>
       )}
       <FormMessage error={error} />
       {written && updatesLeft !== null && (
-        <p className="text-xs text-white/50">
+        <p className="text-base text-ink-muted">
           {updatesLeft} {updatesLeft === 1 ? "update" : "updates"} left.
         </p>
       )}

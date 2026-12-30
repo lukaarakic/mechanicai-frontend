@@ -122,20 +122,22 @@ const SAMPLE: ShopReportContent = {
 };
 
 const SampleReportPage = () => (
-  <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-12">
-    <div>
-      <h1 className="text-2xl font-semibold tracking-tight text-white">
-        Sample Shop Report
-      </h1>
-      <p className="mt-1 text-sm text-white/60">
-        A made-up example of what you get for {REPORT_PRICE}, after your free
-        diagnosis.
-      </p>
+  <div className="report-page">
+    <header className="bg-accent text-accent-ink">
+      <div className="page-wrap max-w-4xl pt-4 pb-8 md:pb-12 print:p-0">
+        <h1 className="page-title">Sample Shop Report</h1>
+        <p className="mt-4 text-xl leading-snug md:text-2xl">
+          <strong>A made-up example</strong> of what you get for {REPORT_PRICE},
+          after your free diagnosis.
+        </p>
+      </div>
+    </header>
+    <div className="page-wrap max-w-4xl py-8 md:py-12 print:p-0">
+      <ShopReportView diagnosis={SAMPLE_DIAGNOSIS} content={SAMPLE} />
+      <StartLink className="mt-8 w-full sm:w-fit print:hidden">
+        Start with a free diagnosis
+      </StartLink>
     </div>
-    <ShopReportView diagnosis={SAMPLE_DIAGNOSIS} content={SAMPLE} />
-    <StartLink className="w-fit print:hidden">
-      Start with a free diagnosis
-    </StartLink>
   </div>
 );
 

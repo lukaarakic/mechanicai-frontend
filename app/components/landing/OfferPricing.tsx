@@ -7,45 +7,88 @@ import { registerHref } from "@/app/lib/signup-path";
 
 const OfferPricing = () => (
   <>
-    <div className="grid md:grid-cols-2">
-      {OFFERS.map((offer) => (
-        <div
-          key={offer.name}
-          className={cn(
-            "px-(--gutter) py-12",
-            offer.name === "Free" && "md:col-span-2",
-            offer.name === "Shop Report" && "bg-accent",
-            offer.name === "Pro" && "bg-ink text-paper",
-          )}
-        >
-          <h3 className="section-heading text-4xl">{offer.name}</h3>
-          <p>{offer.tagline}</p>
-          <p className="text-6xl font-bold">
-            {offer.price} <span className="text-xl">{offer.period}</span>
-          </p>
-          <ul className="my-6">
-            {offer.features.map(({ text, included }) => (
-              <li key={text}>
-                {included ? text : `No ${text.toLowerCase()}`}
-              </li>
-            ))}
-          </ul>
-          {offer.name === "Pro" ? (
-            <ButtonLink href={registerHref("/")}>{offer.cta}</ButtonLink>
-          ) : (
-            <StartLink variant="outline">{offer.cta}</StartLink>
-          )}
-          {offer.name === "Shop Report" && (
-            <p className="mt-4">
-              <Link href="/sample-report" className="underline">
-                See a sample report
-              </Link>
+    <div className="grid grid-cols-1 wrap-anywhere md:grid-cols-2">
+      {OFFERS.map((offer) => {
+        const features = offer.features.map(({ text, included }) =>
+          included ? text : `No ${text.toLowerCase()}`,
+        );
+
+        if (offer.name === "Free") {
+          return (
+            <div
+              key={offer.name}
+              className="grid items-center gap-6 bg-paper px-(--gutter) py-8 md:col-span-2 md:grid-cols-[auto_1fr_auto] md:gap-[3vw]"
+            >
+              <p className="poster-headline text-[32vw] leading-[0.95] md:text-[clamp(5rem,9vw,9rem)]">
+                {offer.price} {offer.period}
+              </p>
+              <div>
+                <h3 className="section-heading">{offer.name}</h3>
+                <p className="mt-2 leading-snug">{offer.tagline}</p>
+                <p className="mt-2 text-base text-ink-muted">
+                  {features.join(", ")}
+                </p>
+              </div>
+              <StartLink variant="outline">{offer.cta}</StartLink>
+            </div>
+          );
+        }
+
+        const pro = offer.name === "Pro";
+        return (
+          <div
+            key={offer.name}
+            className={cn(
+              "grid grid-cols-1 gap-6 px-(--gutter) py-8 md:row-span-4 md:grid-rows-subgrid md:py-12",
+              pro ? "bg-ink text-paper" : "bg-accent text-accent-ink",
+            )}
+          >
+            <div>
+              <h3 className="section-heading">{offer.name}</h3>
+              <p className="mt-3 leading-snug lg:text-xl">{offer.tagline}</p>
+            </div>
+            <p className="flex flex-wrap items-baseline gap-x-4 gap-y-2 font-bold">
+              <span
+                className={cn(
+                  "poster-headline text-[32vw] leading-[0.95] tracking-[-0.075em] md:text-[clamp(6rem,13vw,13rem)]",
+                  pro && "text-accent",
+                )}
+              >
+                {offer.price}
+              </span>
+              <span className="text-xl tracking-tight lg:text-2xl">
+                {offer.period}
+              </span>
             </p>
-          )}
-        </div>
-      ))}
+            <ul
+              className={cn(
+                "divide-y self-start border-y leading-snug",
+                pro ? "divide-rule border-rule" : "divide-ink border-ink",
+              )}
+            >
+              {features.map((feature) => (
+                <li key={feature} className="py-3">
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-start gap-x-6 gap-y-2">
+              {pro ? (
+                <ButtonLink href={registerHref("/")}>{offer.cta}</ButtonLink>
+              ) : (
+                <StartLink variant="outline">{offer.cta}</StartLink>
+              )}
+              {offer.name === "Shop Report" && (
+                <Link href="/sample-report" className="auth-link min-h-13">
+                  See a sample report
+                </Link>
+              )}
+            </div>
+          </div>
+        );
+      })}
     </div>
-    <p className="px-(--gutter) py-5 text-base">
+    <p className="border-b border-rule px-(--gutter) py-4 text-base text-ink-muted">
       Full refund within 14 days of your first Pro payment or of buying a Shop
       Report.
     </p>

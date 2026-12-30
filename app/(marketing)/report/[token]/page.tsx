@@ -20,19 +20,21 @@ const SharedReportPage = async ({
   if (!report) notFound();
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-12">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">
-          Shop Report
-        </h1>
-        <p className="mt-1 mb-4 text-sm text-white/60">
-          {report.diagnosis.summary} · {report.diagnosis.vehicle}
-        </p>
-        <div className="print:hidden">
-          <PrintButton />
+    <div className="report-page">
+      <header className="bg-accent text-accent-ink">
+        <div className="page-wrap max-w-4xl pt-4 pb-8 md:pb-12 print:p-0">
+          <h1 className="page-title">Shop Report</h1>
+          <p className="mt-4 leading-snug md:text-xl">
+            {report.diagnosis.summary} · {report.diagnosis.vehicle}
+          </p>
+          <div className="mt-6 print:hidden">
+            <PrintButton />
+          </div>
         </div>
+      </header>
+      <div className="page-wrap max-w-4xl py-8 md:py-12 print:p-0">
+        <ShopReportView diagnosis={report.diagnosis} content={report.content} />
       </div>
-      <ShopReportView diagnosis={report.diagnosis} content={report.content} />
     </div>
   );
 };

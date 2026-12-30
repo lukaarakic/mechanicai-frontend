@@ -33,26 +33,27 @@ const ReportPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { access, content } = report;
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 lg:px-8">
+    <div className="report-page @container mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 wrap-anywhere sm:px-8 md:pb-16 print:block print:max-w-none print:p-0">
       <div>
         <Link
           href={`/chat/${id}`}
-          className="text-sm text-white/60 underline underline-offset-2 hover:text-white print:hidden"
+          className="auth-link print:hidden"
         >
           Back to the diagnosis
         </Link>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white">
+        <h1 className="section-rule section-heading mt-4 pt-6 text-[clamp(2.5rem,7cqw,3.5rem)] print:mt-0 print:border-0 print:pt-0">
           Shop Report
         </h1>
-        <p className="mt-1 text-sm text-white/60">
-          {report.diagnosis.summary} · {report.diagnosis.vehicle}
+        <p className="mt-3 text-lg leading-snug text-ink-muted">
+          <strong className="text-ink">{report.diagnosis.summary}</strong> ·{" "}
+          {report.diagnosis.vehicle}
           {report.written_at && ` · ${formatDate(report.written_at)}`}
         </p>
       </div>
 
       {content && (
         <>
-          <div className="flex flex-wrap items-start gap-2 print:hidden">
+          <div className="flex flex-wrap items-start gap-4 print:hidden">
             <PrintButton />
             <ShareReport
               chatId={id}
@@ -78,11 +79,11 @@ const ReportPage = async ({ params }: { params: Promise<{ id: string }> }) => {
             updatesLeft={report.generations_remaining}
             maxLength={QUOTE_MAX_LENGTH}
           />
-          <p className="text-sm text-white/60 print:hidden">
+          <p className="text-base text-ink-muted print:hidden">
             Something unclear?{" "}
             <Link
               href={`/chat/${id}`}
-              className="underline underline-offset-2 hover:text-white"
+              className="font-bold text-ink underline underline-offset-4 hover:bg-ink hover:text-paper"
             >
               Ask a follow-up question
             </Link>
@@ -92,7 +93,7 @@ const ReportPage = async ({ params }: { params: Promise<{ id: string }> }) => {
       ) : report.for_sale ? (
         <div className="flex flex-col gap-3 print:hidden">
           {content && (
-            <p className="text-sm text-white/60">
+            <p className="text-base text-ink-muted">
               Updates and follow-up questions for this report have ended. You
               can keep reading, printing and sharing it.
             </p>
@@ -102,7 +103,7 @@ const ReportPage = async ({ params }: { params: Promise<{ id: string }> }) => {
       ) : (
         <ButtonLink
           href="/settings/subscription"
-          className="w-fit print:hidden"
+          className="w-full sm:w-fit print:hidden"
         >
           See Pro
         </ButtonLink>

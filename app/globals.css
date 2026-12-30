@@ -482,13 +482,103 @@
 
 /* Printed pages: dark text on white paper, whatever the screen theme is. */
 @media print {
+  :root {
+    color-scheme: light;
+    --color-ink: CanvasText;
+    --color-paper: Canvas;
+  }
+
   html,
   body,
   body * {
     background: transparent !important;
     box-shadow: none !important;
-    color: #111 !important;
-    border-color: #bbb !important;
+    color: var(--color-ink) !important;
+    border-color: var(--color-ink) !important;
+  }
+
+  .report-page :is(button, form, summary) {
+    display: none !important;
+  }
+
+  .report-page div.border-2 {
+    border-width: 0.5pt;
+    border-radius: 0;
+  }
+
+  .report-page div.section-rule,
+  .report-sheet section + section {
+    border-top-width: 0.5pt;
+  }
+
+  .report-page :is(div, p, li, span, strong) {
+    font-size: 10.5pt;
+    line-height: 1.3;
+    letter-spacing: normal;
+  }
+
+  .report-page :is(h1, h2, h3, h4) {
+    break-after: avoid;
+    break-inside: avoid;
+    font-size: 13pt;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 4pt;
+  }
+
+  .report-page h1 {
+    font-size: 18pt;
+  }
+
+  .report-page :is(li, p) {
+    break-inside: avoid;
+  }
+
+  .report-page h1 + p {
+    margin-block: 0 8pt;
+  }
+
+  .report-sheet section {
+    padding: 6pt 9pt;
+  }
+
+  .report-sheet :is(ul, ol, div, p) {
+    margin-block: 0;
+    padding-block: 0;
+  }
+
+  .report-sheet :is(ul, div) {
+    margin-top: 4pt;
+  }
+
+  .report-sheet li {
+    margin-block: 0;
+    padding-block: 2pt;
+  }
+
+  .report-sheet li::marker {
+    font-size: 11pt;
+  }
+
+  .report-sheet strong,
+  .report-sheet span {
+    display: inline;
+    padding: 0;
+    border: 0;
+  }
+
+  .report-sheet li p {
+    display: block;
+  }
+
+  .report-sheet ul li p:first-child {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .report-sheet + div {
+    overflow: visible;
+    break-inside: avoid;
   }
 }
 

@@ -45,7 +45,10 @@ const BuyReportButton = ({ chatId }: { chatId: string }) => {
   // No button here, so nobody pays again while waiting.
   if (delayed) {
     return (
-      <p role="status" className="text-sm text-white/70">
+      <p
+        role="status"
+        className="rounded-sm border-2 border-ink bg-paper p-4 font-medium wrap-anywhere text-ink"
+      >
         Thanks, your payment went through. Your report is taking longer than
         usual to unlock. Refresh this page in a few minutes, and if it is still
         locked, write to {CONTACT_EMAIL}.
@@ -54,8 +57,9 @@ const BuyReportButton = ({ chatId }: { chatId: string }) => {
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2">
       <Button
+        className="w-full @lg:w-fit"
         onClick={handleClick}
         disabled={!ready || isPending || activating}
       >

@@ -42,7 +42,10 @@ const Chat = async ({ params }: { params: Promise<{ id: string }> }) => {
 
   const afterDiagnosis =
     shop_report?.access || shop_report?.ready ? (
-      <ButtonLink href={`/chat/${id}/report`} className="w-fit">
+      <ButtonLink
+        href={`/chat/${id}/report`}
+        className="w-full sm:w-fit print:hidden"
+      >
         {shop_report.ready ? "Open your Shop Report" : "Make your Shop Report"}
       </ButtonLink>
     ) : shop_report?.for_sale ? (

@@ -30,37 +30,39 @@ const ShopReportOffer = ({ chatId }: { chatId: string }) => {
     <section
       ref={ref}
       aria-labelledby="shop-report-offer"
-      className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6"
+      className="@container flex flex-col gap-4 rounded-sm bg-accent p-4 text-base wrap-anywhere text-accent-ink sm:p-6 print:hidden"
     >
       <div>
         <h2
           id="shop-report-offer"
-          className="text-base font-semibold text-white"
+          className="section-heading text-[1.65rem] @lg:text-[1.75rem]"
         >
           Taking it to a shop? Get a Shop Report
         </h2>
-        <p className="mt-1 text-sm text-white/60">
+        <p className="mt-2">
           {REPORT_PRICE} once, for this problem. No subscription.
         </p>
       </div>
-      <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm text-white/70">
+      <ul className="divide-y divide-ink border-y border-ink">
         {REPORT_FEATURES.map((feature) => (
-          <li key={feature}>{feature}</li>
+          <li key={feature} className="py-2">
+            {feature}
+          </li>
         ))}
       </ul>
       <BuyReportButton chatId={chatId} />
-      <p className="text-sm text-white/60">
+      <p className="flex flex-col gap-x-3 leading-snug @xl:flex-row @xl:items-center">
         <Link
           href="/sample-report"
           target="_blank"
-          className="underline underline-offset-2 hover:text-white"
+          className="auth-link shrink-0"
         >
           See a sample report
         </Link>
-        {" · "}
+        <span className="hidden @xl:inline">{" · "}</span>
         <Link
           href="/settings/subscription"
-          className="underline underline-offset-2 hover:text-white"
+          className="auth-link max-w-full"
         >
           Or get reports for every problem with Pro, {PRO_PRICE} a year
         </Link>
