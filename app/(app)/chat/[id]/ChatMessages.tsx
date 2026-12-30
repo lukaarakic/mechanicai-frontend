@@ -10,7 +10,6 @@ import {
   useState,
   useTransition,
 } from "react";
-import sendMessageAction from "@/app/lib/actions/chat/send-message";
 import { ChatMessagesProps, Message, SendMessageState } from "@/app/types/chat";
 import Avatar from "@/app/components/ui/Avatar";
 import { ButtonLink } from "@/app/components/ui/Button";
@@ -36,10 +35,11 @@ const scrollToBottom = (el: HTMLElement | null, behavior: ScrollBehavior) => {
 };
 
 const ChatMessages = ({
-  chatId,
   messages,
   messagesRemaining,
   user,
+  sendMessage,
+  footer,
 }: ChatMessagesProps) => {
   const [serverError, setServerError] =
     useState<SendMessageState["error"]>(null);
@@ -88,7 +88,7 @@ const ChatMessages = ({
     startTransition(async () => {
       addOptimisticMessage({ id: crypto.randomUUID(), content, role: "user" });
 
-      const result = await sendMessageAction(chatId, content);
+      const result = await sendMessage(content);
 
       if (result.error) {
         setServerError(result.error);
@@ -164,7 +164,9 @@ const ChatMessages = ({
         )}
       </div>
 
-      {limitReached ? (
+      {footer ? (
+        footer
+      ) : limitReached ? (
         <div className="sticky bottom-0 mt-auto flex flex-col items-center gap-3 bg-black/80 pb-6 pt-4 text-center backdrop-blur-sm">
           <p className="text-sm text-white/50">
             You&apos;ve used all free messages in this chat.

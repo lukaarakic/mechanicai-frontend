@@ -7,6 +7,7 @@ const AUTH_ROUTES = [
   "/forgot-password",
   "/reset-password",
   "/verify",
+  "/start",
 ];
 // The app itself, for signed-in users only. Every other path is public, and
 // one that doesn't exist gets the 404 page rather than a login redirect, so

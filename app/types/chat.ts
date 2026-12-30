@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 // Mirrors DiagnosisReport in the backend (app/services/diagnosis_report.rb).
 export type Diagnosis = {
   summary: string;
@@ -30,7 +32,6 @@ export type Message = {
 };
 
 export type ChatMessagesProps = {
-  chatId: string;
   messages: Message[];
   // null for Pro users (no limit).
   messagesRemaining: number | null;
@@ -38,6 +39,9 @@ export type ChatMessagesProps = {
     avatar: string | null;
     first_name: string | null;
   };
+  sendMessage: (content: string) => Promise<SendMessageState>;
+  // Shown instead of the message box.
+  footer?: ReactNode;
 };
 
 export type SendMessageState = {
