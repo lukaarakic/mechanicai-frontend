@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { savePendingProblem } from "@/app/lib/pending-problem";
 import { startHref } from "@/app/lib/signup-path";
@@ -22,9 +23,16 @@ const ProblemGrid = () => {
 
   return (
     <>
-      <ul className={`${styles.lights} grid grid-cols-3 rounded-sm bg-ink p-2 text-paper md:grid-cols-6 lg:p-6`}>
-        {warningNames.map((label) => (
-          <li key={label} className="min-w-0">
+      <ul
+        data-reveal="lights"
+        className={`${styles.lights} grid grid-cols-3 rounded-sm bg-ink p-2 text-paper md:grid-cols-6 lg:p-6`}
+      >
+        {warningNames.map((label, i) => (
+          <li
+            key={label}
+            className="min-w-0"
+            style={{ "--light": i } as CSSProperties}
+          >
             <button
               type="button"
               onClick={() => start(label)}

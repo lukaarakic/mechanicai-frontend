@@ -123,6 +123,134 @@
   }
 }
 
+/* Entrances. Reveal.tsx sets data-reveal-state; without it nothing is hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="wait"]:not([data-reveal="lights"]) {
+    opacity: 0;
+  }
+
+  [data-reveal-state="in"] {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-reveal="right"][data-reveal-state="in"] {
+    animation-name: from-right;
+  }
+
+  [data-reveal="left"][data-reveal-state="in"] {
+    animation-name: from-left;
+  }
+
+  [data-reveal="drop"][data-reveal-state="in"] {
+    animation-name: drop;
+    animation-duration: 0.6s;
+  }
+
+  [data-reveal="stamp"][data-reveal-state="in"] {
+    animation-name: stamp;
+    animation-duration: 0.35s;
+  }
+
+  [data-reveal="lights"][data-reveal-state="in"] {
+    animation: none;
+  }
+
+  [data-reveal-state="in"] .reveal-fill {
+    transform-origin: left;
+    animation: fill 0.3s ease-out 0.55s backwards;
+  }
+
+  [data-reveal-state="in"] .reveal-fill + .reveal-fill {
+    animation-delay: 0.75s;
+  }
+
+  [data-reveal-state="in"] .reveal-fill + .reveal-fill + .reveal-fill {
+    animation-delay: 0.95s;
+  }
+
+  .rise-in {
+    animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+
+  .slide-up {
+    animation: slide-up 0.25s ease-out;
+  }
+
+  /* Arrows lean towards where the button leads. */
+  :is(a, button) > .lucide-arrow-right {
+    transition: translate 150ms;
+  }
+
+  :is(a, button):hover > .lucide-arrow-right {
+    translate: 4px;
+  }
+
+  /* Questions and repair steps open smoothly where the browser supports it. */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 200ms ease-out,
+      content-visibility 200ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    translate: 18px;
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    translate: -18px;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -32px;
+    rotate: 5deg;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    translate: 0 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

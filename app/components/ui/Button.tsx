@@ -19,7 +19,7 @@ export const buttonClassName = (
   cn(
     "inline-flex min-h-13 min-w-11 max-w-full cursor-pointer items-center justify-center gap-2.5",
     "rounded-sm border-2 px-6 py-3 text-center text-[1.0625rem] leading-tight font-bold wrap-anywhere",
-    "transition-colors duration-150",
+    "transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.98]",
     "disabled:pointer-events-none disabled:border-ink-muted disabled:bg-rule disabled:text-ink",
 
     variant === "primary" &&

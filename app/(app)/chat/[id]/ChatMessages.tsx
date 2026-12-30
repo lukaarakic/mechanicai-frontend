@@ -114,7 +114,14 @@ const ChatMessages = ({
             key={message.id}
             ref={message.id === lastMessage?.id ? lastMessageRef : undefined}
             // Clear the sticky header and leave room for context on the public page.
-            className="flex scroll-mt-[var(--chat-offset,6.5rem)] flex-col"
+            className={cn(
+              "flex scroll-mt-[var(--chat-offset,6.5rem)] flex-col",
+              // A sent message gets a new id once it is saved, so only its
+              // first appearance animates.
+              message.id === lastMessage?.id &&
+                (message.role === "assistant" || isPending) &&
+                "rise-in",
+            )}
           >
             <span className="sr-only">
               {message.role === "user" ? "You" : "DashClue"}
@@ -145,10 +152,10 @@ const ChatMessages = ({
 
         {isPending && (
           <div
-            className="flex items-center gap-2 text-base font-semibold"
+            className="rise-in flex items-center gap-2 text-base font-semibold"
             role="status"
           >
-            <Clock3 className="size-5 shrink-0" aria-hidden />
+            <Clock3 className="size-5 shrink-0 animate-[spin_2.5s_linear_infinite]" aria-hidden />
             <span className="sr-only">DashClue is typing…</span>
             <span aria-hidden>DashClue is thinking…</span>
           </div>

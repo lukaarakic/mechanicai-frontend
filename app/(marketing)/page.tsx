@@ -5,6 +5,7 @@ import { Minus, Plus } from "lucide-react";
 import ProblemInput from "../components/landing/ProblemInput";
 import ExampleConversation from "../components/landing/ExampleConversation";
 import styles from "../components/landing/Landing.module.css";
+import Reveal from "../components/ui/Reveal";
 import SampleDiagnosis from "../components/landing/SampleDiagnosis";
 import ProblemGrid from "../components/landing/ProblemGrid";
 import MobileStickyCta from "../components/landing/MobileStickyCta";
@@ -167,7 +168,9 @@ const Landing = () => (
             strokeWidth="7"
           >
             <path
+              className={styles.pinLines}
               d="M304 486L110 155M874 400L1235 122M905 730L1230 940"
+              pathLength="1"
               vectorEffect="non-scaling-stroke"
               strokeWidth="2"
             />
@@ -208,7 +211,9 @@ const Landing = () => (
           contact a mechanic.
         </p>
       </div>
-      <SampleDiagnosis />
+      <Reveal>
+        <SampleDiagnosis />
+      </Reveal>
     </section>
 
     <section
@@ -229,7 +234,9 @@ const Landing = () => (
           see the difficulty, tools and main steps.
         </p>
       </div>
-      <ExampleConversation />
+      <Reveal>
+        <ExampleConversation />
+      </Reveal>
     </section>
 
     <section className="bg-accent px-(--gutter) py-[clamp(3rem,6vw,6rem)] text-accent-ink">
@@ -242,7 +249,9 @@ const Landing = () => (
           instead.
         </p>
       </div>
-      <ProblemGrid />
+      <Reveal>
+        <ProblemGrid />
+      </Reveal>
     </section>
 
     <section id="pricing" className="grid scroll-mt-24 md:grid-cols-[1fr_1.5fr]">

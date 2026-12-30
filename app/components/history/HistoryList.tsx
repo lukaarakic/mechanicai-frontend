@@ -22,8 +22,12 @@ const HistoryList = ({ solutions }: { solutions: ChatSummary[] }) => {
 
   return (
     <ul className="@container divide-y divide-rule border-b border-rule">
-      {solutions.map((solution) => (
-        <li key={solution.id} className="first:*:pt-0">
+      {solutions.map((solution, i) => (
+        <li
+          key={solution.id}
+          className="rise-in first:*:pt-0"
+          style={{ animationDelay: `${Math.min(i, 6) * 60}ms` }}
+        >
           <HistoryCard chat={solution} />
         </li>
       ))}

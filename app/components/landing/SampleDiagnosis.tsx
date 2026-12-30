@@ -11,7 +11,10 @@ const causes: { name: string; likelihood: Likelihood }[] = [
 const segments = { High: 3, Medium: 2, Low: 1 };
 
 const SampleDiagnosis = () => (
-  <article className="@container min-w-0 overflow-hidden rounded-sm bg-paper text-ink md:rotate-[1.2deg]">
+  <article
+    data-reveal="drop"
+    className="@container min-w-0 overflow-hidden rounded-sm bg-paper text-ink md:rotate-[1.2deg]"
+  >
     <div className="bg-warning-bg px-4 py-7 font-[550] text-warning @lg:px-8">
       <p>2019 Volkswagen Golf 1.5 TSI</p>
       <h3 className="my-3.5 text-[clamp(2rem,11.8cqw,2.6rem)] leading-[0.95] font-bold tracking-[-0.06em] @sm:text-[clamp(2.6rem,10.2cqw,5rem)]">
@@ -39,7 +42,7 @@ const SampleDiagnosis = () => (
                 <span
                   key={level}
                   className={`h-3.5 flex-1 rounded-xs border-2 border-ink ${
-                    level <= segments[likelihood] ? "bg-ink" : ""
+                    level <= segments[likelihood] ? "reveal-fill bg-ink" : ""
                   }`}
                 />
               ))}

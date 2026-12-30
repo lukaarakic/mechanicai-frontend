@@ -16,7 +16,10 @@ const exchanges = [
 ];
 
 const DriverMessage = ({ children }: { children: string }) => (
-  <li className="max-w-3/4 self-end rounded-sm bg-ink px-[1.15rem] py-3 text-xl leading-snug tracking-[-0.03em] text-paper">
+  <li
+    data-reveal="right"
+    className="max-w-3/4 self-end rounded-sm bg-ink px-[1.15rem] py-3 text-xl leading-snug tracking-[-0.03em] text-paper"
+  >
     <span className="sr-only">Driver: </span>
     {children}
   </li>
@@ -30,7 +33,10 @@ const ExampleConversation = () => (
     <DriverMessage>Squealing from the front when I brake.</DriverMessage>
     {exchanges.map(({ question, answer }, index) => (
       <Fragment key={question}>
-        <li className="flex items-center gap-4 py-2 text-[1.35rem] leading-[1.15] font-bold tracking-[-0.045em] lg:text-[1.6rem]">
+        <li
+          data-reveal="left"
+          className="flex items-center gap-4 py-2 text-[1.35rem] leading-[1.15] font-bold tracking-[-0.045em] lg:text-[1.6rem]"
+        >
           <span className="sr-only">DashClue asks </span>
           <span
             aria-hidden
@@ -43,7 +49,10 @@ const ExampleConversation = () => (
         <DriverMessage>{answer}</DriverMessage>
       </Fragment>
     ))}
-    <li className="mt-3 rounded-sm border-2 border-ink bg-warning-bg px-5 py-[1.1rem] text-[1.35rem] leading-snug font-bold tracking-[-0.045em] text-warning lg:text-[1.7rem]">
+    <li
+      data-reveal="stamp"
+      className="mt-3 rounded-sm border-2 border-ink bg-warning-bg px-5 py-[1.1rem] text-[1.35rem] leading-snug font-bold tracking-[-0.045em] text-warning lg:text-[1.7rem]"
+    >
       <span className="sr-only">DashClue diagnosis: </span>
       Likely worn brake pads
     </li>
