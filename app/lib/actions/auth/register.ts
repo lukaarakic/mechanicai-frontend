@@ -1,8 +1,8 @@
 "use server";
 
+import { BOT_CHECK_ERROR, isLikelyBot } from "@/app/lib/bot-check";
 import { RegisterSchema } from "@/app/lib/validations/user-validation";
 import { apiFetch } from "@/app/lib/api";
-import { BOT_CHECK_ERROR, isLikelyBot } from "@/app/lib/bot-check";
 
 type RegisterState = {
   errors: {
