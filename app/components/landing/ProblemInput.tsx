@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useId, useRef, useState, useTransition } from "react";
+import { useCallback, useId, useRef, useState, useTransition } from "react";
 import { ArrowRight } from "lucide-react";
 import { savePendingProblem } from "@/app/lib/pending-problem";
 import { startHref } from "@/app/lib/signup-path";
@@ -38,6 +38,11 @@ const ProblemInput = ({
   const id = inputId ?? generatedId;
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState(defaultText);
+  // Keeps what was typed before hydration, which React would otherwise ignore.
+  const attachTextarea = useCallback((el: HTMLTextAreaElement | null) => {
+    textareaRef.current = el;
+    if (el?.value) setText(el.value);
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -68,7 +73,7 @@ const ProblemInput = ({
           </label>
           <textarea
             id={id}
-            ref={textareaRef}
+            ref={attachTextarea}
             value={text}
             rows={2}
             maxLength={MESSAGE_MAX_LENGTH}
