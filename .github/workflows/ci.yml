@@ -25,3 +25,59 @@ jobs:
       - run: npm run build
         env:
           API_URL: http://localhost:3000/api/v1
+
+  # The browser tests, against the real API. See e2e/README.md.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready" --health-interval=5s --health-timeout=5s --health-retries=10
+    env:
+      E2E_BACKEND_DIR: ${{ github.workspace }}/backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: lukaarakic/mechanicai-backend
+          path: backend
+          fetch-depth: 0
+          persist-credentials: false
+
+      # A change that spans both repositories uses the same branch name in both.
+      - name: Add the API's branch of the same name, if there is one
+        working-directory: backend
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if [ "$BRANCH" != main ] && git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
+            git -c user.name=ci -c user.email=ci@localhost merge --no-edit "refs/remotes/origin/$BRANCH"
+          fi
+          git log -1 --oneline
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          working-directory: backend
+          bundler-cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-report
+          path: e2e/.report
+          retention-days: 7
