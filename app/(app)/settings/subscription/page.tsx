@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Check } from "lucide-react";
 import SubscribeButton from "./SubscribeButton";
 import CancelButton from "./CancelButton";
@@ -28,6 +29,9 @@ const SubscriptionPage = async () => {
     getUser(),
   ]);
   const isPro = subscription.subscribed;
+  // Bought Pro to see a diagnosis that was kept when the free chats ran out.
+  if (isPro && user.guest_chat_waiting) redirect("/claim");
+
   const isPastDue = !isPro && subscription.status === "past_due";
   const isCancelling = subscription.cancel_at_period_end;
 
