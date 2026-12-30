@@ -1,9 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useId, useRef, useState, useTransition } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { savePendingProblem } from "@/app/lib/pending-problem";
+import { registerHref } from "@/app/lib/signup-path";
 import {
   MESSAGE_MAX_LENGTH,
   MessageContentSchema,
@@ -30,6 +31,7 @@ const ProblemInput = ({
   defaultText?: string;
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const generatedId = useId();
   const id = inputId ?? generatedId;
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -46,7 +48,7 @@ const ProblemInput = ({
     }
     setError(null);
     savePendingProblem(parsed.data);
-    startTransition(() => router.push("/register"));
+    startTransition(() => router.push(registerHref(pathname)));
   };
 
   return (

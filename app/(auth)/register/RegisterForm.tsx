@@ -9,7 +9,7 @@ import FormMessage from "@/app/components/ui/FormMessage";
 import ResendVerification from "../ResendVerification";
 import { usePendingProblem } from "@/app/lib/pending-problem";
 
-const RegisterForm = () => {
+const RegisterForm = ({ signupPath }: { signupPath?: string }) => {
   const [state, action, isPending] = useActionState(registerAction, {
     errors: null,
     success: false,
@@ -58,6 +58,9 @@ const RegisterForm = () => {
           aria-label="Register Form"
           className="flex flex-col gap-4"
         >
+          {signupPath && (
+            <input type="hidden" name="signupPath" value={signupPath} />
+          )}
           <div>
             <Field
               type="email"
