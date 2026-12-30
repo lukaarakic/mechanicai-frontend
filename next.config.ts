@@ -36,17 +36,18 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "api.dicebear.com",
-      },
-      // Blog images from the Sanity CMS.
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-      },
-    ],
+    // Only this project's blog images. The optimizer is public, and anyone can
+    // host files on cdn.sanity.io under their own project. Avatars from
+    // api.dicebear.com are rendered unoptimized, so they don't need an entry.
+    remotePatterns: process.env.SANITY_PROJECT_ID
+      ? [
+          {
+            protocol: "https",
+            hostname: "cdn.sanity.io",
+            pathname: `/images/${process.env.SANITY_PROJECT_ID}/**`,
+          },
+        ]
+      : [],
   },
   // Pages from the old Remix marketing site.
   async redirects() {

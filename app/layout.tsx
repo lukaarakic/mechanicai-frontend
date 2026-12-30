@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE_URL } from "./lib/site";
+import SiteAnalytics from "./components/SiteAnalytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -61,8 +61,7 @@ export default function RootLayout({
     >
       <body className="antialiased">
         {children}
-        {/* Cookieless page views; only reports on Vercel deployments. */}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
