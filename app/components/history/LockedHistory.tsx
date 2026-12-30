@@ -6,7 +6,7 @@ const LockedHistory = () => (
     <p className="flex-1 basis-36">Pro includes your full history.</p>
     <Link
       href="/settings/subscription"
-      className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink underline underline-offset-4 transition-colors duration-150 hover:bg-accent"
+      className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink text-link"
     >
       Upgrade to Pro
       <ArrowRight className="size-4" aria-hidden />

@@ -302,9 +302,32 @@
     min-height: 65px;
   }
 
+  /* Text links have no padding, so hover thickens the line instead of filling
+     a box around the words. */
+  .text-link,
+  .auth-link {
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-thickness 150ms;
+  }
+
+  :is(.text-link, .auth-link):hover {
+    text-decoration-thickness: 4px;
+  }
+
+  /* Rows and menu items get the line only on hover. */
+  .hover-link {
+    text-decoration: underline 0 transparent;
+    text-underline-offset: 0.28em;
+    transition: text-decoration 150ms;
+  }
+
+  .hover-link:hover {
+    text-decoration: underline 3px currentColor;
+  }
+
   .auth-link {
     @apply inline-flex min-h-11 min-w-11 w-fit items-center justify-center text-base font-bold text-ink;
-    @apply underline underline-offset-4 transition-colors duration-150 hover:bg-ink hover:text-paper;
   }
 
   .page-wrap {
@@ -339,7 +362,13 @@
 
   .index-link {
     @apply flex min-h-12 items-center justify-between gap-3 py-3 leading-snug font-semibold tracking-tight;
-    @apply transition-colors duration-150 hover:bg-ink hover:text-paper;
+    text-decoration: underline 0 transparent;
+    text-underline-offset: 0.28em;
+    transition: text-decoration 150ms;
+  }
+
+  .index-link:hover {
+    text-decoration: underline 3px currentColor;
   }
 
   .form-control {
@@ -413,12 +442,11 @@
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.18em;
-    transition: color 150ms, background-color 150ms;
+    transition: text-decoration-thickness 150ms;
   }
 
   :is(.markdown, .legal) a:hover {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    text-decoration-thickness: 4px;
   }
 
   :is(.markdown, .legal) pre {

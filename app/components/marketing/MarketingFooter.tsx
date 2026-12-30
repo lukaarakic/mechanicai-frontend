@@ -13,7 +13,7 @@ const LINKS = [
 ];
 
 const linkClassName =
-  "flex min-h-12 items-center border-t border-rule transition-colors hover:bg-ink hover:text-paper";
+  "flex min-h-12 items-center border-t border-rule hover-link";
 
 const MarketingFooter = () => (
   <footer id="site-footer" className="section-rule bg-paper text-ink print:hidden">

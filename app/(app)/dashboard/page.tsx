@@ -69,7 +69,7 @@ const Index = async () => {
                 <p>Free diagnostics reset next month.</p>
                 <Link
                   href="/settings/subscription"
-                  className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4 transition-colors duration-150 hover:bg-accent"
+                  className="inline-flex min-h-11 items-center font-semibold text-ink text-link"
                 >
                   Get more diagnostics with Pro
                 </Link>

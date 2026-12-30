@@ -108,7 +108,7 @@ const organizationJsonLd = {
 const lead =
   "text-[1.15rem] leading-[1.38] tracking-[-0.026em] md:text-[clamp(1.2rem,1.6vw,1.5rem)]";
 const policyLinkClassName =
-  "flex min-h-11 items-center underline underline-offset-4 transition-colors hover:bg-ink hover:text-paper";
+  "flex min-h-11 items-center text-link";
 
 const Landing = () => (
   <div className="bg-paper text-ink [--gutter:clamp(1.25rem,3vw,3.5rem)] [&_:is(a,button,summary)]:scroll-my-24">
