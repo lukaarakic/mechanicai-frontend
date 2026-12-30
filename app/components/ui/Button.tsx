@@ -17,17 +17,17 @@ export const buttonClassName = (
   className?: string,
 ) =>
   cn(
-    "inline-flex cursor-pointer items-center justify-center gap-2",
-    "rounded-lg px-4 py-2.5 text-sm font-semibold",
-    "transition-all duration-150 active:scale-[0.98]",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40",
-    "disabled:pointer-events-none disabled:opacity-40",
+    "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2",
+    "rounded-sm border px-4 py-2.5 text-center text-sm font-semibold",
+    "transition-colors duration-150",
+    "disabled:pointer-events-none disabled:border-rule disabled:bg-paper disabled:text-ink-muted",
 
-    variant === "primary" && "bg-white text-black hover:bg-white/90",
+    variant === "primary" &&
+      "border-accent bg-accent text-accent-ink hover:border-accent-hover hover:bg-accent-hover",
     variant === "destructive" &&
-      "border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300",
+      "border-error bg-error-bg text-error hover:bg-error hover:text-error-bg",
     variant === "outline" &&
-      "border border-white/10 bg-white/[0.04] text-white/70 hover:border-white/20 hover:bg-white/[0.08] hover:text-white",
+      "border-ink bg-surface text-ink hover:bg-ink hover:text-surface",
 
     className,
   );

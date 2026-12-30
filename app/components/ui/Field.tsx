@@ -24,24 +24,17 @@ const Field: FC<FieldProps & InputHTMLAttributes<HTMLInputElement>> = ({
   ...props
 }) => {
   return (
-    <div className={`flex w-full flex-col gap-1.5 ${boxClassName}`}>
+    <div className={`flex w-full min-w-0 flex-col gap-1.5 ${boxClassName}`}>
       {label && (
         <label
           htmlFor={name}
-          className="text-xs font-medium tracking-wide text-white/40"
+          className="text-sm font-semibold text-ink"
         >
           {label}
         </label>
       )}
       <input
-        className={cn(
-          "w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5",
-          "text-base text-white placeholder:text-white/30 sm:text-sm",
-          "outline-none transition-all",
-          "focus:border-white/25 focus:bg-white/[0.07] focus:ring-1 focus:ring-white/10",
-          "disabled:cursor-not-allowed disabled:opacity-40",
-          className,
-        )}
+        className={cn("form-control", className)}
         type={type}
         id={name}
         name={name}

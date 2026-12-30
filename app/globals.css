@@ -1,6 +1,28 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-anton), sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+
+  --color-paper: #eef0f1;
+  --color-surface: #ffffff;
+  --color-ink: #101214;
+  --color-ink-muted: #505961;
+  --color-rule: #c1c8cc;
+  --color-accent: #085ec5;
+  --color-accent-hover: #074c9e;
+  --color-accent-ink: #ffffff;
+
+  --color-success: #10613e;
+  --color-success-bg: #def4e8;
+  --color-warning: #744700;
+  --color-warning-bg: #fff0bf;
+  --color-high: #943700;
+  --color-high-bg: #ffe6d4;
+  --color-error: #ac1c25;
+  --color-error-bg: #ffe6e7;
+
   --color-white: #f1f1f1;
   --color-black: #080808;
   --color-light-black: #0f0f0f;
@@ -75,87 +97,36 @@
 
   body {
     position: relative;
-    background-color: var(--color-black);
-    color: var(--color-white);
-    font-family: var(--font-inter), sans-serif;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
   }
 
-  .markdown {
-    line-height: 1.6;
-    color: #e2e8f0;
-  }
-
-  .markdown h2 {
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    font-size: 1.375rem;
-    font-weight: 700;
-    border-bottom: 1px solid #333;
-    padding-bottom: 0.5rem;
-  }
-
-  .markdown h2:first-of-type {
-    margin-top: 0rem;
-  }
-
-  .markdown h3 {
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: #ffffff;
-  }
-
-  .markdown p {
-    margin-bottom: 1rem;
-  }
-
-  .markdown p:last-child {
-    margin-bottom: 0;
-  }
-
-  .markdown ol,
-  .markdown ul {
-    padding-left: 1.5rem;
-    margin-bottom: 1rem;
-    list-style-position: outside;
-  }
-
-  .markdown ol {
-    list-style-type: decimal;
-  }
-
-  .markdown ul {
-    list-style-type: disc;
-  }
-
-  .markdown li {
-    margin-bottom: 0.5rem;
-  }
-
-  .markdown strong {
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .markdown blockquote {
-    border-left: 4px solid #f1f1f126;
-    padding-left: 1rem;
-    margin: 1.5rem 0;
-    color: #ccc;
-    font-style: italic;
-    background: rgba(255, 212, 59, 0.05);
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   .scrollbar {
     overflow-y: scroll;
-    scrollbar-color: #f1f1f126 transparent;
+    scrollbar-color: var(--color-ink-muted) transparent;
     scrollbar-width: thin;
   }
 
   .card:hover {
-    background: rgba(255, 255, 255, 0.03);
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -177,56 +148,117 @@
   }
 }
 
-/* Legal pages (Terms, Privacy, ...) rendered from markdown. */
 @layer components {
-  .legal {
-    color: rgb(241 241 241 / 0.8);
-    font-size: 0.9375rem;
-    line-height: 1.7;
+  .form-control {
+    @apply min-h-11 w-full min-w-0 rounded-sm border border-ink-muted bg-surface px-3 py-2.5;
+    @apply text-base text-ink transition-colors duration-150 placeholder:text-ink-muted;
+    @apply focus:border-accent disabled:cursor-not-allowed disabled:border-rule disabled:bg-paper disabled:text-ink-muted;
   }
-  .legal h2 {
-    margin: 2.5rem 0 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--color-white);
+
+  :is(.markdown, .legal) {
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
   }
-  .legal p,
-  .legal ul,
-  .legal table {
+
+  :is(.markdown, .legal) h2 {
+    margin: 2.25rem 0 1rem;
+    border-top: 2px solid var(--color-ink);
+    padding-top: 0.75rem;
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  :is(.markdown, .legal) h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  :is(.markdown, .legal) > :first-child {
+    margin-top: 0;
+  }
+
+  :is(.markdown, .legal) :is(p, ol, ul, table, pre) {
     margin-bottom: 1rem;
   }
-  .legal ul {
-    padding-left: 1.25rem;
+
+  :is(.markdown, .legal) :is(ol, ul) {
+    padding-left: 1.5rem;
     list-style: disc;
   }
-  .legal li {
-    margin-bottom: 0.375rem;
+
+  :is(.markdown, .legal) ol {
+    list-style-type: decimal;
   }
-  .legal strong {
-    color: var(--color-white);
+
+  :is(.markdown, .legal) li + li {
+    margin-top: 0.5rem;
   }
-  .legal a {
-    color: var(--color-white);
+
+  :is(.markdown, .legal) li::marker {
+    font-family: var(--font-mono);
+    color: var(--color-ink-muted);
+  }
+
+  :is(.markdown, .legal) blockquote {
+    margin: 1.5rem 0;
+    border-left: 3px solid var(--color-ink);
+    padding-left: 1rem;
+    color: var(--color-ink-muted);
+  }
+
+  :is(.markdown, .legal) a {
+    color: var(--color-accent);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 0.18em;
   }
-  .legal table {
-    display: block;
+
+  :is(.markdown, .legal) a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 48rem), (pointer: coarse) {
+    :is(.markdown, .legal) a {
+      display: inline-block;
+      min-width: 44px;
+      max-width: 100%;
+      min-height: 44px;
+      padding-block: 0.75rem;
+    }
+  }
+
+  :is(.markdown, .legal) pre {
+    white-space: pre-wrap;
+  }
+
+  :is(.markdown, .legal) table {
     width: 100%;
-    overflow-x: auto;
     border-collapse: collapse;
+    border-block: 2px solid var(--color-ink);
     font-size: 0.875rem;
+    line-height: 1.5;
   }
-  .legal th,
-  .legal td {
-    border: 1px solid rgb(255 255 255 / 0.1);
-    padding: 0.5rem 0.75rem;
+
+  :is(.markdown, .legal) :is(th, td) {
+    border-bottom: 1px solid var(--color-rule);
+    padding: 0.75rem clamp(0.25rem, 1.5vw, 0.875rem);
     text-align: left;
     vertical-align: top;
   }
-  .legal th {
-    color: var(--color-white);
-    background: rgb(255 255 255 / 0.04);
+
+  :is(.markdown, .legal) th {
+    background-color: var(--color-surface);
+    font-weight: 700;
+  }
+
+  :is(.markdown, .legal) > :last-child {
+    margin-bottom: 0;
   }
 }
 

@@ -15,19 +15,19 @@ export const CATEGORIES = [
 ] as const;
 
 export const categoryStyles: Record<DiagnosticCategory, string> = {
-  SUSPENSION: "bg-blue-800/20 text-blue-400",
-  ENGINE: "bg-red-800/20 text-red-400",
-  BRAKES: "bg-rose-800/20 text-rose-400",
-  TRANSMISSION: "bg-indigo-800/20 text-indigo-400",
-  STEERING: "bg-cyan-800/20 text-cyan-400",
-  BATTERY: "bg-yellow-700/20 text-yellow-400",
-  FUEL_SYSTEM: "bg-orange-800/20 text-orange-400",
-  COOLING: "bg-teal-800/20 text-teal-400",
-  ELECTRICAL: "bg-violet-800/20 text-violet-400",
-  EXHAUST: "bg-gray-700/20 text-gray-300",
-  TIRES: "bg-slate-700/20 text-slate-300",
-  SENSORS: "bg-fuchsia-800/20 text-fuchsia-400",
-  UNKNOWN: "bg-neutral-700/20 text-neutral-400",
+  SUSPENSION: "rounded-sm bg-paper text-ink-muted",
+  ENGINE: "rounded-sm bg-paper text-ink-muted",
+  BRAKES: "rounded-sm bg-paper text-ink-muted",
+  TRANSMISSION: "rounded-sm bg-paper text-ink-muted",
+  STEERING: "rounded-sm bg-paper text-ink-muted",
+  BATTERY: "rounded-sm bg-paper text-ink-muted",
+  FUEL_SYSTEM: "rounded-sm bg-paper text-ink-muted",
+  COOLING: "rounded-sm bg-paper text-ink-muted",
+  ELECTRICAL: "rounded-sm bg-paper text-ink-muted",
+  EXHAUST: "rounded-sm bg-paper text-ink-muted",
+  TIRES: "rounded-sm bg-paper text-ink-muted",
+  SENSORS: "rounded-sm bg-paper text-ink-muted",
+  UNKNOWN: "rounded-sm bg-paper text-ink-muted",
 };
 
 export const categoryLabels: Record<DiagnosticCategory, string> = {
