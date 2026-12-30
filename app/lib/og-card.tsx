@@ -7,20 +7,18 @@ export const ogContentType = "image/png";
 
 // Satori can't resolve CSS variables or next/font, so the palette from
 // app/globals.css is mirrored here as literals and the faces are read from
-// assets/fonts. Blog covers in mechanicai-studio/covers use the same design.
-const PAPER = "#080808";
-const INK = "#f1f1f1";
-const INK_SOFT = "rgba(241, 241, 241, 0.55)";
-const RULE = "rgba(241, 241, 241, 0.14)";
-const ACCENT = "#1eadff";
+// assets/fonts.
+const INK = "#171611";
+const PAPER = "#fffcf3";
+const ACCENT = "#7fa9bf";
 
 // Read at module scope: the OG routes take no request-time APIs, so they're
 // statically generated and these resolve at build time.
 const assetsPromise = Promise.all([
-  readFile(join(process.cwd(), "assets/fonts/Anton-Regular.ttf")),
+  readFile(join(process.cwd(), "assets/fonts/Inter-Bold.ttf")),
   readFile(join(process.cwd(), "assets/fonts/Inter-Medium.ttf")),
-  readFile(join(process.cwd(), "assets/fonts/DMMono-Medium.ttf")),
-  readFile(join(process.cwd(), "app/assets/logo-white.svg")),
+  readFile(join(process.cwd(), "app/assets/logo-dark.svg")),
+  readFile(join(process.cwd(), "assets/og-car.png")),
 ]);
 
 type OgCardProps = {
@@ -29,13 +27,9 @@ type OgCardProps = {
   summary: string;
   footer: string[];
   kicker?: string;
+  // Shows the engraved car beside the summary. Needs a one-line title.
+  car?: boolean;
 };
-
-const mono = {
-  fontFamily: "DM Mono",
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
-} as const;
 
 export async function renderOgCard({
   label,
@@ -43,9 +37,13 @@ export async function renderOgCard({
   summary,
   footer,
   kicker = "Free to start",
+  car = false,
 }: OgCardProps) {
-  const [anton, inter, dmMono, logo] = await assetsPromise;
+  const [bold, medium, logo, carImage] = await assetsPromise;
   const logoSrc = `data:image/svg+xml;base64,${logo.toString("base64")}`;
+  const carSrc = `data:image/png;base64,${carImage.toString("base64")}`;
+  const longest = Math.max(...titleLines.map((line) => line.length));
+  const titleSize = Math.min(136, Math.floor(1090 / (longest * 0.5)));
 
   return new ImageResponse(
     (
@@ -55,120 +53,123 @@ export async function renderOgCard({
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: PAPER,
-          backgroundImage:
-            "radial-gradient(circle at 100% 0%, rgba(30, 173, 255, 0.16), rgba(8, 8, 8, 0) 55%)",
+          backgroundColor: ACCENT,
           color: INK,
           fontFamily: "Inter",
-          padding: "0 64px",
+          fontWeight: 500,
         }}
       >
-        {/* Masthead */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            height: 96,
-            borderBottom: `1px solid ${RULE}`,
+            padding: "36px 56px 0",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logoSrc} width={34} height={34} alt="" />
-            <div style={{ fontFamily: "Anton", fontSize: 34, textTransform: "uppercase" }}>
+            <img src={logoSrc} width={48} height={48} alt="" />
+            <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: "-0.05em" }}>
               DashClue
             </div>
-            <div style={{ width: 1, height: 34, background: INK, opacity: 0.6 }} />
-            <div
-              style={{
-                ...mono,
-                display: "flex",
-                flexDirection: "column",
-                fontSize: 13,
-                color: INK_SOFT,
-              }}
-            >
-              <span>AI car diagnosis</span>
-              <span>on call 24/7</span>
-            </div>
           </div>
-          <div style={{ ...mono, display: "flex", alignItems: "center", gap: 12, fontSize: 16 }}>
-            <div style={{ width: 12, height: 12, borderRadius: 999, background: ACCENT }} />
+          <div
+            style={{
+              display: "flex",
+              background: INK,
+              color: PAPER,
+              borderRadius: 4,
+              padding: "12px 20px",
+              fontSize: 24,
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+            }}
+          >
             {kicker}
           </div>
         </div>
 
-        {/* Body */}
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, paddingTop: 44 }}>
-          <div style={{ ...mono, display: "flex", fontSize: 17, color: ACCENT }}>{label}</div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            flex: 1,
+            justifyContent: car ? "flex-start" : "center",
+            padding: car ? "22px 56px 0" : "0 56px",
+          }}
+        >
+          {car ? null : (
+            <div style={{ display: "flex", fontSize: 28, letterSpacing: "-0.03em" }}>
+              {label}
+            </div>
+          )}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              marginTop: 22,
-              fontFamily: "Anton",
-              fontSize: 112,
-              lineHeight: 0.92,
-              textTransform: "uppercase",
+              marginTop: 8,
+              marginLeft: -6,
+              fontSize: titleSize,
+              fontWeight: 700,
+              lineHeight: 0.98,
+              letterSpacing: "-0.06em",
             }}
           >
-            {titleLines.map((line, i) => (
-              <div key={line} style={{ display: "flex", alignItems: "flex-end" }}>
+            {titleLines.map((line) => (
+              <div key={line} style={{ display: "flex" }}>
                 {line}
-                {i === titleLines.length - 1 ? (
-                  <div
-                    style={{
-                      width: 15,
-                      height: 15,
-                      marginLeft: 6,
-                      marginBottom: 14,
-                      background: ACCENT,
-                    }}
-                  />
-                ) : null}
               </div>
             ))}
           </div>
           <div
             style={{
               display: "flex",
-              marginTop: 24,
-              maxWidth: 820,
-              fontSize: 26,
-              lineHeight: 1.4,
-              color: INK_SOFT,
+              marginTop: car ? 34 : 24,
+              maxWidth: car ? 480 : 940,
+              fontSize: 31,
+              lineHeight: 1.3,
+              letterSpacing: "-0.03em",
             }}
           >
             {summary}
           </div>
         </div>
 
-        {/* Footer rule */}
         <div
           style={{
-            ...mono,
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            height: 72,
-            borderTop: `1px solid ${RULE}`,
-            fontSize: 16,
-            color: INK_SOFT,
+            height: 76,
+            padding: "0 56px",
+            background: INK,
+            color: PAPER,
+            fontSize: 24,
+            letterSpacing: "-0.02em",
           }}
         >
           {footer.map((item) => (
             <span key={item}>{item}</span>
           ))}
         </div>
+
+        {car ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={carSrc}
+            width={530}
+            alt=""
+            style={{ position: "absolute", right: 48, bottom: 56 }}
+          />
+        ) : null}
       </div>
     ),
     {
       ...ogSize,
       fonts: [
-        { name: "Anton", data: anton, style: "normal", weight: 400 },
-        { name: "Inter", data: inter, style: "normal", weight: 500 },
-        { name: "DM Mono", data: dmMono, style: "normal", weight: 500 },
+        { name: "Inter", data: bold, style: "normal", weight: 700 },
+        { name: "Inter", data: medium, style: "normal", weight: 500 },
       ],
     },
   );

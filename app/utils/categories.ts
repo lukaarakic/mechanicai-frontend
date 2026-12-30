@@ -14,22 +14,6 @@ export const CATEGORIES = [
   "UNKNOWN",
 ] as const;
 
-export const categoryStyles: Record<DiagnosticCategory, string> = {
-  SUSPENSION: "rounded-sm border border-rule bg-paper text-ink-muted",
-  ENGINE: "rounded-sm border border-rule bg-paper text-ink-muted",
-  BRAKES: "rounded-sm border border-rule bg-paper text-ink-muted",
-  TRANSMISSION: "rounded-sm border border-rule bg-paper text-ink-muted",
-  STEERING: "rounded-sm border border-rule bg-paper text-ink-muted",
-  BATTERY: "rounded-sm border border-rule bg-paper text-ink-muted",
-  FUEL_SYSTEM: "rounded-sm border border-rule bg-paper text-ink-muted",
-  COOLING: "rounded-sm border border-rule bg-paper text-ink-muted",
-  ELECTRICAL: "rounded-sm border border-rule bg-paper text-ink-muted",
-  EXHAUST: "rounded-sm border border-rule bg-paper text-ink-muted",
-  TIRES: "rounded-sm border border-rule bg-paper text-ink-muted",
-  SENSORS: "rounded-sm border border-rule bg-paper text-ink-muted",
-  UNKNOWN: "rounded-sm border border-rule bg-paper text-ink-muted",
-};
-
 export const categoryLabels: Record<DiagnosticCategory, string> = {
   SUSPENSION: "Suspension Issue",
   ENGINE: "Engine Issue",
