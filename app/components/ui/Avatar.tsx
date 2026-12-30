@@ -23,9 +23,9 @@ const Avatar = ({
         height={size}
         unoptimized
         className={cn(
-          "shrink-0 bg-surface object-cover ring-1 ring-rule",
+          "shrink-0 bg-paper object-cover",
           className,
-          "rounded-full",
+          "rounded-sm border-2 border-ink",
         )}
       />
     );
@@ -36,9 +36,9 @@ const Avatar = ({
       aria-hidden
       style={{ width: size, height: size }}
       className={cn(
-        "flex shrink-0 items-center justify-center bg-ink text-sm font-semibold text-surface",
+        "flex shrink-0 items-center justify-center bg-accent text-base font-bold text-accent-ink",
         className,
-        "rounded-full",
+        "rounded-sm border-2 border-ink",
       )}
     >
       {name?.trim()?.[0]?.toUpperCase() ?? "?"}

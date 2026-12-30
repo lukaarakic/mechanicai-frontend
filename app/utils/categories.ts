@@ -15,19 +15,19 @@ export const CATEGORIES = [
 ] as const;
 
 export const categoryStyles: Record<DiagnosticCategory, string> = {
-  SUSPENSION: "rounded-sm bg-paper text-ink-muted",
-  ENGINE: "rounded-sm bg-paper text-ink-muted",
-  BRAKES: "rounded-sm bg-paper text-ink-muted",
-  TRANSMISSION: "rounded-sm bg-paper text-ink-muted",
-  STEERING: "rounded-sm bg-paper text-ink-muted",
-  BATTERY: "rounded-sm bg-paper text-ink-muted",
-  FUEL_SYSTEM: "rounded-sm bg-paper text-ink-muted",
-  COOLING: "rounded-sm bg-paper text-ink-muted",
-  ELECTRICAL: "rounded-sm bg-paper text-ink-muted",
-  EXHAUST: "rounded-sm bg-paper text-ink-muted",
-  TIRES: "rounded-sm bg-paper text-ink-muted",
-  SENSORS: "rounded-sm bg-paper text-ink-muted",
-  UNKNOWN: "rounded-sm bg-paper text-ink-muted",
+  SUSPENSION: "rounded-sm border border-rule bg-paper text-ink-muted",
+  ENGINE: "rounded-sm border border-rule bg-paper text-ink-muted",
+  BRAKES: "rounded-sm border border-rule bg-paper text-ink-muted",
+  TRANSMISSION: "rounded-sm border border-rule bg-paper text-ink-muted",
+  STEERING: "rounded-sm border border-rule bg-paper text-ink-muted",
+  BATTERY: "rounded-sm border border-rule bg-paper text-ink-muted",
+  FUEL_SYSTEM: "rounded-sm border border-rule bg-paper text-ink-muted",
+  COOLING: "rounded-sm border border-rule bg-paper text-ink-muted",
+  ELECTRICAL: "rounded-sm border border-rule bg-paper text-ink-muted",
+  EXHAUST: "rounded-sm border border-rule bg-paper text-ink-muted",
+  TIRES: "rounded-sm border border-rule bg-paper text-ink-muted",
+  SENSORS: "rounded-sm border border-rule bg-paper text-ink-muted",
+  UNKNOWN: "rounded-sm border border-rule bg-paper text-ink-muted",
 };
 
 export const categoryLabels: Record<DiagnosticCategory, string> = {

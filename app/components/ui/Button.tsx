@@ -17,17 +17,17 @@ export const buttonClassName = (
   className?: string,
 ) =>
   cn(
-    "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2",
-    "rounded-sm border px-4 py-2.5 text-center text-sm font-semibold",
+    "inline-flex min-h-13 min-w-11 max-w-full cursor-pointer items-center justify-center gap-2.5",
+    "rounded-sm border-2 px-6 py-3 text-center text-[1.0625rem] leading-tight font-bold wrap-anywhere",
     "transition-colors duration-150",
-    "disabled:pointer-events-none disabled:border-rule disabled:bg-paper disabled:text-ink-muted",
+    "disabled:pointer-events-none disabled:border-ink-muted disabled:bg-rule disabled:text-ink",
 
     variant === "primary" &&
-      "border-accent bg-accent text-accent-ink hover:border-accent-hover hover:bg-accent-hover",
+      "border-(color:--button-fill) bg-(--button-fill) text-(color:--button-text) hover:bg-(--button-text) hover:text-(color:--button-fill)",
     variant === "destructive" &&
-      "border-error bg-error-bg text-error hover:bg-error hover:text-error-bg",
+      "border-error bg-error text-paper hover:bg-paper hover:text-error",
     variant === "outline" &&
-      "border-ink bg-surface text-ink hover:bg-ink hover:text-surface",
+      "border-(color:--button-outline) bg-transparent text-(color:--button-outline) hover:bg-(--button-outline) hover:text-(color:--button-text)",
 
     className,
   );

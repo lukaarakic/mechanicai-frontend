@@ -29,7 +29,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         }}
         rows={1}
         className={cn(
-          "form-control block min-h-16 resize-none overflow-hidden py-3",
+          "form-control block min-h-16 resize-none overflow-hidden py-4 leading-normal sm:text-lg",
           className,
         )}
         {...props}

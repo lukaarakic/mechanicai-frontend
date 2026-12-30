@@ -24,12 +24,9 @@ const Field: FC<FieldProps & InputHTMLAttributes<HTMLInputElement>> = ({
   ...props
 }) => {
   return (
-    <div className={`flex w-full min-w-0 flex-col gap-1.5 ${boxClassName}`}>
+    <div className={`flex w-full min-w-0 flex-col gap-2 ${boxClassName}`}>
       {label && (
-        <label
-          htmlFor={name}
-          className="text-sm font-semibold text-ink"
-        >
+        <label htmlFor={name} className="text-base leading-tight font-bold">
           {label}
         </label>
       )}

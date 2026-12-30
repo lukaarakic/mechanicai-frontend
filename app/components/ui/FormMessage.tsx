@@ -18,12 +18,12 @@ const FormMessage = ({ error, success, className, id }: FormMessageProps) => {
       id={id}
       role={error ? "alert" : "status"}
       className={cn(
-        "mt-1 flex items-start gap-2 rounded-sm px-3 py-2 text-sm wrap-anywhere",
-        error ? "bg-error-bg text-error" : "bg-success-bg text-success",
+        "mt-2 flex items-start gap-2.5 rounded-sm px-4 py-3 text-base font-medium wrap-anywhere",
+        error ? "bg-error text-paper" : "bg-success-bg text-success",
         className,
       )}
     >
-      <Icon aria-hidden className="mt-0.5 size-4 shrink-0" />
+      <Icon aria-hidden className="mt-0.5 size-5 shrink-0" />
       <span>{message}</span>
     </p>
   );

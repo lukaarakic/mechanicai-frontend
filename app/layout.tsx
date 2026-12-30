@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
 import { SITE_URL } from "./lib/site";
 import SiteAnalytics from "./components/SiteAnalytics";
@@ -32,22 +31,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eef0f1",
+  themeColor: "#7fa9bf",
   // Lets the mobile nav pad itself for the iPhone home indicator.
   viewportFit: "cover",
 };
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const anton = localFont({
-  src: "../assets/fonts/Anton-Regular.ttf",
-  weight: "400",
-  variable: "--font-anton",
-});
-const dmMono = localFont({
-  src: "../assets/fonts/DMMono-Medium.ttf",
-  weight: "500",
-  variable: "--font-dm-mono",
-});
 
 export default function RootLayout({
   children,
@@ -55,10 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${anton.variable} ${dmMono.variable}`}
-    >
+    <html lang="en" className={inter.variable}>
       <body className="antialiased">
         {children}
         <SiteAnalytics />
