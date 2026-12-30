@@ -1,5 +1,6 @@
 "use client";
 
+import { PRO_PRICE } from "@/app/lib/site";
 import Markdown, { Components } from "react-markdown";
 import MessageForm from "./MessageForm";
 import { Clock3 } from "lucide-react";
@@ -163,7 +164,7 @@ const ChatMessages = ({
               You&apos;ve used all free messages in this chat.
             </p>
             <p className="mt-1 text-base text-ink-muted">
-              Keep asking questions with Pro for $7 a month.
+              Keep asking questions with Pro for {PRO_PRICE} a month.
             </p>
           </div>
           <ButtonLink href="/settings/subscription" className="shrink-0">

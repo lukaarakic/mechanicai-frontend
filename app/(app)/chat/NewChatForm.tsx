@@ -1,5 +1,6 @@
 "use client";
 
+import { PRO_PRICE } from "@/app/lib/site";
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import Button, { ButtonLink } from "@/app/components/ui/Button";
@@ -88,7 +89,7 @@ const NewChatForm = ({
         <div>
           <p className="max-w-md leading-snug">
             Your free diagnostics reset next month. Get unlimited diagnostics
-            with Pro for $7 a month.
+            with Pro for {PRO_PRICE} a month.
           </p>
           <ButtonLink
             href="/settings/subscription"
