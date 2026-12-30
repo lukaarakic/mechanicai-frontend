@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, useTransition } from "react";
+import { useCallback, useState, useSyncExternalStore, useTransition } from "react";
 import Button from "@/app/components/ui/Button";
 import FormMessage from "@/app/components/ui/FormMessage";
 import createChatAction from "@/app/lib/actions/chat/create-chat";
@@ -32,6 +32,10 @@ const ProblemForm = ({
   const pendingProblem = usePendingProblem();
   const [typed, setTyped] = useState<string | null>(null);
   const message = typed ?? pendingProblem ?? "";
+  // Keeps what was typed before hydration, which React would otherwise wipe.
+  const keepEarlyText = useCallback((el: HTMLTextAreaElement | null) => {
+    if (el?.value) setTyped((text) => text ?? el.value);
+  }, []);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
 
@@ -69,6 +73,7 @@ const ProblemForm = ({
               Describe the problem
             </label>
             <textarea
+              ref={keepEarlyText}
               id="problem"
               value={message}
               onChange={(e) => {
