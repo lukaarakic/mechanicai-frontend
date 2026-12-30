@@ -2,6 +2,7 @@
 
 import { ForgotPasswordSchema } from "../../validations/user-validation";
 import { apiFetch } from "@/app/lib/api";
+import { BOT_CHECK_ERROR, isLikelyBot } from "@/app/lib/bot-check";
 
 type ForgotPasswordState = {
   errors: {
@@ -27,6 +28,10 @@ export async function forgotPasswordAction(
           "Invalid email address",
       },
     };
+  }
+
+  if (await isLikelyBot("forgot-password", formData)) {
+    return { errors: { general: BOT_CHECK_ERROR } };
   }
 
   const res = await apiFetch("/reset-password-request", {

@@ -1,5 +1,6 @@
 "use client";
 
+import BotCheck from "@/app/components/ui/BotCheck";
 import Button from "@/app/components/ui/Button";
 import Field from "@/app/components/ui/Field";
 import AuthHeader from "@/app/components/AuthHeader";
@@ -107,6 +108,7 @@ const RegisterForm = ({
             <FormMessage error={state.errors?.confirmPassword} />
           </div>
 
+          <BotCheck attempt={state} />
           <FormMessage error={state.errors?.general} />
 
           <Button className="mt-2 w-full" disabled={isPending}>
