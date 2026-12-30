@@ -107,6 +107,7 @@ Copy `.env.example` to `.env.local` and fill it in:
 | `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` | Paddle client-side token |
 | `NEXT_PUBLIC_PADDLE_PRICE_ID` | Paddle price for the Pro plan |
 | `NEXT_PUBLIC_PRO_PRICE_LABEL` | Price shown on the subscription page (e.g. `$7`) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Optional Cloudflare Turnstile bot check on signup and password reset; off until both are set |
 
 ---
 

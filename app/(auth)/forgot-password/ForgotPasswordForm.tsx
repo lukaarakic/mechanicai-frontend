@@ -1,5 +1,6 @@
 "use client";
 
+import BotCheck from "@/app/components/ui/BotCheck";
 import Button from "@/app/components/ui/Button";
 import Field from "@/app/components/ui/Field";
 import FormMessage from "@/app/components/ui/FormMessage";
@@ -31,6 +32,7 @@ const ForgotPasswordForm = () => {
           <FormMessage error={state.errors.email} />
         </div>
 
+        <BotCheck attempt={state} />
         <FormMessage error={state.errors.general} />
         <FormMessage success={state.success} />
 
