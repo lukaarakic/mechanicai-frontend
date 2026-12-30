@@ -5,7 +5,7 @@ import { getUser } from "../../lib/get-user";
 import { getGuestToken } from "../../lib/guest-chat";
 import HistoryList from "../../components/history/HistoryList";
 import LockedHistory from "../../components/history/LockedHistory";
-import { getChats } from "../../lib/actions/chat/get-chats";
+import { getChats, getLatestChat } from "../../lib/actions/chat/get-chats";
 import PendingProblemRedirect from "./PendingProblemRedirect";
 
 export const metadata: Metadata = {
@@ -19,7 +19,12 @@ const Index = async () => {
   // another browser; the cookie covers logging in to an existing account.
   if (user.guest_chat_waiting || (await getGuestToken())) redirect("/claim");
 
-  const chats = user.subscribed ? await getChats({ limit: 3 }) : [];
+  const latest = user.subscribed ? null : await getLatestChat();
+  const chats = user.subscribed
+    ? await getChats({ limit: 3 })
+    : latest
+      ? [latest]
+      : [];
 
   return (
     <div className="flex min-h-full w-full flex-col items-center justify-center px-6 py-10">
@@ -47,7 +52,10 @@ const Index = async () => {
         {user.subscribed ? (
           <HistoryList solutions={chats} />
         ) : (
-          <LockedHistory />
+          <div className="flex flex-col gap-3">
+            {chats.length > 0 && <HistoryList solutions={chats} />}
+            <LockedHistory />
+          </div>
         )}
       </div>
     </div>

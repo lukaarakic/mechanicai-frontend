@@ -92,7 +92,13 @@ const StartForm = ({ from }: { from?: string }) => {
         />
       </div>
 
-      <CarForm data={data} setData={setData} errors={carErrors} />
+      <CarForm
+        id="start-car"
+        onSubmit={submit}
+        data={data}
+        setData={setData}
+        errors={carErrors}
+      />
 
       <FormMessage error={error} />
 
@@ -101,7 +107,11 @@ const StartForm = ({ from }: { from?: string }) => {
           Continue with a free account
         </ButtonLink>
       ) : (
-        <Button onClick={submit} disabled={!hydrated || isPending}>
+        <Button
+          type="submit"
+          form="start-car"
+          disabled={!hydrated || isPending}
+        >
           {isPending ? "Starting..." : "Continue →"}
         </Button>
       )}

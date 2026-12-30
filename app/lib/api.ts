@@ -7,6 +7,18 @@ export const AUTH_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 // Clears a stale cookie and lands on /login (see app/api/auth/clear/route.ts).
 export const SIGN_OUT_PATH = "/api/auth/clear";
 
+// Only in server actions and route handlers; server components can't set cookies.
+export async function setAuthCookie(token: string) {
+  const cookieStore = await cookies();
+  cookieStore.set(AUTH_COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: AUTH_COOKIE_MAX_AGE,
+  });
+}
+
 export type ApiResult<T> = {
   ok: boolean;
   status: number;

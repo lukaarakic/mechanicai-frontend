@@ -10,12 +10,15 @@ import {
 } from "@/app/lib/validations/car-validation";
 
 interface CarFormProps {
+  // Lets the dialog's button, which sits outside the form, submit it.
+  id: string;
+  onSubmit: () => void;
   data: OnboardingData;
   setData: Dispatch<SetStateAction<OnboardingData>>;
   errors?: OnboardingErrorState;
 }
 
-const CarForm = ({ data, setData, errors }: CarFormProps) => {
+const CarForm = ({ id, onSubmit, data, setData, errors }: CarFormProps) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type } = e.target;
     setData((prev) => ({
@@ -29,7 +32,16 @@ const CarForm = ({ data, setData, errors }: CarFormProps) => {
   };
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
+    <form
+      id={id}
+      className="flex flex-col gap-6"
+      // The dialog validates and shows its own messages.
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit();
+      }}
+    >
       <div className="flex flex-col items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-6">
         <div className="relative">
           <div className="absolute -inset-1 rounded-full bg-linear-to-br from-white/20 to-white/0 blur-sm" />
@@ -88,9 +100,9 @@ const CarForm = ({ data, setData, errors }: CarFormProps) => {
           <Field
             name="size"
             type="number"
-            label="Engine size (cc)"
+            label="Engine size (cc, optional)"
             placeholder="1998"
-            value={data.car.size}
+            value={data.car.size ?? ""}
             onChange={handleChange}
             min="50"
             max="10000"
@@ -101,9 +113,9 @@ const CarForm = ({ data, setData, errors }: CarFormProps) => {
           <Field
             name="power"
             type="number"
-            label="Power (hp)"
+            label="Power (hp, optional)"
             placeholder="150"
-            value={data.car.power}
+            value={data.car.power ?? ""}
             onChange={handleChange}
             min="1"
             max="2000"
