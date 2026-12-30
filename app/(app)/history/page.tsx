@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import LockedHistory from "@/app/components/history/LockedHistory";
 import PaginatedHistory from "@/app/components/history/PaginatedHistory";
+import { ButtonLink } from "@/app/components/ui/Button";
 import { getChats } from "@/app/lib/actions/chat/get-chats";
 import { getUser } from "@/app/lib/get-user";
 
@@ -23,7 +23,21 @@ const History = async () => {
           {subscribed ? (
             <PaginatedHistory initialChats={chats} />
           ) : (
-            <LockedHistory />
+            <div className="max-w-xl">
+              <h2 className="section-heading text-[1.75rem]">
+                Every past diagnosis, with Pro
+              </h2>
+              <p className="mt-3 text-lg">
+                Look back at what was wrong and what it should have cost. On
+                the free plan, your latest diagnostic stays on your Home page.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ButtonLink href="/settings/subscription">See Pro</ButtonLink>
+                <ButtonLink href="/dashboard" variant="outline">
+                  Go to Home
+                </ButtonLink>
+              </div>
+            </div>
           )}
         </div>
       </div>
