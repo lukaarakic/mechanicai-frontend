@@ -83,7 +83,7 @@ const ReportPage = async ({ params }: { params: Promise<{ id: string }> }) => {
             Something unclear?{" "}
             <Link
               href={`/chat/${id}`}
-              className="font-bold text-ink underline underline-offset-4 hover:bg-ink hover:text-paper"
+              className="font-bold text-ink text-link"
             >
               Ask a follow-up question
             </Link>

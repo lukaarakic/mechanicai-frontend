@@ -161,7 +161,7 @@ const ChatMessages = ({
                     ? [
                         "max-w-[88%] self-end rounded-sm bg-ink px-3.5 py-2.5 text-base text-paper",
                         "sm:max-w-[75%] sm:px-[1.1rem] sm:py-[0.8rem] sm:text-lg",
-                        "[&_a]:text-paper [&_a:hover]:bg-paper [&_a:hover]:text-ink",
+                        "[&_a]:text-paper",
                         "[&_blockquote]:border-paper [&_blockquote]:text-paper",
                       ]
                     : "max-w-[38rem] text-[1.0625rem] sm:text-[1.2rem]",

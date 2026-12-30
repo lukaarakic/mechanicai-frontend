@@ -27,7 +27,7 @@ const MarketingHeader = () => (
           <Link
             key={item.href}
             href={item.href}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-sm transition-colors hover:bg-ink hover:text-paper"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-sm hover-link"
           >
             {item.label}
           </Link>
@@ -38,7 +38,7 @@ const MarketingHeader = () => (
         <ButtonLink
           href="/login"
           variant="outline"
-          className="min-h-11 border-transparent px-1 py-2 text-sm sm:px-2 sm:text-base"
+          className="min-h-11 border-transparent px-2 py-2 text-sm sm:px-4 sm:text-base"
         >
           Log in
         </ButtonLink>

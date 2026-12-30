@@ -47,7 +47,7 @@ const RemoveCarForm = ({ car }: { car: Car }) => {
         {!confirmed && (
           <Button
             variant="destructive"
-            className="min-h-11 shrink-0 border-transparent bg-transparent px-1 py-2 text-base font-semibold text-ink-muted underline underline-offset-4 hover:bg-ink hover:text-paper"
+            className="min-h-11 shrink-0 border-transparent bg-transparent px-1 py-2 text-base font-semibold text-ink-muted text-link hover:bg-transparent hover:text-ink"
             onClick={() => setConfirmed(true)}
           >
             Remove

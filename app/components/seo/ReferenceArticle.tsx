@@ -70,7 +70,7 @@ const ReferenceArticle = ({ entry, heading, trail, meaningTitle, ctaDefaultText 
                 {i < trail.length - 1 ? (
                   <Link
                     href={path}
-                    className="inline-flex min-h-11 min-w-11 items-center font-semibold underline underline-offset-4 transition-colors hover:bg-ink hover:text-paper"
+                    className="inline-flex min-h-11 min-w-11 items-center font-semibold text-link"
                   >
                     {name}
                   </Link>

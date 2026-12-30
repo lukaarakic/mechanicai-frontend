@@ -47,10 +47,10 @@ const ProblemGrid = () => {
       <button
         type="button"
         onClick={() => start("Something else")}
-        className="mt-4 min-h-11 cursor-pointer rounded-sm text-left text-xl font-semibold tracking-[-0.03em] transition-colors hover:bg-ink hover:text-paper"
+        className="group mt-4 min-h-11 cursor-pointer rounded-sm text-left text-xl font-semibold tracking-[-0.03em]"
       >
         Something else?{" "}
-        <span className="underline underline-offset-4">Describe it in your own words</span>
+        <span className="underline decoration-2 underline-offset-4 transition-[text-decoration-thickness] group-hover:decoration-4">Describe it in your own words</span>
       </button>
     </>
   );
