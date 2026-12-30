@@ -115,7 +115,7 @@ Copy `.env.example` to `.env.local` and fill it in:
 - [ ] Streaming diagnostic responses via SSE
 - [ ] Structured AI output — strict diagnosis schema with severity enum and causes array
 - [ ] Image upload — diagnose from a photo of the dashboard warning light
-- [ ] E2E testing with Playwright
+- [x] E2E testing with Playwright ([e2e/README.md](e2e/README.md))
 
 ---
 
