@@ -51,6 +51,7 @@ You may reorder and merge sections, and rewrite headlines and short interface te
 
 ### Traps in this codebase
 
+- Links inside sentences (`.markdown`, `.legal`) stay inline text. The 44px target size does not apply to them; never give them a minimum height or `inline-block`.
 - `@theme` overrides some spacing steps with pixel values. `10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 64, 70, 80, 85, 100, 120` mean that many pixels, so `p-10` is 10px, not 40px. Do not redefine them, because existing pages rely on them. For Tailwind's normal scale, use steps not in that list, such as 4, 6, 8, 12, 14, 16 or 24.
 - `white` and `black` are redefined as `#f1f1f1` and `#080808`, and the old pages use classes such as `text-white/60` and `bg-black`. Replace these with the new tokens in every file you work on. Pages that later steps cover will look broken until then; that is expected.
 - SVG files import as React components.
@@ -182,3 +183,19 @@ Files: `app/(auth)/` (layout, forms and pages, including `verify` and `claim`), 
 6. **Clean-up:** search `app/` for leftover `by-the-sea`, `blur-3xl`, gradient classes, emoji icons, `logo-white` on light backgrounds, raw hex colours, and any `white` or `black` colour class that should now be a token. Replace what remains, then remove the `by-the-sea` utility and its token, `--font-display` and `--font-mono` once nothing uses them.
 
 Done when: no page still has an old look, and a search for the items in item 6, plus `font-display`, `font-mono`, `uppercase` and `tracking-widest`, finds nothing that is still in use.
+
+---
+
+## Step 7: Paid offers
+
+**Part A, the pricing layout.** It can run any time after step 2. Create a server component `app/components/landing/OfferPricing.tsx` that follows `codex/mockup/offers.html` with `offers.css`: Free as a full-width paper strip, then two halves that reach the screen edges, Shop Report on the accent and Pro on ink, each with a giant price. Phones stack them. Its props are the three offers (name, price, price note, summary, feature lines, limits, button label and link) and an optional refund line. Do not write prices or features inside it, and do not use it on any page yet: the live homepage keeps the Free and $7 plans until checkout for the new offers works.
+
+**Part B, the new screens.** Run this only after the pull request that adds them has been merged into this branch. It uses plain markup; restyle it without changing its behaviour, wording, prices or limits.
+
+1. **Offer under a finished diagnosis, in the chat:** four points, a price button and a "See a sample" link. It comes after the diagnosis and is clearly separate from it. Severity and "stop driving" warnings stay above it and louder than it.
+2. **Report page, `/chat/[id]/report`:** first a box for the shop's quote, then the finished report: quote check table, questions to ask, warning signs, and the Print and Share buttons. It is something to hold up at a repair shop's counter, so make it look like a well-made work order. On phones the table must not scroll sideways.
+3. **Print style:** black on white, no navigation, buttons or filled colour blocks, and no row split across pages.
+4. **Shared report, `/report/[token]`, and sample, `/sample-report`:** the same report without the app navigation. Label the sample clearly as a sample.
+5. **"Your Shop Reports" in History:** the same rows as the rest of the page.
+
+Done when: the report is readable at arm's length on a phone and on one or two printed pages, and nobody could mistake the offer for part of the safety advice.
