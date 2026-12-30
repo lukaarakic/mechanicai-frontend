@@ -199,3 +199,21 @@ Done when: no page still has an old look, and a search for the items in item 6, 
 5. **"Your Shop Reports" in History:** the same rows as the rest of the page.
 
 Done when: the report is readable at arm's length on a phone and on one or two printed pages, and nobody could mistake the offer for part of the safety advice.
+
+---
+
+## Emails (run after step 3, on its own)
+
+Create two files, `codex/emails/verify-account.html` and `codex/emails/reset-password.html`. Change nothing else. Another developer connects them to the backend, which sends them.
+
+They are the first thing a new user sees after signing up, so they should feel like the homepage: warm paper, ink, workshop blue, a big tight headline, thick rules, 4px corners. They must also survive Outlook, Gmail and Apple Mail.
+
+- **Content, both emails:** the word "DashClue" as plain bold text at the top (no logo image), a headline, one or two short sentences, one button, the full link as text for people whose button does not work, and a last line that says what to do if they did not ask for the email.
+- **Verify:** headline "Start your engine." Say that confirming the email address opens their account. Button "Verify my email". Last line: "Didn't sign up for DashClue? Ignore this email. The account can't be used until the address is verified."
+- **Reset:** headline "Lost your keys?" Say that the button lets them choose a new password. Button "Choose a new password". Last line: "Didn't ask for this? Ignore this email. Your password stays the same."
+- **Link:** write `{{link}}` in the button's `href`, in the text link's `href` and as the visible text of the text link. Use no other placeholders. Do not state how long the link works, and do not add a greeting with a name.
+- **Technique:** a complete HTML document with `lang="en"`, a `<title>` and hidden preview text. Table layout with `role="presentation"`, inline styles, at most 600px wide, and readable at 320px. A small `<style>` block may only add improvements, such as smaller side padding on phones and dark mode; the email must look right without it. Set backgrounds with both `bgcolor` and CSS. Make the button a padded table cell that also works in Outlook.
+- **Not allowed:** JavaScript, SVG, images, web fonts, CSS variables, flexbox, grid, `rem` units, tracking, social links and marketing text. Use the font stack `Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif`.
+- **Accessibility:** text at least 16px except the last line (14px), strong contrast, a button at least 48px tall, and long links that wrap instead of widening the email.
+
+Done when: each email makes sense with only the headline and button read, and looks deliberate in an email app that ignores the `<style>` block.
