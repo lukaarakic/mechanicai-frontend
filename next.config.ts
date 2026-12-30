@@ -3,14 +3,15 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 // Paddle.js loads from cdn.paddle.com and opens checkout in a *.paddle.com frame.
+// Turnstile (the bot check on signup) loads its script and frame from Cloudflare.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://cdn.paddle.com${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://cdn.paddle.com https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline' https://cdn.paddle.com",
   "img-src 'self' data: blob: https://api.dicebear.com https://*.paddle.com",
   "font-src 'self' data:",
   "connect-src 'self' https://*.paddle.com",
-  "frame-src https://*.paddle.com",
+  "frame-src https://*.paddle.com https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
