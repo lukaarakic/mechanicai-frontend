@@ -9,7 +9,14 @@ import FormMessage from "@/app/components/ui/FormMessage";
 import ResendVerification from "../ResendVerification";
 import { usePendingProblem } from "@/app/lib/pending-problem";
 
-const RegisterForm = () => {
+const RegisterForm = ({
+  signupPath,
+  hasGuestChat,
+}: {
+  signupPath?: string;
+  // The visitor already answered questions on /start.
+  hasGuestChat: boolean;
+}) => {
   const [state, action, isPending] = useActionState(registerAction, {
     errors: null,
     success: false,
@@ -25,13 +32,14 @@ const RegisterForm = () => {
         subtitle="Diagnose car problems in minutes with DashClue"
       />
 
-      {pendingProblem && !state.success && (
+      {(hasGuestChat || pendingProblem) && !state.success && (
         <div
           role="status"
           className="mb-4 rounded-lg border border-blue-400/20 bg-blue-500/10 px-3 py-2.5 text-sm text-blue-200"
         >
-          We saved your problem. Create a free account and it will be waiting in
-          your first diagnosis.
+          {hasGuestChat
+            ? "We saved your answers. Create a free account to see your diagnosis."
+            : "We saved your problem. Create a free account and it will be waiting in your first diagnosis."}
         </div>
       )}
 
@@ -58,6 +66,9 @@ const RegisterForm = () => {
           aria-label="Register Form"
           className="flex flex-col gap-4"
         >
+          {signupPath && (
+            <input type="hidden" name="signupPath" value={signupPath} />
+          )}
           <div>
             <Field
               type="email"

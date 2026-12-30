@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpDown,
@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { savePendingProblem } from "@/app/lib/pending-problem";
+import { startHref } from "@/app/lib/signup-path";
 
 const PROBLEMS = [
   { label: "Brakes", icon: Disc3 },
@@ -35,9 +36,10 @@ const PROBLEMS = [
   { label: "Something else", icon: CircleQuestionMark },
 ];
 
-// Each tile starts a diagnosis with the area pre-filled after signup.
+// Each tile starts a diagnosis with the area pre-filled.
 const ProblemGrid = () => {
   const router = useRouter();
+  const pathname = usePathname();
 
   const start = (label: string) => {
     savePendingProblem(
@@ -45,7 +47,7 @@ const ProblemGrid = () => {
         ? ""
         : `Problem with my ${label.toLowerCase()}: `,
     );
-    router.push("/register");
+    router.push(startHref(pathname, true));
   };
 
   return (

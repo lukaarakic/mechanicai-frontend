@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "../../components/ui/Button";
+import { redirect } from "next/navigation";
 import { getUser } from "../../lib/get-user";
+import { getGuestToken } from "../../lib/guest-chat";
 import HistoryList from "../../components/history/HistoryList";
 import LockedHistory from "../../components/history/LockedHistory";
 import { getChats, getLatestChat } from "../../lib/actions/chat/get-chats";
@@ -13,6 +15,10 @@ export const metadata: Metadata = {
 
 const Index = async () => {
   const user = await getUser();
+  // The API knows about a guest chat even if the user verified their email in
+  // another browser; the cookie covers logging in to an existing account.
+  if (user.guest_chat_waiting || (await getGuestToken())) redirect("/claim");
+
   const latest = user.subscribed ? null : await getLatestChat();
   const chats = user.subscribed
     ? await getChats({ limit: 3 })

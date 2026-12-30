@@ -16,7 +16,7 @@ import PhoneMock from "../components/landing/PhoneMock";
 import SampleDiagnosis from "../components/landing/SampleDiagnosis";
 import ProblemGrid from "../components/landing/ProblemGrid";
 import MobileStickyCta from "../components/landing/MobileStickyCta";
-import { ButtonLink } from "../components/ui/Button";
+import StartLink from "../components/marketing/StartLink";
 import JsonLd, { faqPage } from "../components/marketing/JsonLd";
 import { CONTACT_EMAIL, PRO_PRICE, SITE_URL } from "../lib/site";
 
@@ -351,9 +351,9 @@ const Landing = () => (
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/register" className="mt-8 w-full">
+            <StartLink className="mt-8 w-full">
               Start free diagnosis
-            </ButtonLink>
+            </StartLink>
             {plan.highlighted && (
               <p className="mt-3 text-center text-xs text-white/50">
                 Start free, upgrade anytime. 14-day refund on your first
