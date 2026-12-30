@@ -20,13 +20,13 @@ export const metadata: Metadata = {
 };
 
 const drawingSizes =
-  "(min-width: 80rem) calc(40rem - min(3vw, 3.5rem)), (min-width: 48rem) 47vw, min(60vw, 36svh)";
+  "(min-width: 80rem) calc(40rem - min(3vw, 3.5rem)), (min-width: 48rem) 47vw, min(78vw, 36svh)";
 
-// Size against the text column. Leave room for a second line on multi-word
-// models, and let unusually long words break at the minimum readable size.
+// Size against the text column: the longest word must fit on a line, and a long
+// name wraps to a few lines that together stay about as tall as a short one.
 const headlineSize = (model: string) => {
   const longest = Math.max(...model.split(/\s+/).map((word) => word.length));
-  const width = Math.min(28.5, 145 / longest, 210 / model.length);
+  const width = Math.min(28.5, 145 / longest, 82 / Math.sqrt(model.length));
   return `clamp(1.625rem, ${width}cqw, var(--headline-max))`;
 };
 
@@ -71,7 +71,7 @@ const Garage = async ({
           <CarDrawing
             type="sedan"
             sizes={drawingSizes}
-            className="h-auto w-[min(60vw,36svh)] justify-self-center md:w-full"
+            className="h-auto w-[min(78vw,36svh)] justify-self-center md:w-full"
             preload
           />
         </div>
@@ -111,7 +111,7 @@ const Garage = async ({
                       aria-label={`${year} ${make} ${model}`}
                       className="app-link py-2 focus-visible:-outline-offset-3"
                     >
-                      {model}
+                      <span className="max-w-56 truncate pb-1.5">{model}</span>
                     </Link>
                   </li>
                 ))}
@@ -130,7 +130,7 @@ const Garage = async ({
           <CarDrawing
             type={bodyTypeOf(car)}
             sizes={drawingSizes}
-            className="h-auto w-[min(60vw,36svh)] place-self-center motion-safe:animate-[from-right_400ms_ease-out_backwards] md:w-full"
+            className="h-auto w-[min(78vw,36svh)] place-self-center motion-safe:animate-[from-right_400ms_ease-out_backwards] md:w-full"
             preload
           />
         </div>

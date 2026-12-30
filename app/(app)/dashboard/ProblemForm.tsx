@@ -71,7 +71,10 @@ const ProblemForm = ({
             <textarea
               id="problem"
               value={message}
-              onChange={(e) => setTyped(e.target.value)}
+              onChange={(e) => {
+                setTyped(e.target.value);
+                setError("");
+              }}
               onKeyDown={(e) => {
                 // Enter sends, Shift+Enter adds a new line.
                 if (

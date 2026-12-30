@@ -180,7 +180,7 @@ const ChatMessages = ({
             className="rise-in flex items-center gap-2 text-base font-semibold"
             role="status"
           >
-            <Clock3 className="size-5 shrink-0" aria-hidden />
+            <Clock3 className="size-5 shrink-0 animate-[spin_2.5s_linear_infinite]" aria-hidden />
             <span className="sr-only">DashClue is typing…</span>
             <span aria-hidden>DashClue is thinking…</span>
           </div>

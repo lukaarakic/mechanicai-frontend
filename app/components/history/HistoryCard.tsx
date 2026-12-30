@@ -22,7 +22,7 @@ const HistoryCard = ({
   return (
     <Link
       href={`/chat/${id}`}
-      className="group grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-3 wrap-anywhere text-ink @xl:grid-cols-[minmax(0,1fr)_auto_auto] @xl:gap-x-4"
+      className="group grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-3 wrap-anywhere text-ink @xl:grid-cols-[minmax(0,1fr)_auto_5.25rem] @xl:gap-x-4"
     >
       <div>
         <p className="text-xl leading-tight font-bold tracking-[-0.035em] group-hover:underline group-hover:underline-offset-4">

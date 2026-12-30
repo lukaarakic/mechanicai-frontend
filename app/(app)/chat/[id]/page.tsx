@@ -61,7 +61,7 @@ const Chat = async ({ params }: { params: Promise<{ id: string }> }) => {
     ) : null;
 
   return (
-    <div className="flex min-h-full flex-col [--chat-offset:4.5rem] lg:grid lg:grid-cols-[330px_minmax(0,1fr)] lg:[--chat-offset:0px]">
+    <div className="flex min-h-full flex-col [--chat-offset:5.5rem] lg:grid lg:grid-cols-[330px_minmax(0,1fr)] lg:[--chat-offset:1.25rem]">
       <header className="sticky top-0 z-10 grid h-[4.5rem] shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 bg-accent px-4 py-2 text-accent-ink sm:px-8 lg:flex lg:h-[calc(100svh-var(--app-bar-height))] lg:flex-col lg:items-start lg:self-start lg:overflow-y-auto lg:px-9 lg:pt-4 lg:pb-8">
         <Link
           href="/dashboard"
