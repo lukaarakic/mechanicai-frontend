@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { format } from "date-fns";
 import PostBody from "@/app/components/blog/PostBody";
 import ProblemSection from "@/app/components/seo/ProblemSection";
-import { getPost, sanityImageUrl } from "@/app/lib/blog";
+import { getPost, postCover } from "@/app/lib/blog";
 import { SITE_URL } from "@/app/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,7 +41,7 @@ const BlogPost = async ({ params }: Props) => {
   const post = await loadPost((await params).slug);
   if (!post) notFound();
 
-  const image = sanityImageUrl(post.mainImage, 1600);
+  const image = postCover(post, 1600);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -49,7 +49,7 @@ const BlogPost = async ({ params }: Props) => {
     description: post.description,
     datePublished: post.publishedAt,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    ...(image ? { image } : {}),
+    ...(image ? { image: new URL(image.src, SITE_URL).href } : {}),
     publisher: { "@type": "Organization", name: "DashClue", url: SITE_URL },
   };
 
@@ -82,8 +82,8 @@ const BlogPost = async ({ params }: Props) => {
 
         {image && (
           <Image
-            src={image}
-            alt={post.imageAlt ?? ""}
+            src={image.src}
+            alt={image.alt}
             width={1600}
             height={900}
             priority
