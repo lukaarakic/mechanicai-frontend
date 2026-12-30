@@ -21,7 +21,10 @@ const SafetyTag = ({
 
   return (
     <span
-      className={cn("rounded-sm px-2.5 py-1 text-base font-bold", className)}
+      className={cn(
+        "col-start-2 row-span-2 row-start-1 justify-self-end rounded-sm px-2.5 py-1 text-sm leading-snug font-bold @xl:col-start-3 @xl:row-span-1 @xl:text-base",
+        className,
+      )}
     >
       {label}
       <span className="sr-only"> (is it safe to drive)</span>

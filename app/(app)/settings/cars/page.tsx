@@ -25,9 +25,14 @@ const CarSettings = async () => {
         ) : (
           <ul className="divide-y divide-rule">
             {cars.map((car: Car) => (
-              <li key={car.id} className="py-5 first:pt-0 last:pb-0">
+              <li key={car.id} className="py-6 first:pt-0 last:pb-0">
                 <RemoveCarForm car={car} />
-                <BodyTypePicker car={car} />
+                <details className="mt-2">
+                  <summary className="min-h-11 w-fit cursor-pointer py-2 text-base font-bold text-link">
+                    Change the drawing
+                  </summary>
+                  <BodyTypePicker car={car} />
+                </details>
               </li>
             ))}
           </ul>

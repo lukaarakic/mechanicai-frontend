@@ -25,17 +25,19 @@ const BodyTypePicker = ({ car }: { car: Car }) => {
   };
 
   return (
-    <fieldset>
-      <legend>
+    <fieldset className="-mx-1.5 min-w-0 px-1.5 pt-3 pb-1.5">
+      <legend className="sr-only">
         Car shape<span className="sr-only"> for {car.make} {car.model}</span>
       </legend>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {BODY_TYPES.map((type) => (
           <label
             key={type}
             className={cn(
-              "cursor-pointer rounded-sm border-2",
-              type === picked ? "border-ink bg-accent" : "border-rule",
+              "relative flex min-w-0 cursor-pointer flex-col items-center gap-1 rounded-sm border-2 p-2 text-center text-sm font-bold transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2",
+              type === picked
+                ? "border-ink bg-accent"
+                : "border-rule hover:border-ink",
             )}
           >
             <input
@@ -46,7 +48,11 @@ const BodyTypePicker = ({ car }: { car: Car }) => {
               onChange={() => pick(type)}
               className="sr-only"
             />
-            <CarDrawing type={type} sizes="8rem" className="h-auto w-full" />
+            <CarDrawing
+              type={type}
+              sizes="(min-width: 48rem) min(128px, calc(15.1vw - 31px)), min(128px, calc(50vw - 44px))"
+              className="h-auto w-full max-w-32"
+            />
             {BODY_TYPE_LABELS[type]}
           </label>
         ))}

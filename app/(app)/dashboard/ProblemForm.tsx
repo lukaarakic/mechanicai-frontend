@@ -62,29 +62,45 @@ const ProblemForm = ({
         submit();
       }}
     >
-      <label htmlFor="problem" className="sr-only">
-        Describe the problem
-      </label>
-      <textarea
-        id="problem"
-        value={message}
-        onChange={(e) => setTyped(e.target.value)}
-        onKeyDown={(e) => {
-          // Enter sends, Shift+Enter adds a new line.
-          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-            e.preventDefault();
-            submit();
-          }
-        }}
-        placeholder={`What's your ${carName} doing?`}
-        rows={2}
-        maxLength={MESSAGE_MAX_LENGTH}
-        className="form-control"
-      />
-      <Button type="submit" disabled={!hydrated || isPending}>
-        {isPending ? "Starting…" : "Diagnose"}
-      </Button>
-      <FormMessage error={error} />
+      <div className="garage-prompt">
+        <div className="page-wrap">
+          <div className="garage-box has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-3">
+            <label htmlFor="problem" className="sr-only">
+              Describe the problem
+            </label>
+            <textarea
+              id="problem"
+              value={message}
+              onChange={(e) => setTyped(e.target.value)}
+              onKeyDown={(e) => {
+                // Enter sends, Shift+Enter adds a new line.
+                if (
+                  e.key === "Enter" &&
+                  !e.shiftKey &&
+                  !e.nativeEvent.isComposing
+                ) {
+                  e.preventDefault();
+                  submit();
+                }
+              }}
+              placeholder={`What's your ${carName.length > 15 ? "car" : carName} doing?`}
+              rows={1}
+              maxLength={MESSAGE_MAX_LENGTH}
+              className="min-h-[calc(2lh+1.25rem)] max-h-[calc(5lh+1.25rem)] min-w-0 flex-1 resize-none bg-paper px-1 py-2.5 text-base/6 wrap-anywhere text-ink placeholder:text-ink-muted [field-sizing:content] focus-visible:shadow-none focus-visible:outline-none supports-[field-sizing:content]:min-h-11 md:min-h-11 md:px-3 md:text-xl/6"
+            />
+            <Button
+              type="submit"
+              disabled={!hydrated || isPending}
+              className="shrink-0 px-3 text-base sm:px-5 md:min-h-14 md:text-xl"
+            >
+              {isPending ? "Starting…" : "Diagnose"}
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div className="page-wrap">
+        <FormMessage error={error} />
+      </div>
     </form>
   );
 };

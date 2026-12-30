@@ -129,7 +129,7 @@ const ChatMessages = ({
       <div
         ref={listRef}
         aria-live="polite"
-        className="flex flex-col gap-4 py-4 sm:gap-[1.3rem] sm:py-[1.3rem]"
+        className="flex min-w-0 flex-col gap-4 py-5 sm:py-7"
       >
         {optimisticMessages.map((message) => (
           <div
@@ -137,7 +137,7 @@ const ChatMessages = ({
             ref={message.id === lastMessage?.id ? lastMessageRef : undefined}
             // Clear the sticky header and leave room for context on the public page.
             className={cn(
-              "flex scroll-mt-[var(--chat-offset,6.5rem)] flex-col",
+              "flex min-w-0 scroll-mt-[var(--chat-offset,6.5rem)] flex-col",
               // A sent message gets a new id once it is saved, so only its
               // first appearance animates.
               message.id === lastMessage?.id &&
@@ -149,7 +149,7 @@ const ChatMessages = ({
               {message.role === "user" ? "You" : "DashClue"}
             </span>
             {message.diagnosis ? (
-              <div className="flex flex-col gap-6">
+              <div className="flex min-w-0 flex-col gap-5">
                 <DiagnosisCard diagnosis={message.diagnosis} />
                 {afterDiagnosis}
               </div>
@@ -164,7 +164,7 @@ const ChatMessages = ({
                         "[&_a]:text-paper",
                         "[&_blockquote]:border-paper [&_blockquote]:text-paper",
                       ]
-                    : "max-w-[38rem] text-[1.0625rem] sm:text-[1.2rem]",
+                    : "max-w-[40rem] text-[1.0625rem] sm:text-lg",
                 )}
               >
                 <Markdown components={markdownComponents}>
@@ -180,7 +180,7 @@ const ChatMessages = ({
             className="rise-in flex items-center gap-2 text-base font-semibold"
             role="status"
           >
-            <Clock3 className="size-5 shrink-0 animate-[spin_2.5s_linear_infinite]" aria-hidden />
+            <Clock3 className="size-5 shrink-0" aria-hidden />
             <span className="sr-only">DashClue is typing…</span>
             <span aria-hidden>DashClue is thinking…</span>
           </div>
@@ -191,7 +191,7 @@ const ChatMessages = ({
         footer
       ) : limitReached ? (
         <div className="section-rule sticky bottom-0 mt-auto flex flex-col gap-3 bg-paper py-4 sm:flex-row sm:items-center sm:justify-between sm:py-5">
-          <p className="text-lg leading-tight font-bold tracking-tight">
+          <p className="max-w-lg text-base leading-snug font-bold tracking-tight sm:text-lg">
             {LIMIT_REACHED[plan]}
           </p>
           {plan !== "pro" && (
