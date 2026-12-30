@@ -26,6 +26,7 @@ type ApiOptions = {
   // Password-confirmation endpoints also answer 401 for a wrong password, so
   // they opt out and handle it themselves.
   signOutOnUnauthorized?: boolean;
+  headers?: Record<string, string>;
 };
 
 const FALLBACK_ERRORS: Record<number, string> = {
@@ -64,11 +65,13 @@ export async function apiFetch<T = unknown>(
     body,
     auth = true,
     signOutOnUnauthorized = true,
+    headers: extraHeaders,
   }: ApiOptions = {},
 ): Promise<ApiResult<T>> {
   const requestHeaders: Record<string, string> = {
     Accept: "application/json",
     ...(await clientIpHeaders()),
+    ...extraHeaders,
   };
   if (body !== undefined) requestHeaders["Content-Type"] = "application/json";
 

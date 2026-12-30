@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useId, useRef, useState, useTransition } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { savePendingProblem } from "@/app/lib/pending-problem";
-import { registerHref } from "@/app/lib/signup-path";
+import { startHref } from "@/app/lib/signup-path";
 import {
   MESSAGE_MAX_LENGTH,
   MessageContentSchema,
@@ -19,7 +19,7 @@ const EXAMPLES = [
 ];
 
 // Typing the problem before signing up is the page's main conversion step:
-// the text is saved and opens as the user's first diagnosis after signup.
+// the text is saved and carried over to /start, which needs no account.
 const ProblemInput = ({
   className,
   inputId,
@@ -48,7 +48,7 @@ const ProblemInput = ({
     }
     setError(null);
     savePendingProblem(parsed.data);
-    startTransition(() => router.push(registerHref(pathname)));
+    startTransition(() => router.push(startHref(pathname, true)));
   };
 
   return (

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import WhiteLogo from "@/app/assets/logo-white.svg";
 import { ButtonLink } from "../ui/Button";
-import RegisterLink from "./RegisterLink";
+import StartLink from "./StartLink";
 
 const NAV = [
   { href: "/#how-it-works", label: "How it works" },
@@ -38,9 +38,9 @@ const MarketingHeader = () => (
         <ButtonLink href="/login" variant="outline" className="px-3 py-2">
           Log in
         </ButtonLink>
-        <RegisterLink className="hidden px-3 py-2 sm:inline-flex">
+        <StartLink className="hidden px-3 py-2 sm:inline-flex">
           Start free diagnosis
-        </RegisterLink>
+        </StartLink>
       </div>
     </div>
   </header>
