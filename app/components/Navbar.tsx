@@ -44,7 +44,7 @@ const NavLink = ({
     className={cn(
       "flex min-h-14 flex-col items-center justify-center gap-1 rounded-sm text-center text-xs font-semibold transition-colors duration-150",
       "md:min-h-12 lg:min-h-13 lg:items-start lg:px-3.5 lg:text-lg lg:font-[650]",
-      active ? "bg-ink text-paper" : "hover:bg-paper",
+      active ? "bg-paper" : "hover:bg-paper/40",
     )}
   >
     <Icon className="size-6 shrink-0 lg:hidden" aria-hidden />
