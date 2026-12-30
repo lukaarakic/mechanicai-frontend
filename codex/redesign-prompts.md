@@ -183,3 +183,19 @@ Files: `app/(auth)/` (layout, forms and pages, including `verify` and `claim`), 
 6. **Clean-up:** search `app/` for leftover `by-the-sea`, `blur-3xl`, gradient classes, emoji icons, `logo-white` on light backgrounds, raw hex colours, and any `white` or `black` colour class that should now be a token. Replace what remains, then remove the `by-the-sea` utility and its token, `--font-display` and `--font-mono` once nothing uses them.
 
 Done when: no page still has an old look, and a search for the items in item 6, plus `font-display`, `font-mono`, `uppercase` and `tracking-widest`, finds nothing that is still in use.
+
+---
+
+## Step 7: Paid offers
+
+**Part A, the pricing layout.** It can run any time after step 2. Create a server component `app/components/landing/OfferPricing.tsx` that follows `codex/mockup/offers.html` with `offers.css`: Free as a full-width paper strip, then two halves that reach the screen edges, Shop Report on the accent and Pro on ink, each with a giant price. Phones stack them. Its props are the three offers (name, price, price note, summary, feature lines, limits, button label and link) and an optional refund line. Do not write prices or features inside it, and do not use it on any page yet: the live homepage keeps the Free and $7 plans until checkout for the new offers works.
+
+**Part B, the new screens.** Run this only after the pull request that adds them has been merged into this branch. It uses plain markup; restyle it without changing its behaviour, wording, prices or limits.
+
+1. **Offer under a finished diagnosis, in the chat:** four points, a price button and a "See a sample" link. It comes after the diagnosis and is clearly separate from it. Severity and "stop driving" warnings stay above it and louder than it.
+2. **Report page, `/chat/[id]/report`:** first a box for the shop's quote, then the finished report: quote check table, questions to ask, warning signs, and the Print and Share buttons. It is something to hold up at a repair shop's counter, so make it look like a well-made work order. On phones the table must not scroll sideways.
+3. **Print style:** black on white, no navigation, buttons or filled colour blocks, and no row split across pages.
+4. **Shared report, `/report/[token]`, and sample, `/sample-report`:** the same report without the app navigation. Label the sample clearly as a sample.
+5. **"Your Shop Reports" in History:** the same rows as the rest of the page.
+
+Done when: the report is readable at arm's length on a phone and on one or two printed pages, and nobody could mistake the offer for part of the safety advice.
