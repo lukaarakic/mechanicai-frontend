@@ -35,6 +35,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Fixed at build time, so the code knows which host it runs on.
+  env: {
+    ON_NETLIFY: process.env.NETLIFY === "true" ? "1" : "",
+    ON_VERCEL: process.env.VERCEL === "1" ? "1" : "",
+  },
   images: {
     // Only this project's blog images. The optimizer is public, and anyone can
     // host files on cdn.sanity.io under their own project. Avatars from
