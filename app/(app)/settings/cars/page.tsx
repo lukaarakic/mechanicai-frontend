@@ -4,6 +4,7 @@ import { getCars } from "@/app/lib/get-cars";
 import { getUser } from "@/app/lib/get-user";
 import { Car } from "@/app/types/car";
 import RemoveCarForm from "./components/RemoveCarForm";
+import BodyTypePicker from "./components/BodyTypePicker";
 import AddCar from "./components/AddCar";
 import { ButtonLink } from "@/app/components/ui/Button";
 
@@ -24,8 +25,14 @@ const CarSettings = async () => {
         ) : (
           <ul className="divide-y divide-rule">
             {cars.map((car: Car) => (
-              <li key={car.id} className="py-5 first:pt-0 last:pb-0">
+              <li key={car.id} className="py-6 first:pt-0 last:pb-0">
                 <RemoveCarForm car={car} />
+                <details className="mt-2">
+                  <summary className="min-h-11 w-fit cursor-pointer py-2 text-base font-bold text-link">
+                    Change the drawing
+                  </summary>
+                  <BodyTypePicker car={car} />
+                </details>
               </li>
             ))}
           </ul>

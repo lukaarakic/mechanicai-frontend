@@ -26,7 +26,7 @@ test.describe("signing up", () => {
     // Still set up after a reload, with the car that was entered.
     await page.goto("/chat");
     await expect(page.getByRole("dialog")).toBeHidden();
-    await expect(page.getByText(/Honda Civic/).first()).toBeVisible();
+    await expect(page.getByText(/Civic/).first()).toBeVisible();
   });
 
   test("refuses a form filled in by a bot", async ({ page }) => {

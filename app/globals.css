@@ -337,6 +337,27 @@
     overflow-wrap: anywhere;
   }
 
+  .app-link {
+    @apply flex min-h-11 min-w-11 items-center justify-center font-bold tracking-tight;
+    text-decoration: underline 3px transparent;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 150ms;
+  }
+
+  .app-link:hover,
+  .app-link[aria-current] {
+    text-decoration-color: currentColor;
+  }
+
+  /* Keep the colour boundary halfway up the box as the input grows. */
+  .garage-prompt {
+    @apply bg-linear-to-b from-accent from-50% to-paper to-50%;
+  }
+
+  .garage-box {
+    @apply flex items-center gap-2 rounded-sm border-2 border-ink bg-paper p-2;
+  }
+
   .page-title {
     margin-inline-start: -0.05em;
     font-size: clamp(2.75rem, 8vw, 6.5rem);

@@ -18,35 +18,41 @@ const History = async () => {
     : [[], await getShopReports()];
 
   return (
-    <div className="@container w-full max-w-6xl px-[clamp(1.25rem,4vw,3.5rem)] pt-6 pb-12 md:pt-8 md:pb-16">
-      <div className="section-rule grid grid-cols-1 gap-6 pt-5 @2xl:grid-cols-[1fr_1.8fr] @2xl:gap-8 @2xl:pt-8">
-        <h1 className="section-heading text-[clamp(2.5rem,5cqw,3.5rem)]">
-          History
-        </h1>
-        <div className="min-w-0">
-          {subscribed ? (
+    <div>
+      <header className="bg-accent text-accent-ink">
+        <div className="page-wrap pt-4 pb-8 md:pb-12">
+          <h1 className="poster-headline text-[clamp(4rem,8vw,6rem)]">
+            History
+          </h1>
+        </div>
+      </header>
+      <div className="page-wrap pb-12 md:pb-16">
+        {subscribed ? (
+          <div className="pt-4 md:pt-6">
             <PaginatedHistory initialChats={chats} />
-          ) : (
-            <>
-              {reports.length > 0 && <ShopReportList reports={reports} />}
+          </div>
+        ) : (
+          <>
+            {reports.length > 0 && <ShopReportList reports={reports} />}
+            <section className="page-split section-rule first:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2.7fr)]">
+              <h2 className="section-heading text-[2rem]">
+                Every past diagnosis, with Pro
+              </h2>
               <div className="max-w-xl">
-                <h2 className="section-heading text-[1.75rem]">
-                  Every past diagnosis, with Pro
-                </h2>
-                <p className="mt-3 text-lg">
+                <p className="text-lg">
                   Look back at what was wrong and what it should have cost. On
-                  the free plan, your latest diagnostic stays on your Home page.
+                  the free plan, your latest diagnostic stays in your garage.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <ButtonLink href="/settings/subscription">See Pro</ButtonLink>
                   <ButtonLink href="/dashboard" variant="outline">
-                    Go to Home
+                    Go to Garage
                   </ButtonLink>
                 </div>
               </div>
-            </>
-          )}
-        </div>
+            </section>
+          </>
+        )}
       </div>
     </div>
   );

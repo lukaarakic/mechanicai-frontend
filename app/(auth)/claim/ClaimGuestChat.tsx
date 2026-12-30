@@ -93,7 +93,7 @@ const ClaimGuestChat = () => {
           Try again
         </Button>
       ) : (
-        <ButtonLink href="/chat">Start a new diagnostic</ButtonLink>
+        <ButtonLink href="/dashboard">Start a new diagnostic</ButtonLink>
       )}
     </div>
   );

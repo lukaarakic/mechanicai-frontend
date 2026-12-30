@@ -15,13 +15,20 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="mx-auto flex min-h-full max-w-xl flex-col justify-center px-5 py-8">
-      <div className="section-rule flex flex-col items-start gap-5 pt-5">
-        <h1 className="section-heading text-[clamp(2rem,4vw,3rem)]">
-          Something went wrong
-        </h1>
-        <p role="alert" className="rounded-sm bg-error px-4 py-3 text-base text-paper">
-          An unexpected error occurred. You can try again or go back home.
+    <div>
+      <header className="bg-accent text-accent-ink">
+        <div className="page-wrap pt-4 pb-8 md:pb-12">
+          <h1 className="poster-headline max-w-[13ch] text-[clamp(3rem,8vw,6rem)] text-balance">
+            Something went wrong
+          </h1>
+        </div>
+      </header>
+      <div className="page-wrap flex flex-col items-start gap-5 py-8">
+        <p
+          role="alert"
+          className="rounded-sm bg-error px-4 py-3 text-base text-paper"
+        >
+          An unexpected error occurred. You can try again or go back to your garage.
         </p>
 
         {error?.message && process.env.NODE_ENV === "development" && (
@@ -33,7 +40,7 @@ export default function Error({
         <div className="flex flex-wrap gap-3">
           <Button onClick={reset}>Try again</Button>
           <ButtonLink href="/dashboard" variant="outline">
-            Go home
+            Go to Garage
           </ButtonLink>
         </div>
 

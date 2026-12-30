@@ -46,9 +46,9 @@ const MessageForm = ({
   };
 
   return (
-    <div className="sticky bottom-0 mt-auto bg-paper pt-3 pb-3 sm:pb-5">
+    <div className="sticky bottom-0 mt-auto bg-paper pt-2 pb-3 sm:pb-5">
       {question && (
-        <p className="mb-2 text-base leading-tight">
+        <p className="mb-2 text-sm leading-tight sm:text-base">
           <strong>
             Question {question} of {QUESTIONS_BEFORE_DIAGNOSIS}
           </strong>{" "}
@@ -60,7 +60,7 @@ const MessageForm = ({
           e.preventDefault();
           submit();
         }}
-        className="flex items-end gap-2 rounded-sm border-2 border-ink bg-paper p-1.5 has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-3"
+        className="flex items-end gap-2 rounded-sm border-2 border-ink bg-paper p-2 has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-3"
       >
         <label htmlFor="message" className="sr-only">
           Message
@@ -85,13 +85,13 @@ const MessageForm = ({
           placeholder={
             question ? "Type your answer" : "Ask a follow-up question"
           }
-          className="min-h-11 flex-1 border-0 px-2 py-2.5 focus-visible:shadow-none focus-visible:outline-none"
+          className="min-h-11 min-w-0 flex-1 border-0 px-1 py-2.5 sm:px-2 focus-visible:shadow-none focus-visible:outline-none"
         />
         <Button
           type="submit"
           aria-label="Send message"
           disabled={isPending}
-          className="min-h-11 shrink-0 px-4 py-2"
+          className="min-h-11 shrink-0 px-4 py-2 sm:min-h-13 sm:px-5"
         >
           Send
         </Button>

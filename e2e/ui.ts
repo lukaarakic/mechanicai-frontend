@@ -114,7 +114,7 @@ export async function toSignup(page: Page) {
 
 export async function startChat(page: Page, problem: string) {
   await page.getByLabel("Describe the problem").fill(problem);
-  await button(page, "Start diagnosis").click();
+  await button(page, "Diagnose").click();
 }
 
 export async function cancelPlan(page: Page) {

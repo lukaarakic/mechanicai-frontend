@@ -1,10 +1,9 @@
 // Shown right away on navigation, so a slow API doesn't make a tap look ignored.
 const Loading = () => (
-  <div
-    role="status"
-    className="flex min-h-full items-center justify-center gap-3 text-lg font-semibold tracking-tight text-ink before:h-0.5 before:w-8 before:bg-ink"
-  >
-    Loading…
+  <div role="status" className="bg-accent text-accent-ink">
+    <div className="page-wrap flex min-h-[min(50svh,26rem)] items-center pb-8">
+      <span className="section-heading">Loading…</span>
+    </div>
   </div>
 );
 
