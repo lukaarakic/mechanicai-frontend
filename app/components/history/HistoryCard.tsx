@@ -16,38 +16,34 @@ const HistoryCard = ({ chat }: { chat: ChatSummary }) => {
   return (
     <Link
       href={`/chat/${id}`}
-      className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 py-5 text-ink transition-colors duration-150 hover:bg-surface sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-5 lg:py-6"
+      className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-5 wrap-anywhere text-ink @xl:grid-cols-[minmax(0,1fr)_auto_auto] @xl:gap-x-5"
     >
-      <div className="wrap-anywhere">
-        <p className="text-lg leading-snug font-bold tracking-tight transition-colors duration-150 group-hover:text-accent lg:text-xl">
+      <div>
+        <p className="text-xl leading-tight font-bold tracking-[-0.035em] group-hover:underline group-hover:underline-offset-4 @xl:text-2xl">
           {title ?? "Diagnostic session"}
         </p>
-        <p className="mt-1.5 flex items-start gap-2 text-sm text-ink-muted sm:text-base">
-          <Car aria-hidden className="mt-0.5 size-4 shrink-0 sm:size-5" />
-          {car ? (
-            <span>
-              <span className="font-mono">{car.year}</span> {car.make} {car.model}
-            </span>
-          ) : (
-            "Vehicle removed"
-          )}
+        <p className="mt-1 flex items-start gap-2 text-base leading-snug text-ink-muted">
+          <Car aria-hidden className="mt-0.5 size-5 shrink-0" />
+          <span className="min-w-0">
+            {car ? `${car.year} ${car.make} ${car.model}` : "Vehicle removed"}
+          </span>
         </p>
       </div>
-      <div className="col-start-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-ink-muted sm:col-start-2 sm:grid sm:grid-cols-[10rem_6rem] sm:gap-x-4">
+      <div className="col-start-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted @xl:col-start-2 @xl:flex-col @xl:items-end @xl:text-base">
         {category && isValidCategory(category) && (
           <>
-            <span className="tracking-wider uppercase">
+            <span className="font-medium text-ink">
               {categoryLabels[category]}
             </span>
-            <span aria-hidden className="sm:hidden">·</span>
+            <span aria-hidden className="@xl:hidden">
+              ·
+            </span>
           </>
         )}
-        <time dateTime={created_at} className="sm:col-start-2 sm:text-right">
-          {getDateLabel(created_at)}
-        </time>
+        <time dateTime={created_at}>{getDateLabel(created_at)}</time>
       </div>
       <ChevronRight
-        className="col-start-2 row-span-2 row-start-1 size-5 text-accent sm:col-start-3 sm:row-span-1"
+        className="col-start-2 row-span-2 row-start-1 size-5 @xl:col-start-3 @xl:row-span-1"
         aria-hidden
       />
     </Link>

@@ -31,67 +31,62 @@ const Index = async () => {
   const remaining = user.free_chats_remaining;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-12 text-ink sm:px-6 md:pb-16 lg:px-12">
+    <div className="@container w-full max-w-6xl px-[clamp(1.25rem,4vw,3.5rem)] pb-12 text-ink md:pb-16">
       <PendingProblemRedirect />
 
-      <div className="flex min-h-16 items-center gap-1.5 border-b border-ink font-display text-2xl uppercase md:hidden">
-        <LogoDark className="size-7" aria-hidden />
+      <div className="flex min-h-16 items-center gap-2 border-b-2 border-ink text-2xl font-extrabold tracking-[-0.05em] md:hidden">
+        <LogoDark className="size-8" aria-hidden />
         DashClue
       </div>
 
-      <header className="py-40 sm:py-14 xl:py-16">
-        <p className="flex items-center gap-3 font-mono text-sm tracking-widest text-accent uppercase before:h-0.5 before:w-8 before:bg-accent">
-          Dashboard
-        </p>
-        <h1 className="mt-3 font-display text-[min(16.5vw,7rem)] leading-[1.05] wrap-anywhere uppercase lg:text-[min(9.5vw,6.875rem)]">
-          {user.first_name ? `Hi, ${user.first_name}` : "Hi there"}
-          <span className="text-accent">.</span>
+      <header className="py-9 md:py-14 xl:py-16">
+        <h1 className="section-heading text-[clamp(3rem,9cqw,5rem)] tracking-[-0.06em]">
+          {user.first_name ? `Hi, ${user.first_name}.` : "Hi there."}
         </h1>
-        <p className="mt-4 max-w-xl text-pretty text-ink-muted sm:text-lg">
+        <p className="mt-4 max-w-xl text-lg leading-snug tracking-tight text-pretty md:text-xl">
           Describe what your car is doing to see likely causes, whether
           it&apos;s safe to drive and what repairs could cost.
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <ButtonLink
-            href="/chat"
-            className="min-h-14 w-full justify-between gap-6 px-5 text-base sm:w-auto sm:gap-12 sm:px-6 sm:text-lg"
-          >
-            Start a new diagnostic
-            <ArrowRight className="size-6 shrink-0" aria-hidden />
-          </ButtonLink>
+        <ButtonLink
+          href="/chat"
+          className="mt-6 min-h-14 w-full justify-between gap-3 px-5 text-lg tracking-tight sm:w-auto sm:gap-12 sm:px-6 sm:text-xl"
+        >
+          Start a new diagnostic
+          <ArrowRight className="size-6 shrink-0" aria-hidden />
+        </ButtonLink>
 
-          {!user.subscribed && remaining !== null && (
-            <div className="text-sm text-ink-muted">
-              <p>
-                <span className="font-mono text-base text-ink">
-                  {remaining}
-                </span>{" "}
-                free {remaining === 1 ? "diagnostic" : "diagnostics"} left this
-                month.
-              </p>
-              {remaining === 0 && (
-                <div className="flex flex-wrap items-center gap-x-3">
-                  <p>Free diagnostics reset next month.</p>
-                  <Link
-                    href="/settings/subscription"
-                    className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:text-accent-hover"
-                  >
-                    Get unlimited diagnostics with Pro
-                  </Link>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+        {!user.subscribed && remaining !== null && (
+          <div className="mt-3 text-base text-ink-muted">
+            <p>
+              <strong className="text-ink">
+                {remaining} free {remaining === 1 ? "diagnostic" : "diagnostics"}
+              </strong>{" "}
+              left this month.
+            </p>
+            {remaining === 0 && (
+              <div className="flex flex-wrap items-center gap-x-3">
+                <p>Free diagnostics reset next month.</p>
+                <Link
+                  href="/settings/subscription"
+                  className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4 transition-colors duration-150 hover:bg-accent"
+                >
+                  Get unlimited diagnostics with Pro
+                </Link>
+              </div>
+            )}
+          </div>
+        )}
       </header>
 
-      <section className="border-t-2 border-ink pt-6 lg:pt-8">
-        <h2 className="mb-5 font-display text-4xl leading-tight uppercase sm:text-5xl lg:mb-8 lg:text-6xl">
+      <section className="section-rule grid grid-cols-1 gap-5 pt-6 @xl:grid-cols-[1fr_1.8fr] @xl:gap-8 @xl:pt-8">
+        <h2 className="section-heading text-[clamp(2rem,4.5cqw,2.75rem)]">
           Recent diagnostics
         </h2>
-        <HistoryList solutions={chats} />
-        {!user.subscribed && <LockedHistory />}
+        <div className="min-w-0">
+          <HistoryList solutions={chats} />
+          {!user.subscribed && <LockedHistory />}
+        </div>
       </section>
     </div>
   );

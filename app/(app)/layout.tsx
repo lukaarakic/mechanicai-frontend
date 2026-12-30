@@ -17,7 +17,7 @@ async function Layout({
 
       {/* relative: absolutely positioned content (e.g. sr-only text) must sit in
           this scroller, not the window, or the page gets a second scrollbar. */}
-      <main className="relative min-h-0 w-full min-w-0 flex-1 overflow-y-auto md:ml-16 lg:ml-[220px]">
+      <main className="relative min-h-0 w-full min-w-0 flex-1 overflow-y-auto md:ml-16 lg:ml-[15rem]">
         {children}
       </main>
 
