@@ -37,7 +37,13 @@ const RemoveCarForm = ({ car }: { car: Car }) => {
               {car.make} {car.model}
             </p>
             <p className="text-xs text-white/40">
-              {car.year} · {car.size}cc · {car.power}hp
+              {[
+                car.year,
+                car.size && `${car.size}cc`,
+                car.power && `${car.power}hp`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
           </div>
         </div>

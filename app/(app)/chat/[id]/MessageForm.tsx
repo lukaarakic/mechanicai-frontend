@@ -9,6 +9,7 @@ import { SendMessageState } from "@/app/types/chat";
 import {
   MESSAGE_MAX_LENGTH,
   MessageContentSchema,
+  QUESTIONS_BEFORE_DIAGNOSIS,
 } from "@/app/lib/validations/chat-validation";
 
 const MessageForm = ({
@@ -17,6 +18,7 @@ const MessageForm = ({
   isPending,
   serverError,
   messagesRemaining,
+  question,
   onSend,
 }: {
   value: string;
@@ -24,6 +26,8 @@ const MessageForm = ({
   isPending: boolean;
   serverError?: SendMessageState["error"];
   messagesRemaining: number | null;
+  // Which question the user is answering; unset once they have a diagnosis.
+  question?: number;
   onSend: (content: string) => void;
 }) => {
   const [error, setError] = useState<string | undefined>();
@@ -43,6 +47,12 @@ const MessageForm = ({
 
   return (
     <div className="sticky bottom-0 pb-6 pt-3 mt-auto bg-black/80 backdrop-blur-sm">
+      {question && (
+        <p className="mb-2 text-xs text-white/50">
+          Question {question} of {QUESTIONS_BEFORE_DIAGNOSIS} before your
+          diagnosis
+        </p>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();

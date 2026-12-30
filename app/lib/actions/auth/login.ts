@@ -1,9 +1,8 @@
 "use server";
 
 import { LoginSchema } from "@/app/lib/validations/user-validation";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { apiFetch, AUTH_COOKIE, AUTH_COOKIE_MAX_AGE } from "@/app/lib/api";
+import { apiFetch, setAuthCookie } from "@/app/lib/api";
 
 export type LoginState = {
   errors: {
@@ -44,7 +43,8 @@ export async function loginAction(
   });
 
   if (!res.ok) {
-    if (res.status === 403 && res.fieldError?.[0] === "email") {
+    // The API's only 403 here: the account exists but isn't verified.
+    if (res.status === 403) {
       return {
         errors: { general: "Please verify your email before logging in." },
         unverifiedEmail: parsedData.data.email,
@@ -68,14 +68,7 @@ export async function loginAction(
     return { errors: { general: "Login failed. Please try again." } };
   }
 
-  const cookieStore = await cookies();
-  cookieStore.set(AUTH_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: AUTH_COOKIE_MAX_AGE,
-  });
+  await setAuthCookie(token);
 
   redirect("/dashboard");
 }

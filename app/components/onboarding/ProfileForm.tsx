@@ -8,12 +8,21 @@ import { OnboardingData, OnboardingErrorState } from "@/app/types/onboarding";
 import FormMessage from "@/app/components/ui/FormMessage";
 
 interface ProfileFormProps {
+  // Lets the dialog's button, which sits outside the form, submit it.
+  id: string;
+  onSubmit: () => void;
   data: OnboardingData;
   setData: Dispatch<SetStateAction<OnboardingData>>;
   errors?: OnboardingErrorState;
 }
 
-const ProfileForm = ({ data, setData, errors }: ProfileFormProps) => {
+const ProfileForm = ({
+  id,
+  onSubmit,
+  data,
+  setData,
+  errors,
+}: ProfileFormProps) => {
   const handleRandomAvatar = () => {
     setData((prevData) => ({
       ...prevData,
@@ -34,7 +43,16 @@ const ProfileForm = ({ data, setData, errors }: ProfileFormProps) => {
   };
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
+    <form
+      id={id}
+      className="flex flex-col gap-6"
+      // The dialog validates and shows its own messages.
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit();
+      }}
+    >
       <div className="flex flex-col items-center gap-4 rounded-xl border border-white/6 bg-white/3 py-6 px-4">
         <div className="relative">
           <div className="absolute -inset-1 rounded-full bg-linear-to-br from-white/20 to-white/0 blur-sm" />

@@ -1,8 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ResetPasswordSchema } from "../../validations/user-validation";
-import { apiFetch } from "@/app/lib/api";
+import { apiFetch, AUTH_COOKIE } from "@/app/lib/api";
 
 type ResetPasswordState = {
   errors: {
@@ -51,5 +52,8 @@ export async function resetPasswordAction(
     };
   }
 
+  // The reset ended every session, so drop this browser's cookie as well, or the
+  // proxy would send /login back to the app.
+  (await cookies()).delete(AUTH_COOKIE);
   redirect("/login?reset=true");
 }

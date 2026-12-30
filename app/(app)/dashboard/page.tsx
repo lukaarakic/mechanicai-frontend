@@ -3,7 +3,7 @@ import { ButtonLink } from "../../components/ui/Button";
 import { getUser } from "../../lib/get-user";
 import HistoryList from "../../components/history/HistoryList";
 import LockedHistory from "../../components/history/LockedHistory";
-import { getChats } from "../../lib/actions/chat/get-chats";
+import { getChats, getLatestChat } from "../../lib/actions/chat/get-chats";
 import PendingProblemRedirect from "./PendingProblemRedirect";
 
 export const metadata: Metadata = {
@@ -13,7 +13,12 @@ export const metadata: Metadata = {
 
 const Index = async () => {
   const user = await getUser();
-  const chats = user.subscribed ? await getChats({ limit: 3 }) : [];
+  const latest = user.subscribed ? null : await getLatestChat();
+  const chats = user.subscribed
+    ? await getChats({ limit: 3 })
+    : latest
+      ? [latest]
+      : [];
 
   return (
     <div className="flex min-h-full w-full flex-col items-center justify-center px-6 py-10">
@@ -41,7 +46,10 @@ const Index = async () => {
         {user.subscribed ? (
           <HistoryList solutions={chats} />
         ) : (
-          <LockedHistory />
+          <div className="flex flex-col gap-3">
+            {chats.length > 0 && <HistoryList solutions={chats} />}
+            <LockedHistory />
+          </div>
         )}
       </div>
     </div>

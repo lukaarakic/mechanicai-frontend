@@ -12,6 +12,7 @@ import {
 } from "react";
 import sendMessageAction from "@/app/lib/actions/chat/send-message";
 import { ChatMessagesProps, Message, SendMessageState } from "@/app/types/chat";
+import { QUESTIONS_BEFORE_DIAGNOSIS } from "@/app/lib/validations/chat-validation";
 import Avatar from "@/app/components/ui/Avatar";
 import { ButtonLink } from "@/app/components/ui/Button";
 import DiagnosisCard from "@/app/components/chat/DiagnosisCard";
@@ -57,6 +58,8 @@ const ChatMessages = ({
   const seenIds = useRef<Set<string> | null>(null);
 
   const limitReached = limitHit || messagesRemaining === 0;
+  // The first message describes the problem; each one after it answers a question.
+  const question = messages.filter((m) => m.role === "user").length;
   const lastMessage = optimisticMessages.at(-1);
 
   useEffect(() => {
@@ -179,6 +182,9 @@ const ChatMessages = ({
           isPending={isPending}
           serverError={serverError}
           messagesRemaining={messagesRemaining}
+          question={
+            question <= QUESTIONS_BEFORE_DIAGNOSIS ? question : undefined
+          }
         />
       )}
     </>
