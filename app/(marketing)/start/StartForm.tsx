@@ -16,7 +16,6 @@ import {
 } from "@/app/lib/validations/chat-validation";
 import { OnboardingData, OnboardingErrorState } from "@/app/types/onboarding";
 
-const CAR_FORM_ID = "start-car-form";
 const noopSubscribe = () => () => {};
 
 // The problem and the car, for visitors without an account.
@@ -96,7 +95,7 @@ const StartForm = ({ from }: { from?: string }) => {
       </div>
 
       <CarForm
-        id={CAR_FORM_ID}
+        id="start-car"
         onSubmit={submit}
         data={data}
         setData={setData}
@@ -112,7 +111,7 @@ const StartForm = ({ from }: { from?: string }) => {
       ) : (
         <Button
           type="submit"
-          form={CAR_FORM_ID}
+          form="start-car"
           disabled={!hydrated || isPending}
         >
           {isPending ? "Starting..." : "Continue →"}
