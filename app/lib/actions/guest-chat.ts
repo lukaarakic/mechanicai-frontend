@@ -74,7 +74,8 @@ export async function sendGuestMessageAction(
 // Moves the answered questions into the signed-in account and gets the
 // diagnosis. chatId is null when there was nothing to move.
 export async function claimGuestChatAction(): Promise<
-  { chatId: string | null; error: null } | { chatId: null; error: string; retry: boolean }
+  | { chatId: string | null; error: null }
+  | { chatId: null; error: string; retry: boolean; kept: boolean }
 > {
   const res = await apiFetch<{ chat_id: string }>("/guest_chat/claim", {
     method: "POST",
@@ -82,7 +83,8 @@ export async function claimGuestChatAction(): Promise<
     body: {},
   });
 
-  // Keep the token only if trying again can work.
+  // Keep the token only if trying again can work. A 422 means the free chats are
+  // used up: the API keeps the answers for the account, so the token isn't needed.
   const retry = res.status === 0 || res.status === 429 || res.status >= 500;
   if (!retry) (await cookies()).delete(GUEST_COOKIE);
 
@@ -92,5 +94,6 @@ export async function claimGuestChatAction(): Promise<
     chatId: null,
     error: res.error ?? "Something went wrong. Please try again.",
     retry,
+    kept: res.status === 422,
   };
 }

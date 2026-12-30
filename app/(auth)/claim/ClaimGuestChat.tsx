@@ -15,6 +15,8 @@ const ClaimGuestChat = () => {
   const [failure, setFailure] = useState<{
     error: string;
     retry: boolean;
+    // The account's free chats are used up; the answers wait there.
+    kept: boolean;
   } | null>(null);
 
   const claim = useCallback(
@@ -22,6 +24,7 @@ const ClaimGuestChat = () => {
       claimGuestChatAction().then(
         (result) => {
           if (result.error !== null) {
+            if (result.kept) clearPendingProblem();
             setFailure(result);
             return;
           }
@@ -34,6 +37,7 @@ const ClaimGuestChat = () => {
           setFailure({
             error: "Something went wrong. Please try again.",
             retry: true,
+            kept: false,
           }),
       ),
     [router],
@@ -54,6 +58,20 @@ const ClaimGuestChat = () => {
           title="Preparing your diagnosis…"
           subtitle="This can take up to a minute. Please keep this page open."
         />
+      </div>
+    );
+  }
+
+  if (failure.kept) {
+    return (
+      <div>
+        <AuthHeader title="Your answers are saved" subtitle={failure.error} />
+        <div className="flex flex-col gap-3">
+          <ButtonLink href="/settings/subscription">See Pro</ButtonLink>
+          <ButtonLink href="/dashboard" variant="outline">
+            Go to your dashboard
+          </ButtonLink>
+        </div>
       </div>
     );
   }
