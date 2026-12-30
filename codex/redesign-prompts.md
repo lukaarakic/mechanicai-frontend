@@ -12,18 +12,19 @@ DashClue is a web app that diagnoses car problems with AI. A driver describes a 
 
 The stack is Next.js App Router, React 19, TypeScript and Tailwind CSS v4. Design tokens live in the `@theme` block of `app/globals.css`; there is no Tailwind config file.
 
-### Design direction: a workshop service sheet
+### Design direction: Luka's portfolio, in a workshop
 
-DashClue should look like a well-made printed service sheet: light paper, dark ink, big condensed headlines, ruled lines and clear data. Almost every AI product is a dark page with glowing gradients, and so is the current site. A light page is also easier to read outdoors, next to a car. The type comes from the share-image template, `app/lib/og-card.tsx`; read it for the feel, but do not edit it.
+The first version of this redesign (cool grey, Anton, DM Mono, strong blue) was rejected. The new style comes from the owner's own portfolio. The approved mock-up is in `codex/mockup/`: open `home.html`, `app.html` and `c.css` there, and look at the attached screenshots. Match the mock-up's look closely, but build it with the app's real components and content.
 
-- **Background:** a cool, very light grey paper (about `#eef0f1`), with white for raised surfaces and near-black ink (about `#101214`). No cream or beige.
-- **Theme tokens:** use named tokens from `app/globals.css` for every colour: `paper`, `surface`, `ink`, `ink-muted`, `rule`, `accent`, `accent-ink` (text on the accent), and a text and background pair for each status. Never write a raw colour in a component. Changing the values in that one file must be enough to switch the whole site to a dark version later.
-- **Type:** Anton in capitals for page-level headlines, used large. Inter for everything people read or type. DM Mono for short labels and data: codes, prices, years, dates, step numbers. Never set a sentence in Anton or DM Mono.
-- **Colour:** one accent, a strong blue (`#085ec5`, the existing `blue-800`), for the main action, links and the current selection. Large solid areas of ink or accent are welcome where a page needs a strong moment. Green, amber, orange and red only carry meaning: severity, drive safety, success and error. Always pair them with a word or icon.
-- **Structure:** a visible grid, ruled lines, strong alignment and confident differences in size. Use a bordered box only for something that is one object, such as a diagnosis, a plan or a form. Avoid boxes inside boxes and rows of matching cards.
-- **Gone for good:** the blue-to-purple gradient, gradient text, blurred glows, grid-paper backgrounds, emoji used as icons, and the small pill with a green dot above page titles.
-- **Shape:** corner radius of 4px or less on controls and surfaces. Avatars stay round.
-- **Motion:** colour and opacity transitions of 150ms or less. Respect `prefers-reduced-motion`.
+- **Colours:** ink `#171611`, warm paper `#fffcf3`, muted text `#565348`, thin line `#c9c6ba`, and one accent, `#7fa9bf`. The accent fills whole sections. It is never small text on paper, where its contrast is too low; it may be large headline text on ink.
+- **Theme tokens:** keep the token names already in `app/globals.css` and give them the new values. Never write a raw colour in a component. `accent-ink` is now ink.
+- **Status colours:** flat, solid fills with ink text for caution and safe, and a red fill with paper text for "Stop driving". They only mean severity, drive safety, success and error, and always come with words.
+- **Type:** Inter only, in normal case. Page headlines are huge, bold and tightly spaced (line height about 1, letter spacing about -0.06em), some almost as wide as the screen. No Anton, no DM Mono, no small capital labels.
+- **Structure:** full-width blocks that switch between accent, ink and paper. Inside a paper block, a section is a 2px ink rule with a big heading on the left and content on the right. No rows of cards.
+- **Controls:** 2px ink borders, 4px corners. The main button is ink with paper text and inverts on hover. On an ink block, the main button is the accent.
+- **Drawings:** black engraved ink drawings with dotted shading and warm ivory fills. The car is the only one available, at `codex/mockup/car.webp`. Do not create or imitate other drawings, and do not use emoji.
+- **Motion:** only the lines that pin symptoms to the car may draw in, once. Everything else is a short colour change. Respect `prefers-reduced-motion`.
+- **Signed-in app:** the same type, colours and lines, but calmer: no drawings beyond an empty page, and smaller headlines.
 
 ### Accessibility and mobile
 
@@ -63,15 +64,15 @@ Read each file before you change it. Do not install packages, start a dev server
 
 ## Step 1: Foundation and shared parts
 
-Set up the visual system that the later steps build on.
+Replace the rejected look with the new one. The earlier version of this step is already in the code: keep its improvements in structure, contrast and touch targets, and change the style.
 
 Files: `app/globals.css`, `app/layout.tsx`, everything in `app/components/ui/`, `app/components/chat/DiagnosisCard.tsx`, `app/utils/categories.ts` (the `categoryStyles` values only), and the two colour fields in `public/manifest.json`.
 
-1. In `app/layout.tsx`, load Anton and DM Mono with `next/font/local` from `assets/fonts/Anton-Regular.ttf` and `assets/fonts/DMMono-Medium.ttf`, and expose them as CSS variables beside `--font-inter`. Put all three variables on `<html>` or `<body>`. Today `--font-inter` is declared but its variable class is never applied; fix that. In the viewport, change only `themeColor`, to match the paper colour. Leave the metadata and `<Analytics />` alone.
-2. In `@theme`, add `--font-display` and `--font-mono` for the two faces, and the colour tokens named in the design direction. Set the page background and text from them. Keep all existing tokens. Keep the `by-the-sea` utility for now, because pages still use it until later steps.
-3. Restyle `Button`. Primary is a solid accent, outline is an ink border, and destructive stays red. Keep the `buttonClassName` and `ButtonLink` exports and the three variant names.
+1. In `app/layout.tsx`, remove Anton and DM Mono, and keep Inter with its variable on `<html>`. Set `themeColor` to the accent. Leave the metadata and `<SiteAnalytics />` alone.
+2. In `@theme`, give the colour tokens the new values, and add shared classes for the poster headline, the section heading and the 2px rule. Point `--font-display` and `--font-mono` at Inter for now, because pages that later steps cover still use them; step 6 removes both.
+3. Restyle `Button`: primary is ink that inverts on hover, outline is a 2px ink border, destructive stays red. Both must also work on accent and ink blocks. Keep the `buttonClassName` and `ButtonLink` exports and the variant names.
 4. Restyle `Field`, `Textarea`, `FormMessage`, `Section` and `Avatar` to match. Give `FormMessage` an icon as well as its colour.
-5. Redesign `DiagnosisCard`, the most important object in the product. It appears in the chat, on the homepage and on every OBD2 code page, so it must work from about 320px to 900px wide. A worried driver should get three answers from the top without scrolling on a phone: **can I drive it, what is it, what will it cost**. Give the drive-safety verdict the most weight, with "Stop driving" unmistakable. Then show the ranked causes as a ruled list with their likelihood and quick check, then the DIY verdict with its expandable steps, then the full cost list. Show every field that is shown now, and keep handling null notes, an empty `steps` list and an empty `costs` list.
+5. Restyle `DiagnosisCard` as the job card in the mock-up: the drive-safety verdict is one full-width block of colour with a large headline. It is the most important object in the product. It appears in the chat, on the homepage and on every OBD2 code page, so it must work from about 320px to 900px wide. A worried driver should get three answers from the top without scrolling on a phone: **can I drive it, what is it, what will it cost**. Give the drive-safety verdict the most weight, with "Stop driving" unmistakable. Then show the ranked causes as a list with thin lines with their likelihood and quick check, then the DIY verdict with its expandable steps, then the full cost list. Show every field that is shown now, and keep handling null notes, an empty `steps` list and an empty `costs` list.
 6. Calm `categoryStyles` down to one neutral tag style, so that category tags stop competing with severity colours. Keep every key.
 7. Use `app/assets/logo-dark.svg` wherever the logo now sits on a light background, starting with `DiagnosisCard`; later steps do the same on their pages.
 8. Restyle the `.markdown` and `.legal` text styles to match.
@@ -82,21 +83,21 @@ Done when: the shared parts look like one family, and no component's props or ex
 
 ## Step 2: Homepage
 
-Files: `app/(marketing)/page.tsx`, everything in `app/components/landing/`, `app/components/marketing/MarketingHeader.tsx`, `app/components/marketing/MarketingFooter.tsx`.
+Files: `app/(marketing)/page.tsx`, everything in `app/components/landing/`, `app/components/marketing/MarketingHeader.tsx`, `app/components/marketing/MarketingFooter.tsx`, and one new image in `public/images/`.
 
 Redesign this page as a whole. The list below says what each part must achieve; the composition is yours, and the parts may be reordered or merged as long as the hero comes first and the example diagnosis soon after.
 
 The homepage has one job: get a visitor to type their car problem into the box, which takes them to signup. Today it is a stack of similar dark sections with matching rounded cards, so nothing stands out.
 
-1. **Hero:** the headline in Anton, large, with the problem box as the clear focus directly below. On a 390x844 phone, the headline, the box and its submit button are all visible without scrolling. Give the submit button a visible text label, "Diagnose my car", instead of only an arrow. Keep the example chips and the three short promises.
-2. **Beside or below the hero on desktop:** replace the phone mock-up with a service-sheet excerpt that shows the same conversation. Keep its `role="img"` and label.
-3. **Example diagnosis:** place it straight after the hero at a generous width, clearly labelled as an example. This is the proof, so let `DiagnosisCard` carry the section. Keep the safety disclaimer readable.
-4. **How it works:** three numbered steps in one ruled row on desktop and a ruled list on phones. These are a real sequence, so number them.
-5. **What you get:** the four questions as large text with short answers, not four icon cards.
-6. **Problems we cover:** a compact ruled index of the 13 areas. Each stays a button with its current click behaviour.
-7. **Pricing:** the two plans side by side as a comparison, with Pro clearly recommended. Show the price in DM Mono. Keep every feature line and the refund note.
-8. **FAQ:** a ruled list using the existing `details` elements.
-9. **Final call to action:** one solid block of accent or ink, as the strongest moment on the page. Keep the problem box.
+1. **Hero:** the accent block from the mock-up, with the header on it. The headline is "What's that noise?", almost as wide as the screen, with the introduction and problem box at the lower left. On a 390x844 phone, the headline, the box and its submit button are all visible without scrolling. The submit button reads "Diagnose my car". Keep the three short promises.
+2. **Car:** beside the hero on desktop and below the box on phones. Copy `codex/mockup/car.webp` to `public/images/` and show it with `next/image`, with a fixed size so the page does not jump. The three example problems become labels pinned to the car. Each label is a button that fills in the problem box, as the example chips do today; on phones they are chips under the box. This replaces `ServiceSheet.tsx`, which can be deleted. Labels must not cover the car's main features or run off the screen at 1024px.
+3. **Example diagnosis:** an ink block with the headline "Can I drive it?" in the accent colour, a short introduction, and `DiagnosisCard` at a generous width. Label it clearly as an example, and keep the safety disclaimer readable.
+4. **How it works:** a paper section, heading on the left and three numbered rows on the right.
+5. **What you get:** leave this section out if the example and introduction already answer its four questions; otherwise fold what is missing into them.
+6. **Problems we cover:** headed "Where does it hurt?", a compact list of the 13 areas in columns. Each stays a button with its current click behaviour.
+7. **Pricing:** the two plans as one bordered object, with the Pro half in the accent colour and marked as recommended. Keep every feature line and the refund note.
+8. **FAQ:** heading on the left, existing `details` elements on the right, with square plus and minus buttons as in the portfolio style.
+9. **Final call to action:** an accent block with the headline "Get a clue." as wide as the mock-up shows. Keep the problem box.
 10. **Header and footer:** restyle to match. On phones, the header currently hides both the navigation and the signup button. Show the signup button there too, and make sure it fits beside "Log in" at 360px.
 
 Keep these ids, which links and the sticky phone button depend on: `hero`, `hero-problem`, `get-started`, `site-footer`, `how-it-works`, `pricing`, `faq`. Keep the logic in `ProblemInput`, `ProblemGrid` and `MobileStickyCta`. `ProblemInput` is also used on the OBD2 code pages, so it must work in a narrow column too.
@@ -109,11 +110,11 @@ Done when: a first-time visitor on a phone can tell what DashClue does and where
 
 Files: `app/(app)/layout.tsx`, `app/components/Navbar.tsx`, `app/(app)/dashboard/page.tsx`, `app/components/history/HistoryCard.tsx`, `app/components/history/HistoryList.tsx`, `app/components/history/LockedHistory.tsx`, `app/(app)/loading.tsx`.
 
-1. **Navigation:** the desktop sidebar is a narrow strip of faint icons with no visible names. Widen it to about 220px with an icon and a text label for each item, and "New chat" as its main button. Change the matching left margin on `<main>` in the layout. From 768px to 1023px, keep the narrow icon strip with brighter icons. On phones, keep the bottom bar and add short visible labels.
+1. **Navigation:** the structure from the earlier version is right, so keep it: a labelled sidebar, an icon strip from 768px to 1023px, and a labelled bottom bar on phones. Restyle it as in `app.html`: the sidebar in the accent colour, and the current page in ink.
 2. **Account menu:** keep the popover, its state and its contents, restyled. The mobile and desktop versions keep working separately.
-3. **Dashboard, top:** replace the centred greeting with a left-aligned page: a short greeting, then one dominant "Start a new diagnostic" action linking to `/chat`.
+3. **Dashboard, top:** keep the left-aligned page with a short greeting in the new headline style, then one dominant "Start a new diagnostic" action linking to `/chat`.
 4. **Dashboard, free users:** show how many free diagnostics are left this month, using `user.free_chats_remaining`, which the page already loads. It can be `null`, `0` or a positive number. At `0`, say that they reset next month and link to `/settings/subscription`.
-5. **Dashboard, recent list:** show recent diagnostics as ruled rows with the title, car, category and date. Car names are cut to a few letters today; make them readable at every width.
+5. **Dashboard, recent list:** show recent diagnostics as rows separated by thin lines with the title, car, category and date. Car names are cut to a few letters today; make them readable at every width.
 6. **Locked history:** a free user sees their latest diagnostic, then this large block, so the page feels closed. Reduce it to a slim row that says what Pro adds, with its upgrade link. It is also used on the History page, so it must look right in both places.
 7. **Empty list:** keep the current message and make it feel like a starting point.
 
@@ -158,10 +159,10 @@ Done when: a long conversation is easy to scan, and the diagnosis stands out as 
 
 Files: `app/(app)/history/page.tsx`, `app/components/history/PaginatedHistory.tsx`, `app/(app)/settings/layout.tsx`, `app/(app)/settings/SettingsLink.tsx`, `app/(app)/settings/account/page.tsx`, `app/(app)/settings/cars/page.tsx`, `app/(app)/settings/subscription/page.tsx`, and the components beside those pages.
 
-1. **History:** use the ruled rows from the dashboard, with a clear page title and the "Load more" button.
-2. **Settings layout:** remove the large empty space at the top, and the box that wraps every section. Use ruled sections. Keep the three links as tabs on phones and a side list on desktop.
+1. **History:** use the rows separated by thin lines from the dashboard, with a clear page title and the "Load more" button.
+2. **Settings layout:** remove the large empty space at the top, and the box that wraps every section. Use sections separated by ink rules. Keep the three links as tabs on phones and a side list on desktop.
 3. **Account:** restyle the forms. Keep the delete-account confirmation clearly separate and hard to trigger by accident.
-4. **Cars:** show each car as a row with its make and model prominent and its year, engine and power in DM Mono. Replace the car emoji with an icon. Make "Remove" quieter until it is pressed; the confirmation step stays loud.
+4. **Cars:** show each car as a row with its make and model prominent and its year, engine and power. Replace the car emoji with an icon. Make "Remove" quieter until it is pressed; the confirmation step stays loud.
 5. **Subscription:** this page asks people for money, so make it the clearest page in the app. For free users, lead with what Pro adds, the price and the upgrade button. Keep Free as a quiet comparison. For Pro users, lead with the plan status and renewal date. Restyle all states: free, Pro active, Pro cancelling, failed renewal, delayed activation, checkout unavailable, activating, and the cancel confirmation.
 
 In `SubscribeButton.tsx` and `CancelButton.tsx`, change only class names and markup around the existing logic.
@@ -174,11 +175,11 @@ Done when: each settings page starts near the top of the screen, and a free user
 
 Files: `app/(auth)/` (layout, forms and pages, including `verify` and `claim`), `app/components/AuthHeader.tsx`, everything in `app/components/onboarding/`, everything in `app/components/seo/`, `app/(marketing)/codes/`, `app/(marketing)/problems/`, `app/(marketing)/blog/`, `app/components/blog/PostBody.tsx`, `app/components/marketing/LegalPage.tsx`, `app/not-found.tsx`, `app/global-error.tsx`, `app/(app)/error.tsx`, `app/(app)/settings/error.tsx`. Do not edit any `opengraph-image.tsx` or `twitter-image.tsx` file.
 
-1. **Sign-up and log-in:** a plain form on the page background, with the logo linking home. On sign-up, make the "we saved your problem" message prominent, because it is the reason the visitor is there. Restyle the verification, reset and error messages. Give the "Preparing your diagnosis" page a calm waiting state, without made-up progress steps.
+1. **Sign-up and log-in:** a plain form on the page background, with the logo linking home. On sign-up, make the "we saved your problem" message prominent, because it is the reason the visitor is there. Restyle the verification, reset and error messages. If a form contains `<BotCheck … />`, keep it exactly where it is and never remove, hide or restyle its hidden `company_website` field, or the server rejects every signup and reset. Leave room above the submit button for its 300 by 65 pixel box. Give the "Preparing your diagnosis" page a calm waiting state, without made-up progress steps.
 2. **Onboarding:** two short steps with a clear "Step 1 of 2". On a 390x844 phone, the fields and the main button of step 1 are visible without scrolling, so shrink the avatar area. Replace the dice and car emoji with icons. Keep it a dialog, and keep it scrollable on small screens.
-3. **OBD2 code and problem pages:** these bring in search traffic, so the answer comes first. Set codes in DM Mono, show the quick facts as one ruled strip, and keep the problem box clearly visible after the answer. Keep the code search behaviour. Keep all headings, their order and all text, because search engines rely on them.
+3. **OBD2 code and problem pages:** these bring in search traffic, so the answer comes first. Make codes bold, show the quick facts as one strip, and keep the problem box clearly visible after the answer. Keep the code search behaviour. Keep all headings, their order and all text, because search engines rely on them.
 4. **Blog and legal pages:** comfortable reading width and matching type.
 5. **Error and 404 pages:** simple, on-brand and without emoji. Keep the "Try again" and home actions.
-6. **Clean-up:** search `app/` for leftover `by-the-sea`, `blur-3xl`, gradient classes, emoji icons, `logo-white` on light backgrounds, raw hex colours, and any `white` or `black` colour class that should now be a token. Replace what remains, then remove the `by-the-sea` utility and its token once nothing uses them.
+6. **Clean-up:** search `app/` for leftover `by-the-sea`, `blur-3xl`, gradient classes, emoji icons, `logo-white` on light backgrounds, raw hex colours, and any `white` or `black` colour class that should now be a token. Replace what remains, then remove the `by-the-sea` utility and its token, `--font-display` and `--font-mono` once nothing uses them.
 
-Done when: no page still has the old look, and the search in item 6 finds nothing.
+Done when: no page still has an old look, and a search for the items in item 6, plus `font-display`, `font-mono`, `uppercase` and `tracking-widest`, finds nothing that is still in use.
