@@ -246,17 +246,6 @@
     transition: color 150ms, background-color 150ms;
   }
 
-  @media (pointer: coarse), (width < 48rem) {
-    :is(.markdown, .legal) a {
-      display: inline-block;
-      min-width: 2.75rem;
-      max-width: 100%;
-      min-height: 2.75rem;
-      padding-block: 0.625rem;
-      vertical-align: middle;
-    }
-  }
-
   :is(.markdown, .legal) a:hover {
     background-color: var(--color-ink);
     color: var(--color-paper);

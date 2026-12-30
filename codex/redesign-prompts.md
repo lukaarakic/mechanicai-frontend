@@ -51,6 +51,7 @@ You may reorder and merge sections, and rewrite headlines and short interface te
 
 ### Traps in this codebase
 
+- Links inside sentences (`.markdown`, `.legal`) stay inline text. The 44px target size does not apply to them; never give them a minimum height or `inline-block`.
 - `@theme` overrides some spacing steps with pixel values. `10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 64, 70, 80, 85, 100, 120` mean that many pixels, so `p-10` is 10px, not 40px. Do not redefine them, because existing pages rely on them. For Tailwind's normal scale, use steps not in that list, such as 4, 6, 8, 12, 14, 16 or 24.
 - `white` and `black` are redefined as `#f1f1f1` and `#080808`, and the old pages use classes such as `text-white/60` and `bg-black`. Replace these with the new tokens in every file you work on. Pages that later steps cover will look broken until then; that is expected.
 - SVG files import as React components.
