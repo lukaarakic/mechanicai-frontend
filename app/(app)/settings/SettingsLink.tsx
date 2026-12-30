@@ -16,10 +16,11 @@ const SettingsLink = ({
   return (
     <Link
       href={href}
-      className={`rounded-lg px-3 py-2 text-sm transition-colors ${
+      aria-current={isActive ? "page" : undefined}
+      className={`flex min-h-11 items-center justify-center rounded-sm px-1 py-2 text-base font-bold tracking-tight wrap-anywhere transition-colors duration-150 lg:min-h-12 lg:justify-start lg:px-3 lg:text-lg ${
         isActive
-          ? "bg-white/10 text-white"
-          : "text-white/40 hover:bg-white/5 hover:text-white/70"
+          ? "bg-ink text-paper"
+          : "text-ink hover:bg-accent"
       }`}
     >
       {children}

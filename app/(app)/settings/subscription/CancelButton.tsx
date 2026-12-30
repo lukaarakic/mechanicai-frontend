@@ -20,11 +20,12 @@ const CancelButton = () => {
   };
 
   return (
-    <div className="flex flex-col items-start gap-2 sm:items-end">
+    <div className="flex flex-col items-start gap-4">
       {confirm ? (
-        <div className="flex gap-2">
+        <div className="flex w-full flex-wrap gap-3 border-t border-rule pt-4">
           <Button
             variant="destructive"
+            className="px-4"
             onClick={handleCancel}
             disabled={isPending}
           >
@@ -32,6 +33,7 @@ const CancelButton = () => {
           </Button>
           <Button
             variant="outline"
+            className="px-4"
             onClick={() => setConfirm(false)}
             disabled={isPending}
           >
@@ -39,11 +41,15 @@ const CancelButton = () => {
           </Button>
         </div>
       ) : (
-        <Button variant="destructive" onClick={() => setConfirm(true)}>
+        <Button
+          variant="destructive"
+          className="border-ink bg-paper text-ink hover:border-error hover:bg-error hover:text-paper"
+          onClick={() => setConfirm(true)}
+        >
           Cancel plan
         </Button>
       )}
-      <FormMessage error={error} />
+      <FormMessage error={error} className="mt-0" />
     </div>
   );
 };

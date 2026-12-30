@@ -13,7 +13,7 @@ const ChangePasswordForm = () => {
   });
 
   return (
-    <form action={action} className="flex flex-col gap-3">
+    <form action={action} className="@container flex flex-col gap-5">
       <div className="flex flex-col gap-1.5">
         <Field
           name="password"
@@ -24,7 +24,7 @@ const ChangePasswordForm = () => {
         />
         <FormMessage error={state.errors.password} />
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <Field
             name="new-password"
@@ -55,7 +55,7 @@ const ChangePasswordForm = () => {
         }
       />
 
-      <Button className="w-fit" variant="outline" disabled={isPending}>
+      <Button className="w-full @sm:w-fit" variant="outline" disabled={isPending}>
         {isPending ? "Updating..." : "Update password"}
       </Button>
     </form>

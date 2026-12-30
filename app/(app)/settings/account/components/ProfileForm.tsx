@@ -14,35 +14,36 @@ const ProfileForm = ({ user }: { user: User }) => {
   });
 
   return (
-    <form action={action} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div className="flex flex-col gap-1.5">
-        <Field
-          name="first_name"
-          label="First Name"
-          defaultValue={state.values?.first_name ?? user.first_name ?? ""}
-          autoComplete="given-name"
-          maxLength={64}
-          type="text"
-        />
-        <FormMessage error={state.errors.first_name} />
+    <form action={action} className="@container flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
+        <div className="flex flex-col gap-1.5">
+          <Field
+            name="first_name"
+            label="First Name"
+            defaultValue={state.values?.first_name ?? user.first_name ?? ""}
+            autoComplete="given-name"
+            maxLength={64}
+            type="text"
+          />
+          <FormMessage error={state.errors.first_name} />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Field
+            name="last_name"
+            label="Last Name"
+            defaultValue={state.values?.last_name ?? user.last_name ?? ""}
+            autoComplete="family-name"
+            maxLength={64}
+            type="text"
+          />
+          <FormMessage error={state.errors.last_name} />
+        </div>
       </div>
-      <div className="flex flex-col gap-1.5">
-        <Field
-          name="last_name"
-          label="Last Name"
-          defaultValue={state.values?.last_name ?? user.last_name ?? ""}
-          autoComplete="family-name"
-          maxLength={64}
-          type="text"
-        />
-        <FormMessage error={state.errors.last_name} />
-      </div>
-      <FormMessage className="sm:col-span-2" error={state.errors.general} />
+      <FormMessage error={state.errors.general} />
       <FormMessage
-        className="sm:col-span-2"
         success={state.success ? "Profile updated successfully!" : undefined}
       />
-      <Button className="w-fit" disabled={isPending}>
+      <Button className="w-full @sm:w-fit" disabled={isPending}>
         {isPending ? "Saving..." : "Save changes"}
       </Button>
     </form>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Check } from "lucide-react";
 import SubscribeButton from "./SubscribeButton";
 import CancelButton from "./CancelButton";
 import Section from "@/app/components/ui/Section";
 import { buttonClassName } from "@/app/components/ui/Button";
-import { CONTACT_EMAIL } from "@/app/lib/site";
+import { CONTACT_EMAIL, PRO_PRICE } from "@/app/lib/site";
 import { cn } from "@/app/lib/cn";
 import { getSubscription } from "@/app/lib/actions/settings/subscription/get-subscription";
 
@@ -11,9 +12,6 @@ export const metadata: Metadata = {
   title: "Subscription",
   description: "Manage your DashClue plan and billing details.",
 };
-
-// Display price; keep in sync with the Paddle price (NEXT_PUBLIC_PADDLE_PRICE_ID).
-const PRO_PRICE = process.env.NEXT_PUBLIC_PRO_PRICE_LABEL ?? "$7";
 
 const FREE_FEATURES = [
   "3 diagnostics per month",
@@ -31,18 +29,6 @@ const PRO_FEATURES = [
   "Full diagnostic history",
 ];
 
-const Check = ({ muted = false }: { muted?: boolean }) => (
-  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-    <path
-      d="M2.5 7L5.5 10L11.5 4"
-      stroke={muted ? "rgba(255,255,255,0.2)" : "rgb(52,211,153)"}
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 const SubscriptionPage = async () => {
   const subscription = await getSubscription();
   const isPro = subscription.subscribed;
@@ -50,44 +36,28 @@ const SubscriptionPage = async () => {
   const isCancelling = subscription.cancel_at_period_end;
 
   return (
-    <div className="flex flex-col">
-      <div className="mb-8 border-b border-white/6 pb-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-base font-medium text-white">Subscription</p>
-            <p className="text-sm text-white/40 mt-0.5">
-              Manage your plan and billing.
-            </p>
-          </div>
-          <span
-            className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border ${
-              isPro
-                ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                : "border-white/10 bg-white/5 text-white/40"
-            }`}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${isPro ? "bg-emerald-400" : "bg-white/30"}`}
-            />
-            {isPro ? "Pro" : "Free"}
-          </span>
-        </div>
-      </div>
-
+    <div className="@container">
       {isPastDue && (
-        <Section
-          title="Your last payment failed"
-          description="Pro is paused until the payment goes through. Update your payment method to get it back."
-        >
+        <Section title="Pro is paused">
+          <p
+            role="alert"
+            className="rounded-sm bg-error px-4 py-3 font-bold text-paper"
+          >
+            Your last payment failed.
+          </p>
+          <p className="text-base">
+            Update your payment method. Pro will resume when the payment goes
+            through.
+          </p>
           {subscription.update_payment_url ? (
             <a
               href={subscription.update_payment_url}
-              className={buttonClassName("primary", "w-fit")}
+              className={buttonClassName("primary", "w-full @sm:w-fit")}
             >
               Update payment method
             </a>
           ) : (
-            <p className="text-sm text-white/70">
+            <p className="text-base wrap-anywhere text-ink-muted">
               Use the link in the email from Paddle, or write to{" "}
               {CONTACT_EMAIL}.
             </p>
@@ -95,143 +65,80 @@ const SubscriptionPage = async () => {
         </Section>
       )}
 
-      {isPro && (
-        <Section
-          title="Current plan"
-          description="Your active subscription details."
-        >
-          <div className="flex flex-col gap-3 rounded-xl border border-white/6 bg-white/2 p-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-medium text-white">
-                  DashClue Pro
-                </span>
-                <span
-                  className={cn(
-                    "rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400",
-                    isCancelling &&
-                      "border-amber-500/20 bg-amber-500/10 text-amber-400",
-                  )}
-                >
-                  {isCancelling ? "Cancelling" : "Active"}
-                </span>
-              </div>
-              <span className="self-start text-sm font-medium text-white sm:self-auto">
-                {PRO_PRICE} / month
+      <section className="grid grid-cols-1 gap-4 bg-ink p-5 text-paper @xl:grid-cols-[1fr_1.5fr] @xl:gap-6 @xl:p-7">
+        <div className="min-w-0">
+          <h2 className="section-heading text-[2rem]">DashClue Pro</h2>
+          {isPro && (
+            <div className="mt-4">
+              <span
+                className={cn(
+                  "inline-block rounded-sm px-2.5 py-1 text-base font-bold",
+                  isCancelling
+                    ? "bg-warning-bg text-warning"
+                    : "bg-success-bg text-success",
+                )}
+              >
+                {isCancelling ? "Cancelling" : "Active"}
               </span>
+              {subscription.renews_at && (
+                <p className="mt-3 text-xl leading-tight font-semibold tracking-tight">
+                  {isCancelling
+                    ? `Cancels on ${new Date(subscription.renews_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`
+                    : `Renews on ${new Date(subscription.renews_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`}
+                </p>
+              )}
             </div>
-            {subscription.renews_at && (
-              <p className="text-xs text-white/30">
-                {isCancelling
-                  ? `Cancels on ${new Date(subscription.renews_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`
-                  : `Renews on ${new Date(subscription.renews_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`}
+          )}
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 leading-none font-bold">
+            <span className="text-[clamp(3.75rem,12cqw,5rem)] tracking-[-0.065em] wrap-anywhere text-accent">
+              {PRO_PRICE}
+            </span>
+            <span className="tracking-tight">a month</span>
+          </p>
+        </div>
+
+        <div className="min-w-0">
+          <ul className="divide-y divide-paper/25 border-y border-paper/25 text-base">
+            {PRO_FEATURES.map((feature) => (
+              <li key={feature} className="flex items-start gap-2.5 py-1.5 @xl:py-2">
+                <Check className="mt-0.5 size-5 shrink-0" aria-hidden />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          {!isPro && !isPastDue && (
+            <div className="mt-5">
+              <SubscribeButton />
+              <p className="mt-3 text-sm text-rule">
+                Cancel anytime. You can request a refund within 14 days of
+                your first payment.
               </p>
-            )}
-          </div>
-        </Section>
-      )}
+            </div>
+          )}
+        </div>
+      </section>
 
       <Section
-        title={isPro ? "Your plan" : "Upgrade to Pro"}
-        description={
-          isPro
-            ? "You're on the Pro plan."
-            : "Unlock unlimited diagnostics and more."
-        }
+        title="Free"
+        description={isPro ? "$0 forever" : "Current plan · $0 forever"}
       >
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div
-            className={`relative flex flex-col gap-4 rounded-xl border p-5 ${
-              !isPro
-                ? "border-white/15 bg-white/3"
-                : "border-white/6 bg-white/1 opacity-60"
-            }`}
-          >
-            <div>
-              <p className="text-sm font-medium text-white">Free</p>
-              <p className="mt-0.5 text-2xl font-semibold text-white">$0</p>
-              <p className="text-xs text-white/30">forever</p>
-            </div>
-            <ul className="flex flex-col gap-2">
-              {FREE_FEATURES.map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <Check muted />
-                  <span className="text-xs text-white/40">{f}</span>
-                </li>
-              ))}
-            </ul>
-            {!isPro && (
-              <div className="mt-auto pt-2">
-                <div className="w-full rounded-lg border border-white/10 py-2.5 text-center text-xs text-white/30">
-                  Current plan
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div
-            className={`relative flex flex-col gap-4 rounded-xl border p-5 ${
-              isPro
-                ? "border-emerald-500/20 bg-emerald-500/4"
-                : "border-white/15 bg-white/3"
-            }`}
-          >
-            {!isPro && (
-              <div className="absolute -top-px left-4 right-4 h-px bg-linear-to-r from-transparent via-emerald-400/40 to-transparent" />
-            )}
-            <div>
-              <div className="flex items-center gap-2">
-                <p className="text-sm font-medium text-white">Pro</p>
-                {!isPro && (
-                  <span className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400">
-                    Recommended
-                  </span>
-                )}
-              </div>
-              <p className="mt-0.5 text-2xl font-semibold text-white">
-                {PRO_PRICE}
-              </p>
-              <p className="text-xs text-white/30">per month</p>
-            </div>
-            <ul className="flex flex-col gap-2">
-              {PRO_FEATURES.map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <Check />
-                  <span className="text-xs text-white/70">{f}</span>
-                </li>
-              ))}
-            </ul>
-            {!isPro && !isPastDue && (
-              <div className="mt-auto pt-2">
-                <SubscribeButton />
-              </div>
-            )}
-            {isPro && (
-              <div className="mt-auto pt-2">
-                <div className="w-full rounded-lg border border-emerald-500/20 py-2 text-center text-xs text-emerald-400">
-                  Current plan
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
+        <ul className="divide-y divide-rule text-base text-ink-muted">
+          {FREE_FEATURES.map((feature) => (
+            <li key={feature} className="py-2 first:pt-0 last:pb-0">
+              {feature}
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {((isPro && !isCancelling) || isPastDue) && (
-        <Section title="Danger zone">
-          <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-red-500/15 bg-red-500/4 p-4 sm:flex-row sm:items-center">
-            <div>
-              <p className="text-sm font-medium text-red-400">
-                Cancel subscription
-              </p>
-              <p className="text-xs text-white/30 mt-0.5">
-                {isPastDue
-                  ? "Stops us from trying the payment again."
-                  : "You'll keep Pro access until the end of your billing period."}
-              </p>
-            </div>
-            <CancelButton />
-          </div>
+        <Section title="Cancel subscription">
+          <p className="text-base">
+            {isPastDue
+              ? "Cancelling stops us from trying the payment again."
+              : "You'll keep Pro access until the end of your billing period."}
+          </p>
+          <CancelButton />
         </Section>
       )}
     </div>

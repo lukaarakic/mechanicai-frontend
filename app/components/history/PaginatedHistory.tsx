@@ -33,13 +33,16 @@ const PaginatedHistory = ({
   };
 
   return (
-    <div className="flex flex-col items-center gap-6">
-      <div className="w-full">
-        <HistoryList solutions={chats} />
-      </div>
-      <FormMessage error={error} />
+    <div className="flex flex-col gap-5">
+      <HistoryList solutions={chats} />
+      <FormMessage error={error} className="mt-0" />
       {hasMore && (
-        <Button variant="outline" onClick={loadMore} disabled={isPending}>
+        <Button
+          variant="outline"
+          className="w-full sm:w-fit"
+          onClick={loadMore}
+          disabled={isPending}
+        >
           {isPending ? "Loading..." : "Load more"}
         </Button>
       )}

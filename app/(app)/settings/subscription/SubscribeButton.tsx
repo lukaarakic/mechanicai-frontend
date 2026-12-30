@@ -102,20 +102,23 @@ const SubscribeButton = () => {
   // No upgrade button here: a second click would be a second payment.
   if (delayed) {
     return (
-      <p role="status" className="text-sm text-white/70">
-        Thanks, your payment went through. Pro is taking longer than usual to
-        switch on. Refresh this page in a few minutes, and if it still says Free,
-        write to {CONTACT_EMAIL}.
+      <p
+        role="status"
+        className="rounded-sm bg-warning-bg px-4 py-3 text-base wrap-anywhere text-warning"
+      >
+        <strong className="block">Thanks, your payment went through.</strong>{" "}
+        Pro is taking longer than usual to switch on. Refresh this page in a few
+        minutes, and if it still says Free, write to {CONTACT_EMAIL}.
       </p>
     );
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <Button
         onClick={handleClick}
         disabled={!paddle || isPending || activating}
-        className="w-full"
+        className="min-h-14 w-full px-4 text-lg tracking-tight"
       >
         {activating
           ? "Activating your plan..."
@@ -123,7 +126,7 @@ const SubscribeButton = () => {
             ? "Opening checkout..."
             : "Upgrade to Pro →"}
       </Button>
-      <FormMessage error={error} />
+      <FormMessage error={error} className="mt-0" />
     </div>
   );
 };
