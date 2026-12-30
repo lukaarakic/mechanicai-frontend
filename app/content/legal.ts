@@ -98,6 +98,7 @@ This Privacy Policy explains how ${OWNER} ("we", "us", "our") collects and uses 
 
 **Collected automatically:**
 - IP address, browser type and request logs, used for security and rate limiting
+- When you sign up, which DashClue page you came from, and when you first open checkout, so we can see what works and improve it
 - A login cookie that keeps you signed in (see our [Cookie Policy](/cookie-policy))
 
 **From Paddle:** your subscription status, plan and billing dates. Paddle does not share your full card details with us.
@@ -110,6 +111,7 @@ This Privacy Policy explains how ${OWNER} ("we", "us", "our") collects and uses 
 | Process subscriptions and payments | Performance of contract |
 | Send account emails (verification, password reset) | Performance of contract |
 | Prevent abuse, fraud and attacks | Legitimate interests |
+| See which pages bring signups and where people get stuck | Legitimate interests |
 | Keep records required by tax and accounting law | Legal obligation |
 
 We do not use your data for automated decisions that have legal or similarly significant effects on you.

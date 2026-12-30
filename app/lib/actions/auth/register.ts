@@ -3,6 +3,7 @@
 import { BOT_CHECK_ERROR, isLikelyBot } from "@/app/lib/bot-check";
 import { RegisterSchema } from "@/app/lib/validations/user-validation";
 import { apiFetch } from "@/app/lib/api";
+import { parseSignupPath } from "@/app/lib/signup-path";
 
 type RegisterState = {
   errors: {
@@ -51,6 +52,7 @@ export async function registerAction(
       email: parsedData.data.email,
       password: parsedData.data.password,
       "password-confirm": parsedData.data.confirmPassword,
+      signup_path: parseSignupPath(formData.get("signupPath")),
     },
   });
 
