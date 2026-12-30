@@ -14,15 +14,15 @@ The stack is Next.js App Router, React 19, TypeScript and Tailwind CSS v4. Desig
 
 ### Design direction: Luka's portfolio, in a workshop
 
-The first version of this redesign (cool grey, Anton, DM Mono, strong blue) was rejected. The new style comes from the owner's own portfolio. The approved mock-up is in `codex/mockup/`: open `home.html`, `app.html` and `c.css` there, and look at the attached screenshots. Match the mock-up's look closely, but build it with the app's real components and content.
+The first version of this redesign (cool grey, Anton, DM Mono, strong blue) was rejected. The new style comes from the owner's own portfolio. The approved mock-up is in `codex/mockup/`: open `home.html`, `app.html`, `c.css` and `v2.css` (homepage only) there, and look at the attached screenshots. Match the mock-up's look closely, but build it with the app's real components and content.
 
 - **Colours:** ink `#171611`, warm paper `#fffcf3`, muted text `#565348`, thin line `#c9c6ba`, and one accent, `#7fa9bf`. The accent fills whole sections. It is never small text on paper, where its contrast is too low; it may be large headline text on ink.
 - **Theme tokens:** keep the token names already in `app/globals.css` and give them the new values. Never write a raw colour in a component. `accent-ink` is now ink.
 - **Status colours:** flat, solid fills with ink text for caution and safe, and a red fill with paper text for "Stop driving". They only mean severity, drive safety, success and error, and always come with words.
 - **Type:** Inter only, in normal case. Page headlines are huge, bold and tightly spaced (line height about 1, letter spacing about -0.06em), some almost as wide as the screen. No Anton, no DM Mono, no small capital labels.
-- **Structure:** full-width blocks that switch between accent, ink and paper. Inside a paper block, a section is a 2px ink rule with a big heading on the left and content on the right. No rows of cards.
+- **Structure:** full-width blocks that switch between accent, ink and paper. On the homepage, no two neighbouring sections share a layout. In the app and on text pages, a section is a 2px ink rule with a big heading on the left and content on the right. No rows of cards.
 - **Controls:** 2px ink borders, 4px corners. The main button is ink with paper text and inverts on hover. On an ink block, the main button is the accent.
-- **Drawings:** black engraved ink drawings with dotted shading and warm ivory fills. The car is the only one available, at `codex/mockup/car.webp`. Do not create or imitate other drawings, and do not use emoji.
+- **Drawings:** black engraved ink drawings with dotted shading and warm ivory fills. The car is the only one available, at `codex/mockup/car.webp`. Do not create or imitate other drawings, and do not use emoji. The simple line symbols for warning lights in `home.html` are allowed on the homepage.
 - **Motion:** only the lines that pin symptoms to the car may draw in, once. Everything else is a short colour change. Respect `prefers-reduced-motion`.
 - **Signed-in app:** the same type, colours and lines, but calmer: no drawings beyond an empty page, and smaller headlines.
 
@@ -85,20 +85,19 @@ Done when: the shared parts look like one family, and no component's props or ex
 
 Files: `app/(marketing)/page.tsx`, everything in `app/components/landing/`, `app/components/marketing/MarketingHeader.tsx`, `app/components/marketing/MarketingFooter.tsx`, and one new image in `public/images/`.
 
-Redesign this page as a whole. The list below says what each part must achieve; the composition is yours, and the parts may be reordered or merged as long as the hero comes first and the example diagnosis soon after.
+The homepage has one job: get a visitor to type their car problem into the box, which takes them to signup.
 
-The homepage has one job: get a visitor to type their car problem into the box, which takes them to signup. Today it is a stack of similar dark sections with matching rounded cards, so nothing stands out.
+The owner reviewed the mock-up, approved its hero, and asked for better layouts below it. The new layouts are in `codex/mockup/home.html` with `c.css` and `v2.css`. Follow that file's section order, layouts, sizes and headlines. Where the mock-up and the app's content differ, the app's plan features, questions, answers and prices win.
 
 1. **Hero:** the accent block from the mock-up, with the header on it. The headline is "What's that noise?", almost as wide as the screen, with the introduction and problem box at the lower left. On a 390x844 phone, the headline, the box and its submit button are all visible without scrolling. The submit button reads "Diagnose my car". Keep the three short promises.
 2. **Car:** beside the hero on desktop and below the box on phones. Copy `codex/mockup/car.webp` to `public/images/` and show it with `next/image`, with a fixed size so the page does not jump. The three example problems become labels pinned to the car. Each label is a button that fills in the problem box, as the example chips do today; on phones they are chips under the box. This replaces `ServiceSheet.tsx`, which can be deleted. Labels must not cover the car's main features or run off the screen at 1024px.
-3. **Example diagnosis:** an ink block with the headline "Can I drive it?" in the accent colour, a short introduction, and `DiagnosisCard` at a generous width. Label it clearly as an example, and keep the safety disclaimer readable.
-4. **How it works:** a paper section, heading on the left and three numbered rows on the right.
-5. **What you get:** leave this section out if the example and introduction already answer its four questions; otherwise fold what is missing into them.
-6. **Problems we cover:** headed "Where does it hurt?", a compact list of the 13 areas in columns. Each stays a button with its current click behaviour.
-7. **Pricing:** the two plans as one bordered object, with the Pro half in the accent colour and marked as recommended. Keep every feature line and the refund note.
-8. **FAQ:** heading on the left, existing `details` elements on the right, with square plus and minus buttons as in the portfolio style.
-9. **Final call to action:** an accent block with the headline "Get a clue." as wide as the mock-up shows. Keep the problem box.
-10. **Header and footer:** restyle to match. On phones, the header currently hides both the navigation and the signup button. Show the signup button there too, and make sure it fits beside "Log in" at 360px.
+3. **"Can I drive it?"** (ink): the headline in the accent colour on two lines, one sentence that says this is an example, the three drive-safety answers with coloured dots, and the safety disclaimer, all on the left. On the right, the example diagnosis as a job card, tilted about one degree on desktop and straight on phones: a caution-coloured block with the car and a huge "Drive with caution", then the likely causes with a three-part likelihood meter, then cost and "Can I fix it myself?" side by side. Use `DiagnosisCard` if a small, optional `showcase` variant can give this layout without changing how it looks in chat; otherwise build a separate landing component that uses the same labels.
+4. **"Three questions, tops."** (paper, id `how-it-works`): headline and a short introduction on the left, staying in view while the right side scrolls on desktop. On the right, an example conversation: the driver's messages in ink boxes on the right, the three numbered questions as large text on the left, and a caution-coloured "Likely worn brake pads" bar at the end. The bar is not a link, so leave out the arrow. Mark it up as an ordered list, with hidden text that says who is speaking. It replaces both "How it works" and "What you get"; do not lose a fact from those that appears nowhere else on the page.
+5. **"What lit up?"** (accent): the problem areas as warning lights on one ink panel, six across on desktop and three on phones. Take the twelve line symbols from the mock-up into one component, hidden from screen readers because each has a visible name. Every light is a button with its current click behaviour. Brakes is lit in the caution colour at rest; when another light is hovered or focused, only that one is lit. The thirteenth area, "Something else", is the underlined text button below the panel, also with its current behaviour. The lit light is the one place where the caution colour does not mean severity.
+6. **Pricing** (id `pricing`): two halves that reach the screen edges, Free on paper and the wider Pro on ink, each with a giant price. No box around them and no "recommended" badge. Keep every feature line, including the one Free does not include, and the refund note. Phones stack them.
+7. **"Fair questions"** (paper, id `faq`): the existing `details` elements. On desktop, the question about replacing a mechanic is open in a bordered box on the left and the others are a list on the right. On phones it is one column. Keep the structured data for search engines unchanged.
+8. **"Get a clue."** (accent): the headline as wide as the mock-up shows, with the introduction and problem box below.
+9. **Header and footer:** restyle to match. On phones, the header currently hides both the navigation and the signup button. Show the signup button there too, and make sure it fits beside "Log in" at 360px.
 
 Keep these ids, which links and the sticky phone button depend on: `hero`, `hero-problem`, `get-started`, `site-footer`, `how-it-works`, `pricing`, `faq`. Keep the logic in `ProblemInput`, `ProblemGrid` and `MobileStickyCta`. `ProblemInput` is also used on the OBD2 code pages, so it must work in a narrow column too.
 
