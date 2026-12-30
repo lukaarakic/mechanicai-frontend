@@ -9,31 +9,31 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@paddle/paddle-js": "^1.6.2",
-    "@portabletext/react": "^8.0.1",
+    "@paddle/paddle-js": "^1.6.6",
+    "@portabletext/react": "^8.0.3",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
-    "date-fns": "^4.1.0",
-    "lucide-react": "^1.49.0",
-    "next": "16.1.7",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.97.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
     "react-tiny-popover": "^8.1.6",
     "remark-gfm": "^4.0.1",
     "server-only": "^0.0.1",
-    "tailwind-merge": "^3.5.0",
-    "zod": "^4.3.6"
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.7",
-    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }
 }
