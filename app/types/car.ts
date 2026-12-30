@@ -3,6 +3,7 @@ export type Car = {
   make: string;
   model: string;
   year: number | "";
-  size: number | "";
-  power: number | "";
+  // Optional; null when the owner left it empty.
+  size: number | "" | null;
+  power: number | "" | null;
 };

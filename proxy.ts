@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 
 // Pages for signed-out users. A signed-in user visiting one is sent to the app.
+// Not /reset-password: the emailed link must work while signed in too.
 const AUTH_ROUTES = [
   "/login",
   "/register",
   "/forgot-password",
-  "/reset-password",
   "/verify",
 ];
 // The app itself, for signed-in users only. Every other path is public, and

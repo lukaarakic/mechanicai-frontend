@@ -61,7 +61,7 @@ const AddCar = () => {
           <Field
             name="size"
             defaultValue={state.values?.size}
-            label="Engine (cc)"
+            label="Engine (cc, optional)"
             placeholder="1998"
             type="number"
             min="50"
@@ -73,7 +73,7 @@ const AddCar = () => {
           <Field
             name="power"
             defaultValue={state.values?.power}
-            label="Power (hp)"
+            label="Power (hp, optional)"
             placeholder="150"
             type="number"
             min="1"

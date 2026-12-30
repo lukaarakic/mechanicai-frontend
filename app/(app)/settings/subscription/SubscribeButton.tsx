@@ -5,10 +5,12 @@ import FormMessage from "@/app/components/ui/FormMessage";
 import { subscribeAction } from "@/app/lib/actions/settings/subscription/subscribe";
 import { getSubscription } from "@/app/lib/actions/settings/subscription/get-subscription";
 import { Environments, initializePaddle, Paddle } from "@paddle/paddle-js";
+import { CONTACT_EMAIL } from "@/app/lib/site";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 
 const PADDLE_TOKEN = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN;
+const PRICE_ID = process.env.NEXT_PUBLIC_PADDLE_PRICE_ID;
 const PADDLE_ENV: Environments =
   process.env.NEXT_PUBLIC_PADDLE_ENV === "production"
     ? "production"
@@ -22,9 +24,11 @@ const POLL_ATTEMPTS = 10;
 const SubscribeButton = () => {
   const [paddle, setPaddle] = useState<Paddle>();
   const [error, setError] = useState<string | null>(
-    PADDLE_TOKEN ? null : "Checkout is not available right now.",
+    PADDLE_TOKEN && PRICE_ID ? null : "Checkout is not available right now.",
   );
   const [activating, setActivating] = useState(false);
+  // Paid, but the webhook hasn't reached our API yet.
+  const [delayed, setDelayed] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const cancelled = useRef(false);
@@ -33,19 +37,22 @@ const SubscribeButton = () => {
   useEffect(() => {
     cancelled.current = false;
     const token = PADDLE_TOKEN;
-    if (!token) return;
+    if (!token || !PRICE_ID) return;
 
     const waitForActivation = async () => {
       setActivating(true);
       for (let i = 0; i < POLL_ATTEMPTS && !cancelled.current; i++) {
         await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
         try {
-          if ((await getSubscription()).subscribed) break;
+          if ((await getSubscription()).subscribed) {
+            router.refresh();
+            return;
+          }
         } catch {
-          // Keep polling; the final refresh shows whatever state we have.
+          // Keep polling.
         }
       }
-      router.refresh();
+      if (!cancelled.current) setDelayed(true);
     };
 
     initializePaddle({
@@ -74,7 +81,7 @@ const SubscribeButton = () => {
   const handleClick = () => {
     setError(null);
     startTransition(async () => {
-      if (!paddle) {
+      if (!paddle || !PRICE_ID) {
         setError("Checkout is still loading. Please try again.");
         return;
       }
@@ -87,12 +94,21 @@ const SubscribeButton = () => {
 
       paddle.Checkout.open({
         customer: { id: result.customerId },
-        items: [
-          { priceId: process.env.NEXT_PUBLIC_PADDLE_PRICE_ID!, quantity: 1 },
-        ],
+        items: [{ priceId: PRICE_ID, quantity: 1 }],
       });
     });
   };
+
+  // No upgrade button here: a second click would be a second payment.
+  if (delayed) {
+    return (
+      <p role="status" className="text-sm text-white/70">
+        Thanks, your payment went through. Pro is taking longer than usual to
+        switch on. Refresh this page in a few minutes, and if it still says Free,
+        write to {CONTACT_EMAIL}.
+      </p>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-2">

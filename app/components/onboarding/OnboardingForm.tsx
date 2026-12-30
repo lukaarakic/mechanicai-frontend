@@ -11,6 +11,8 @@ import { CarSchema } from "@/app/lib/validations/car-validation";
 import { ProfileSchema } from "@/app/lib/validations/onboarding-validation";
 import { avatarUrl } from "@/app/utils/random-seed";
 
+const STEP_FORM_ID = "onboarding-step";
+
 const firstErrors = (issues: { path: PropertyKey[]; message: string }[]) => {
   const errors: OnboardingErrorState = {};
   for (const issue of issues) {
@@ -32,6 +34,8 @@ const OnboardingForm = ({ initialSeed }: { initialSeed: string }) => {
   const [isPending, startTransition] = useTransition();
 
   const handleStepChange = () => {
+    // Enter submits too, so the disabled button alone doesn't stop a repeat.
+    if (isPending) return;
     setErrors({});
 
     if (step === 0) {
@@ -57,14 +61,16 @@ const OnboardingForm = ({ initialSeed }: { initialSeed: string }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-black/60 py-6 backdrop-blur-sm">
+    // m-auto on the dialog, not items-center here: centring would push the top of
+    // a dialog taller than a phone screen out of reach.
+    <div className="fixed inset-0 z-[70] flex overflow-y-auto bg-black/60 py-6 backdrop-blur-sm">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="onboarding-title"
-        className="relative w-full max-w-lg mx-4"
+        className="relative m-auto w-full max-w-lg px-4"
       >
-        <div className="absolute -inset-px rounded-2xl bg-linear-to-b from-white/10 to-white/0 pointer-events-none" />
+        <div className="absolute -inset-y-px inset-x-[15px] rounded-2xl bg-linear-to-b from-white/10 to-white/0 pointer-events-none" />
         <div className="relative rounded-2xl border border-white/10 bg-[#0a0a0a] shadow-2xl shadow-black/60 p-6 sm:p-8">
           <div className="mb-6">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1">
@@ -87,10 +93,22 @@ const OnboardingForm = ({ initialSeed }: { initialSeed: string }) => {
           </div>
 
           {step === 0 && (
-            <ProfileForm data={data} errors={errors} setData={setData} />
+            <ProfileForm
+              id={STEP_FORM_ID}
+              onSubmit={handleStepChange}
+              data={data}
+              errors={errors}
+              setData={setData}
+            />
           )}
           {step === 1 && (
-            <CarForm errors={errors} data={data} setData={setData} />
+            <CarForm
+              id={STEP_FORM_ID}
+              onSubmit={handleStepChange}
+              errors={errors}
+              data={data}
+              setData={setData}
+            />
           )}
 
           <FormMessage error={errors.general} className="mt-4" />
@@ -107,7 +125,8 @@ const OnboardingForm = ({ initialSeed }: { initialSeed: string }) => {
               </Button>
             )}
             <Button
-              onClick={handleStepChange}
+              type="submit"
+              form={STEP_FORM_ID}
               disabled={isPending}
               className="w-full"
             >

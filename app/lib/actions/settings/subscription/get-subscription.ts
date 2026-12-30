@@ -9,6 +9,8 @@ export type Subscription = {
   plan?: string;
   renews_at?: string | null;
   cancel_at_period_end?: boolean;
+  // With status "past_due": where to change the card. null if Paddle gave none.
+  update_payment_url?: string | null;
 };
 
 export async function getSubscription(): Promise<Subscription> {

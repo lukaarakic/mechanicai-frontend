@@ -25,8 +25,11 @@ export async function resendVerificationAction(
     return { error: res.error ?? "Couldn't send the email. Please try again." };
   }
 
-  // Don't reveal whether the address is registered or already verified.
+  // Also the answer when the API skipped the email because it sent one less than
+  // a minute ago, and it doesn't reveal whether the address is registered or
+  // already verified.
   return {
-    message: "If that account still needs verifying, we've sent a new link.",
+    message:
+      "If that account still needs verifying, a link is on its way. Check your spam folder too. You can ask for another in a minute.",
   };
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import SubscribeButton from "./SubscribeButton";
 import CancelButton from "./CancelButton";
 import Section from "@/app/components/ui/Section";
+import { buttonClassName } from "@/app/components/ui/Button";
+import { CONTACT_EMAIL } from "@/app/lib/site";
 import { cn } from "@/app/lib/cn";
 import { getSubscription } from "@/app/lib/actions/settings/subscription/get-subscription";
 
@@ -44,6 +46,7 @@ const Check = ({ muted = false }: { muted?: boolean }) => (
 const SubscriptionPage = async () => {
   const subscription = await getSubscription();
   const isPro = subscription.subscribed;
+  const isPastDue = !isPro && subscription.status === "past_due";
   const isCancelling = subscription.cancel_at_period_end;
 
   return (
@@ -70,6 +73,27 @@ const SubscriptionPage = async () => {
           </span>
         </div>
       </div>
+
+      {isPastDue && (
+        <Section
+          title="Your last payment failed"
+          description="Pro is paused until the payment goes through. Update your payment method to get it back."
+        >
+          {subscription.update_payment_url ? (
+            <a
+              href={subscription.update_payment_url}
+              className={buttonClassName("primary", "w-fit")}
+            >
+              Update payment method
+            </a>
+          ) : (
+            <p className="text-sm text-white/70">
+              Use the link in the email from Paddle, or write to{" "}
+              {CONTACT_EMAIL}.
+            </p>
+          )}
+        </Section>
+      )}
 
       {isPro && (
         <Section
@@ -177,7 +201,7 @@ const SubscriptionPage = async () => {
                 </li>
               ))}
             </ul>
-            {!isPro && (
+            {!isPro && !isPastDue && (
               <div className="mt-auto pt-2">
                 <SubscribeButton />
               </div>
@@ -193,7 +217,7 @@ const SubscriptionPage = async () => {
         </div>
       </Section>
 
-      {isPro && !isCancelling && (
+      {((isPro && !isCancelling) || isPastDue) && (
         <Section title="Danger zone">
           <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-red-500/15 bg-red-500/4 p-4 sm:flex-row sm:items-center">
             <div>
@@ -201,8 +225,9 @@ const SubscriptionPage = async () => {
                 Cancel subscription
               </p>
               <p className="text-xs text-white/30 mt-0.5">
-                You&apos;ll keep Pro access until the end of your billing
-                period.
+                {isPastDue
+                  ? "Stops us from trying the payment again."
+                  : "You'll keep Pro access until the end of your billing period."}
               </p>
             </div>
             <CancelButton />

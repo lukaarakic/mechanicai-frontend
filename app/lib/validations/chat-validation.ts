@@ -4,6 +4,10 @@ import z from "zod";
 // assistant's diagnostic questions.
 export const MESSAGE_MAX_LENGTH = 4000;
 
+// The API asks this many questions before it diagnoses
+// (DiagnosticMessageService::DIAGNOSIS_TURN).
+export const QUESTIONS_BEFORE_DIAGNOSIS = 3;
+
 export const MessageContentSchema = z
   .string()
   .trim()
