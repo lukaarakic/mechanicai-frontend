@@ -9,10 +9,6 @@ const OfferPricing = () => (
   <>
     <div className="grid grid-cols-1 wrap-anywhere md:grid-cols-2">
       {OFFERS.map((offer) => {
-        const features = offer.features.map(({ text, included }) =>
-          included ? text : `No ${text.toLowerCase()}`,
-        );
-
         if (offer.name === "Free") {
           return (
             <div
@@ -26,7 +22,15 @@ const OfferPricing = () => (
                 <h3 className="section-heading">{offer.name}</h3>
                 <p className="mt-2 leading-snug">{offer.tagline}</p>
                 <p className="mt-2 text-base text-ink-muted">
-                  {features.join(", ")}
+                  {offer.features
+                    .filter(({ included }) => included)
+                    .map(({ text }) => text)
+                    .join(", ")}
+                  .{" "}
+                  {offer.features
+                    .filter(({ included }) => !included)
+                    .map(({ text }) => `No ${text.toLowerCase()}.`)
+                    .join(" ")}
                 </p>
               </div>
               <StartLink variant="outline">{offer.cta}</StartLink>
@@ -66,9 +70,9 @@ const OfferPricing = () => (
                 pro ? "divide-rule border-rule" : "divide-ink border-ink",
               )}
             >
-              {features.map((feature) => (
-                <li key={feature} className="py-3">
-                  {feature}
+              {offer.features.map(({ text }) => (
+                <li key={text} className="py-3">
+                  {text}
                 </li>
               ))}
             </ul>
