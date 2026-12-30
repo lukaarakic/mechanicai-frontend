@@ -21,12 +21,12 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/icon1.png", type: "image/png" },
-      { url: "/icon0.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=2" },
+      { url: "/icon1.png?v=2", type: "image/png" },
+      { url: "/icon0.svg?v=2", type: "image/svg+xml" },
     ],
-    shortcut: ["/favicon.ico"],
-    apple: [{ url: "/apple-icon.png" }],
+    shortcut: ["/favicon.ico?v=2"],
+    apple: [{ url: "/apple-icon.png?v=2" }],
   },
 };
 
