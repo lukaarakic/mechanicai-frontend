@@ -6,31 +6,34 @@ Run the steps in order, one Codex run per step. Each run gets the "Shared rules"
 
 ## Shared rules (sent with every step)
 
-You are redesigning the look of DashClue, a web app that diagnoses car problems with AI. A driver describes a problem, answers up to 3 questions, and gets the likely causes, whether the car is safe to drive, and a repair cost range. Most visitors are not car people, many are on a phone, and some are worried or standing next to a broken car. The business goal is signups first, then upgrades to Pro at $7 a month.
+This is a full redesign, not a polish. Rebuild every page's layout, type, colour and components from scratch, and do not treat the current look as a starting point. If a page still resembles the old one with new colours, it is not finished. What stays is the DashClue name, the logo, the features and the behaviour.
+
+DashClue is a web app that diagnoses car problems with AI. A driver describes a problem, answers up to 3 questions, and gets the likely causes, whether the car is safe to drive, and a repair cost range. Most visitors are not car people, many are on a phone, and some are worried or standing next to a broken car. The business goal is signups first, then upgrades to Pro at $7 a month.
 
 The stack is Next.js App Router, React 19, TypeScript and Tailwind CSS v4. Design tokens live in the `@theme` block of `app/globals.css`; there is no Tailwind config file.
 
 ### Design direction: a workshop service sheet
 
-The share-image template, `app/lib/og-card.tsx`, already has a stronger identity than the site: near-black paper, off-white ink, Anton capitals, DM Mono labels, thin ruled lines and one blue accent. Bring the whole product in line with it. Read that file first, but do not edit it.
+DashClue should look like a well-made printed service sheet: light paper, dark ink, big condensed headlines, ruled lines and clear data. Almost every AI product is a dark page with glowing gradients, and so is the current site. A light page is also easier to read outdoors, next to a car. The type comes from the share-image template, `app/lib/og-card.tsx`; read it for the feel, but do not edit it.
 
-- **Background:** `#080808`, with `#0f0f0f` for raised surfaces. The site stays dark only.
-- **Type:** Anton in capitals for page-level headlines only. Inter for everything people read or type. DM Mono for short labels and data: codes, prices, years, dates, step numbers. Never set a sentence in Anton or DM Mono.
-- **Colour:** one accent, blue `#1eadff` (`blue-500`), for the main action, links and the current selection. Green, amber, orange and red only carry meaning: severity, drive safety, success and error. Always pair them with a word or icon.
-- **Structure:** separate content with ruled lines, alignment and space. Use a bordered box only for something that is one object, such as a diagnosis, a plan or a form. Avoid boxes inside boxes.
-- **Remove:** the blue-to-purple gradient, gradient text, blurred glows, grid-paper backgrounds, emoji used as icons, and the small pill with a green dot above page titles.
-- **Shape:** corner radius of 8px or less on controls and surfaces. Avatars stay round.
+- **Background:** a cool, very light grey paper (about `#eef0f1`), with white for raised surfaces and near-black ink (about `#101214`). No cream or beige.
+- **Theme tokens:** use named tokens from `app/globals.css` for every colour: `paper`, `surface`, `ink`, `ink-muted`, `rule`, `accent`, `accent-ink` (text on the accent), and a text and background pair for each status. Never write a raw colour in a component. Changing the values in that one file must be enough to switch the whole site to a dark version later.
+- **Type:** Anton in capitals for page-level headlines, used large. Inter for everything people read or type. DM Mono for short labels and data: codes, prices, years, dates, step numbers. Never set a sentence in Anton or DM Mono.
+- **Colour:** one accent, a strong blue (`#085ec5`, the existing `blue-800`), for the main action, links and the current selection. Large solid areas of ink or accent are welcome where a page needs a strong moment. Green, amber, orange and red only carry meaning: severity, drive safety, success and error. Always pair them with a word or icon.
+- **Structure:** a visible grid, ruled lines, strong alignment and confident differences in size. Use a bordered box only for something that is one object, such as a diagnosis, a plan or a form. Avoid boxes inside boxes and rows of matching cards.
+- **Gone for good:** the blue-to-purple gradient, gradient text, blurred glows, grid-paper backgrounds, emoji used as icons, and the small pill with a green dot above page titles.
+- **Shape:** corner radius of 4px or less on controls and surfaces. Avatars stay round.
 - **Motion:** colour and opacity transitions of 150ms or less. Respect `prefers-reduced-motion`.
 
 ### Accessibility and mobile
 
-- Text people need to read is `text-white/60` or brighter; placeholders are `text-white/50` or brighter. The current `/20` to `/40` text is too faint.
+- All text, including muted text and placeholders, has a contrast of at least 4.5:1 with its background. Much of the current text is too faint.
 - Every interactive element has a visible `focus-visible` style, and a touch target of at least 44px on phones.
 - Inputs and textareas keep a 16px font size on phones, because iOS zooms the page in on anything smaller.
 - Design for 390px wide first, then 768px and 1280px. Nothing scrolls sideways.
 - Keep the existing `env(safe-area-inset-bottom)` padding.
 
-### Only change how things look
+### Change the design, not the behaviour
 
 Other people are changing dependencies and functional code in this repo right now. You may change JSX structure, `className`, CSS, and purely visual components.
 
@@ -43,12 +46,12 @@ Leave these exactly as they behave today:
 
 Do not edit `package.json`, `package-lock.json`, `next.config.ts`, `proxy.ts`, `.github/`, or anything in `app/lib/`, `app/types/`, `app/api/` or `app/content/`. Add no packages. `lucide-react` is installed; use it for icons. The site's security policy blocks outside fonts, scripts and most outside images, so load nothing from another domain.
 
-Keep the current wording unless a step asks for a change. Never invent reviews, ratings, user counts, logos, guarantees or accuracy figures.
+You may reorder and merge sections, and rewrite headlines and short interface text to fit the new layout. Keep every fact, limit, price, refund term and safety disclaimer accurate. Leave the text of legal, OBD2 code, problem and blog pages alone. Never invent reviews, ratings, user counts, logos, guarantees or accuracy figures.
 
 ### Traps in this codebase
 
 - `@theme` overrides some spacing steps with pixel values. `10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 64, 70, 80, 85, 100, 120` mean that many pixels, so `p-10` is 10px, not 40px. Do not redefine them, because existing pages rely on them. For Tailwind's normal scale, use steps not in that list, such as 4, 6, 8, 12, 14, 16 or 24.
-- `white` and `black` are redefined as `#f1f1f1` and `#080808`.
+- `white` and `black` are redefined as `#f1f1f1` and `#080808`, and the old pages use classes such as `text-white/60` and `bg-black`. Replace these with the new tokens in every file you work on. Pages that later steps cover will look broken until then; that is expected.
 - SVG files import as React components.
 - In the signed-in app the `<main>` element scrolls, not the window. Chat scrolling looks it up with `closest("main")`, so keep `<main>`, its `relative` class and its `overflow-y-auto`.
 
@@ -62,15 +65,16 @@ Read each file before you change it. Do not install packages, start a dev server
 
 Set up the visual system that the later steps build on.
 
-Files: `app/globals.css`, `app/layout.tsx`, everything in `app/components/ui/`, `app/components/chat/DiagnosisCard.tsx`, `app/utils/categories.ts` (the `categoryStyles` values only).
+Files: `app/globals.css`, `app/layout.tsx`, everything in `app/components/ui/`, `app/components/chat/DiagnosisCard.tsx`, `app/utils/categories.ts` (the `categoryStyles` values only), and the two colour fields in `public/manifest.json`.
 
-1. In `app/layout.tsx`, load Anton and DM Mono with `next/font/local` from `assets/fonts/Anton-Regular.ttf` and `assets/fonts/DMMono-Medium.ttf`, and expose them as CSS variables beside `--font-inter`. Put all three variables on `<html>` or `<body>`. Today `--font-inter` is declared but its variable class is never applied; fix that. Leave the metadata, viewport and `<Analytics />` alone.
-2. In `@theme`, add `--font-display` and `--font-mono` for the two faces, plus a small set of named colours for raised surface, ruled line and muted text. Keep all existing tokens. Keep the `by-the-sea` utility for now, because pages still use it until later steps.
-3. Restyle `Button`. Primary is the blue accent with near-black text, outline is a ruled border, and destructive stays red. Keep the `buttonClassName` and `ButtonLink` exports and the three variant names.
+1. In `app/layout.tsx`, load Anton and DM Mono with `next/font/local` from `assets/fonts/Anton-Regular.ttf` and `assets/fonts/DMMono-Medium.ttf`, and expose them as CSS variables beside `--font-inter`. Put all three variables on `<html>` or `<body>`. Today `--font-inter` is declared but its variable class is never applied; fix that. In the viewport, change only `themeColor`, to match the paper colour. Leave the metadata and `<Analytics />` alone.
+2. In `@theme`, add `--font-display` and `--font-mono` for the two faces, and the colour tokens named in the design direction. Set the page background and text from them. Keep all existing tokens. Keep the `by-the-sea` utility for now, because pages still use it until later steps.
+3. Restyle `Button`. Primary is a solid accent, outline is an ink border, and destructive stays red. Keep the `buttonClassName` and `ButtonLink` exports and the three variant names.
 4. Restyle `Field`, `Textarea`, `FormMessage`, `Section` and `Avatar` to match. Give `FormMessage` an icon as well as its colour.
 5. Redesign `DiagnosisCard`, the most important object in the product. It appears in the chat, on the homepage and on every OBD2 code page, so it must work from about 320px to 900px wide. A worried driver should get three answers from the top without scrolling on a phone: **can I drive it, what is it, what will it cost**. Give the drive-safety verdict the most weight, with "Stop driving" unmistakable. Then show the ranked causes as a ruled list with their likelihood and quick check, then the DIY verdict with its expandable steps, then the full cost list. Show every field that is shown now, and keep handling null notes, an empty `steps` list and an empty `costs` list.
 6. Calm `categoryStyles` down to one neutral tag style, so that category tags stop competing with severity colours. Keep every key.
-7. Restyle the `.markdown` and `.legal` text styles to match.
+7. Use `app/assets/logo-dark.svg` wherever the logo now sits on a light background, starting with `DiagnosisCard`; later steps do the same on their pages.
+8. Restyle the `.markdown` and `.legal` text styles to match.
 
 Done when: the shared parts look like one family, and no component's props or exports have changed.
 
@@ -80,17 +84,19 @@ Done when: the shared parts look like one family, and no component's props or ex
 
 Files: `app/(marketing)/page.tsx`, everything in `app/components/landing/`, `app/components/marketing/MarketingHeader.tsx`, `app/components/marketing/MarketingFooter.tsx`.
 
+Redesign this page as a whole. The list below says what each part must achieve; the composition is yours, and the parts may be reordered or merged as long as the hero comes first and the example diagnosis soon after.
+
 The homepage has one job: get a visitor to type their car problem into the box, which takes them to signup. Today it is a stack of similar dark sections with matching rounded cards, so nothing stands out.
 
 1. **Hero:** the headline in Anton, large, with the problem box as the clear focus directly below. On a 390x844 phone, the headline, the box and its submit button are all visible without scrolling. Give the submit button a visible text label, "Diagnose my car", instead of only an arrow. Keep the example chips and the three short promises.
-2. **Beside the hero on desktop:** replace the phone mock-up's look with a service-sheet excerpt that shows the same conversation. Keep its `role="img"` and label.
+2. **Beside or below the hero on desktop:** replace the phone mock-up with a service-sheet excerpt that shows the same conversation. Keep its `role="img"` and label.
 3. **Example diagnosis:** place it straight after the hero at a generous width, clearly labelled as an example. This is the proof, so let `DiagnosisCard` carry the section. Keep the safety disclaimer readable.
 4. **How it works:** three numbered steps in one ruled row on desktop and a ruled list on phones. These are a real sequence, so number them.
 5. **What you get:** the four questions as large text with short answers, not four icon cards.
 6. **Problems we cover:** a compact ruled index of the 13 areas. Each stays a button with its current click behaviour.
 7. **Pricing:** the two plans side by side as a comparison, with Pro clearly recommended. Show the price in DM Mono. Keep every feature line and the refund note.
 8. **FAQ:** a ruled list using the existing `details` elements.
-9. **Final call to action:** solid blue or plain black, with no gradient. Keep the problem box.
+9. **Final call to action:** one solid block of accent or ink, as the strongest moment on the page. Keep the problem box.
 10. **Header and footer:** restyle to match. On phones, the header currently hides both the navigation and the signup button. Show the signup button there too, and make sure it fits beside "Log in" at 360px.
 
 Keep these ids, which links and the sticky phone button depend on: `hero`, `hero-problem`, `get-started`, `site-footer`, `how-it-works`, `pricing`, `faq`. Keep the logic in `ProblemInput`, `ProblemGrid` and `MobileStickyCta`. `ProblemInput` is also used on the OBD2 code pages, so it must work in a narrow column too.
@@ -128,7 +134,7 @@ Files: `app/(app)/chat/page.tsx`, `app/(app)/chat/NewChatForm.tsx`, `app/(app)/c
 
 **Conversation page**
 
-3. Tell the two speakers apart at a glance. The driver's messages sit to the right in a compact raised block. DashClue's replies sit to the left as plain text without a bubble, at a comfortable reading width.
+3. Tell the two speakers apart at a glance. The driver's messages sit to the right in a compact solid block. DashClue's replies sit to the left as plain text without a bubble, at a comfortable reading width.
 4. Let `DiagnosisCard` use the full column width, without the current left indent.
 5. Tighten the vertical space between messages, so that a question and its answer are visible together on a phone.
 6. Keep the sticky header with the back link and title, and make the title readable.
@@ -167,6 +173,6 @@ Files: `app/(auth)/` (layout, forms and pages), `app/components/AuthHeader.tsx`,
 3. **OBD2 code and problem pages:** these bring in search traffic, so the answer comes first. Set codes in DM Mono, show the quick facts as one ruled strip, and keep the problem box clearly visible after the answer. Keep the code search behaviour. Keep all headings, their order and all text, because search engines rely on them.
 4. **Blog and legal pages:** comfortable reading width and matching type.
 5. **Error and 404 pages:** simple, on-brand and without emoji. Keep the "Try again" and home actions.
-6. **Clean-up:** search `app/` for leftover `by-the-sea`, `blur-3xl`, gradient classes, emoji icons, and text at `/40` or fainter. Replace what remains, then remove the `by-the-sea` utility and its token once nothing uses them.
+6. **Clean-up:** search `app/` for leftover `by-the-sea`, `blur-3xl`, gradient classes, emoji icons, `logo-white` on light backgrounds, raw hex colours, and any `white` or `black` colour class that should now be a token. Replace what remains, then remove the `by-the-sea` utility and its token once nothing uses them.
 
 Done when: no page still has the old look, and the search in item 6 finds nothing.
