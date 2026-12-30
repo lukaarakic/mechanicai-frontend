@@ -2,6 +2,7 @@
 
 import { RegisterSchema } from "@/app/lib/validations/user-validation";
 import { apiFetch } from "@/app/lib/api";
+import { getGuestToken } from "@/app/lib/guest-chat";
 import { parseSignupPath } from "@/app/lib/signup-path";
 
 type RegisterState = {
@@ -47,6 +48,7 @@ export async function registerAction(
       email: parsedData.data.email,
       password: parsedData.data.password,
       "password-confirm": parsedData.data.confirmPassword,
+      guest_token: await getGuestToken(),
       signup_path: parseSignupPath(formData.get("signupPath")),
     },
   });

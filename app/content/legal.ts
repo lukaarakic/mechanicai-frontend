@@ -139,6 +139,7 @@ Some providers process data outside Serbia and the European Economic Area, inclu
 ## 5. How long we keep it
 
 - **Account, vehicles and diagnostics:** until you delete them or close your account.
+- **Questions answered without an account:** your car details and answers are deleted after about 7 days, unless you sign up.
 - **When you close your account:** your vehicles, diagnostics, name and avatar are deleted immediately. We keep your email address and a closed-account record so billing records stay linked to an owner.
 - **Billing records:** as long as tax and accounting laws require; Paddle keeps its own records as Merchant of Record.
 - **Server logs:** up to 30 days.
@@ -196,6 +197,7 @@ This Cookie Policy explains which cookies ${OWNER} uses on DashClue.
 | Cookie | Set by | Purpose | Duration |
 | --- | --- | --- | --- |
 | auth_token | DashClue | Keeps you signed in. Not readable by page scripts. | 30 days, or until you sign out |
+| guest_chat | DashClue | Keeps the questions you answered before signing up, so your diagnosis is waiting in your account. Not readable by page scripts. | 7 days, or until you open your diagnosis |
 | Checkout cookies | Paddle | Run the checkout and help prevent payment fraud. Only set when you open the upgrade checkout. | Set by Paddle ([Paddle privacy notice](https://www.paddle.com/legal/privacy)) |
 
 We only use cookies that are **strictly necessary** for the service you ask for, so we do not show a consent banner. We do not use advertising or tracking cookies.

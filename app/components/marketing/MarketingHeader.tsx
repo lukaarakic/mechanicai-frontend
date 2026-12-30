@@ -1,7 +1,7 @@
 import Link from "next/link";
 import LogoDark from "@/app/assets/logo-dark.svg";
 import { ButtonLink } from "../ui/Button";
-import RegisterLink from "./RegisterLink";
+import StartLink from "./StartLink";
 
 const NAV = [
   { href: "/#how-it-works", label: "How it works" },
@@ -42,9 +42,9 @@ const MarketingHeader = () => (
         >
           Log in
         </ButtonLink>
-        <RegisterLink className="px-3 max-[22rem]:px-2 sm:px-4">
-          Sign up free
-        </RegisterLink>
+        <StartLink className="px-3 max-[22rem]:px-2 sm:px-4">
+          Start free
+        </StartLink>
       </div>
     </div>
   </header>

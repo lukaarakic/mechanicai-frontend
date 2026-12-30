@@ -1,11 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { registerHref } from "@/app/lib/signup-path";
+import { startHref } from "@/app/lib/signup-path";
 import { ButtonLink } from "../ui/Button";
 
-// A signup button that remembers which page it was clicked on.
-const RegisterLink = ({
+// A "start diagnosis" button that remembers which page it was clicked on.
+const StartLink = ({
   className,
   variant,
   children,
@@ -14,9 +14,9 @@ const RegisterLink = ({
   variant?: "primary" | "outline";
   children: React.ReactNode;
 }) => (
-  <ButtonLink href={registerHref(usePathname())} variant={variant} className={className}>
+  <ButtonLink href={startHref(usePathname())} variant={variant} className={className}>
     {children}
   </ButtonLink>
 );
 
-export default RegisterLink;
+export default StartLink;

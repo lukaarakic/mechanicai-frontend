@@ -35,7 +35,7 @@ DashClue should look like a well-made printed service sheet: light paper, dark i
 
 ### Change the design, not the behaviour
 
-Other people are changing dependencies and functional code in this repo right now. You may change JSX structure, `className`, CSS, and purely visual components.
+This branch already includes recent functional work: starting a diagnosis without an account, signup tracking, onboarding and billing fixes. All of it must keep working. You may change JSX structure, `className`, CSS, and purely visual components.
 
 Leave these exactly as they behave today:
 
@@ -107,17 +107,17 @@ Done when: a first-time visitor on a phone can tell what DashClue does and where
 
 ## Step 3: App navigation and dashboard
 
-Files: `app/(app)/layout.tsx`, `app/components/Navbar.tsx`, `app/(app)/dashboard/page.tsx`, `app/components/history/HistoryCard.tsx`, `app/components/history/HistoryList.tsx`, `app/components/history/LockedHistory.tsx`.
+Files: `app/(app)/layout.tsx`, `app/components/Navbar.tsx`, `app/(app)/dashboard/page.tsx`, `app/components/history/HistoryCard.tsx`, `app/components/history/HistoryList.tsx`, `app/components/history/LockedHistory.tsx`, `app/(app)/loading.tsx`.
 
 1. **Navigation:** the desktop sidebar is a narrow strip of faint icons with no visible names. Widen it to about 220px with an icon and a text label for each item, and "New chat" as its main button. Change the matching left margin on `<main>` in the layout. From 768px to 1023px, keep the narrow icon strip with brighter icons. On phones, keep the bottom bar and add short visible labels.
 2. **Account menu:** keep the popover, its state and its contents, restyled. The mobile and desktop versions keep working separately.
 3. **Dashboard, top:** replace the centred greeting with a left-aligned page: a short greeting, then one dominant "Start a new diagnostic" action linking to `/chat`.
 4. **Dashboard, free users:** show how many free diagnostics are left this month, using `user.free_chats_remaining`, which the page already loads. It can be `null`, `0` or a positive number. At `0`, say that they reset next month and link to `/settings/subscription`.
 5. **Dashboard, recent list:** show recent diagnostics as ruled rows with the title, car, category and date. Car names are cut to a few letters today; make them readable at every width.
-6. **Locked history:** this is now the largest thing on a free user's dashboard, so the page feels closed. Reduce it to a slim row that says what Pro adds, with its upgrade link. It is also used on the History page, so it must look right in both places.
+6. **Locked history:** a free user sees their latest diagnostic, then this large block, so the page feels closed. Reduce it to a slim row that says what Pro adds, with its upgrade link. It is also used on the History page, so it must look right in both places.
 7. **Empty list:** keep the current message and make it feel like a starting point.
 
-Keep `<PendingProblemRedirect />` on the dashboard and the onboarding condition in the layout. Do not add data requests.
+Keep `<PendingProblemRedirect />` and the redirect to `/claim` on the dashboard, and the onboarding condition in the layout. Do not add data requests.
 
 Done when: a free user's first impression is "start here", not "locked", and every navigation item has a visible name on desktop and phone.
 
@@ -125,7 +125,7 @@ Done when: a free user's first impression is "start here", not "locked", and eve
 
 ## Step 4: Chat
 
-Files: `app/(app)/chat/page.tsx`, `app/(app)/chat/NewChatForm.tsx`, `app/(app)/chat/[id]/page.tsx`, `app/(app)/chat/[id]/ChatMessages.tsx`, `app/(app)/chat/[id]/MessageForm.tsx`.
+Files: `app/(app)/chat/page.tsx`, `app/(app)/chat/NewChatForm.tsx`, `app/(app)/chat/[id]/page.tsx`, `app/(app)/chat/[id]/ChatMessages.tsx`, `app/(app)/chat/[id]/MessageForm.tsx`, everything in `app/(marketing)/start/`, `app/components/onboarding/CarForm.tsx`.
 
 **New diagnostic page**
 
@@ -142,6 +142,12 @@ Files: `app/(app)/chat/page.tsx`, `app/(app)/chat/NewChatForm.tsx`, `app/(app)/c
 8. The reply can take a while, so make the waiting state calm and obvious. Do not show made-up progress steps.
 9. Restyle the "used all free messages" state as a clear upgrade prompt.
 
+**Start page, for visitors without an account**
+
+10. `/start` is where the homepage's problem box leads, so it decides whether a visitor stays. Show the problem and the car form as one short, calm page, with the main button easy to reach on a phone. Mark clearly which car fields are optional. `CarForm` is also used in the onboarding dialog, so it must fit both; replace its car emoji with an icon and keep that area small.
+11. The guest conversation reuses `ChatMessages` inside the public page, with a `footer` in place of the message box once the questions are answered. Make that footer, with "See my diagnosis", the strongest moment on the page. Do not imply that a diagnosis is already visible or finished.
+12. Keep the question counter ("Question 1 of 3 before your diagnosis") and make it easy to notice.
+
 Do not touch the scrolling code, optimistic messages, `seenIds`, draft handling, the hydration check, or Enter and Shift+Enter behaviour. Keep `aria-live`, the `ref`s on the same elements, and a `scroll-mt` value that clears the sticky header.
 
 Done when: a long conversation is easy to scan, and the diagnosis stands out as the result of it.
@@ -156,7 +162,7 @@ Files: `app/(app)/history/page.tsx`, `app/components/history/PaginatedHistory.ts
 2. **Settings layout:** remove the large empty space at the top, and the box that wraps every section. Use ruled sections. Keep the three links as tabs on phones and a side list on desktop.
 3. **Account:** restyle the forms. Keep the delete-account confirmation clearly separate and hard to trigger by accident.
 4. **Cars:** show each car as a row with its make and model prominent and its year, engine and power in DM Mono. Replace the car emoji with an icon. Make "Remove" quieter until it is pressed; the confirmation step stays loud.
-5. **Subscription:** this page asks people for money, so make it the clearest page in the app. For free users, lead with what Pro adds, the price and the upgrade button. Keep Free as a quiet comparison. For Pro users, lead with the plan status and renewal date. Restyle all states: free, Pro active, Pro cancelling, checkout unavailable, activating, and the cancel confirmation.
+5. **Subscription:** this page asks people for money, so make it the clearest page in the app. For free users, lead with what Pro adds, the price and the upgrade button. Keep Free as a quiet comparison. For Pro users, lead with the plan status and renewal date. Restyle all states: free, Pro active, Pro cancelling, failed renewal, delayed activation, checkout unavailable, activating, and the cancel confirmation.
 
 In `SubscribeButton.tsx` and `CancelButton.tsx`, change only class names and markup around the existing logic.
 
@@ -166,9 +172,9 @@ Done when: each settings page starts near the top of the screen, and a free user
 
 ## Step 6: Sign-in, onboarding and remaining pages
 
-Files: `app/(auth)/` (layout, forms and pages), `app/components/AuthHeader.tsx`, everything in `app/components/onboarding/`, everything in `app/components/seo/`, `app/(marketing)/codes/`, `app/(marketing)/problems/`, `app/(marketing)/blog/`, `app/components/blog/PostBody.tsx`, `app/components/marketing/LegalPage.tsx`, `app/not-found.tsx`, `app/global-error.tsx`, `app/(app)/error.tsx`, `app/(app)/settings/error.tsx`. Do not edit any `opengraph-image.tsx` or `twitter-image.tsx` file.
+Files: `app/(auth)/` (layout, forms and pages, including `verify` and `claim`), `app/components/AuthHeader.tsx`, everything in `app/components/onboarding/`, everything in `app/components/seo/`, `app/(marketing)/codes/`, `app/(marketing)/problems/`, `app/(marketing)/blog/`, `app/components/blog/PostBody.tsx`, `app/components/marketing/LegalPage.tsx`, `app/not-found.tsx`, `app/global-error.tsx`, `app/(app)/error.tsx`, `app/(app)/settings/error.tsx`. Do not edit any `opengraph-image.tsx` or `twitter-image.tsx` file.
 
-1. **Sign-up and log-in:** a plain form on the page background, with the logo linking home. On sign-up, make the "we saved your problem" message prominent, because it is the reason the visitor is there. Restyle the verification, reset and error messages.
+1. **Sign-up and log-in:** a plain form on the page background, with the logo linking home. On sign-up, make the "we saved your problem" message prominent, because it is the reason the visitor is there. Restyle the verification, reset and error messages. Give the "Preparing your diagnosis" page a calm waiting state, without made-up progress steps.
 2. **Onboarding:** two short steps with a clear "Step 1 of 2". On a 390x844 phone, the fields and the main button of step 1 are visible without scrolling, so shrink the avatar area. Replace the dice and car emoji with icons. Keep it a dialog, and keep it scrollable on small screens.
 3. **OBD2 code and problem pages:** these bring in search traffic, so the answer comes first. Set codes in DM Mono, show the quick facts as one ruled strip, and keep the problem box clearly visible after the answer. Keep the code search behaviour. Keep all headings, their order and all text, because search engines rely on them.
 4. **Blog and legal pages:** comfortable reading width and matching type.

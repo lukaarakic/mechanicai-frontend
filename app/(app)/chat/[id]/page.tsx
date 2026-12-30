@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArrowLeft from "@/app/assets/icons/arrow-left.svg";
 import { apiFetch } from "@/app/lib/api";
+import sendMessageAction from "@/app/lib/actions/chat/send-message";
 import { getUser } from "@/app/lib/get-user";
 import { isUuid } from "@/app/lib/is-uuid";
 import { Message } from "@/app/types/chat";
@@ -51,7 +52,7 @@ const Chat = async ({ params }: { params: Promise<{ id: string }> }) => {
 
       <ChatMessages
         key={id}
-        chatId={id}
+        sendMessage={sendMessageAction.bind(null, id)}
         messages={messages}
         messagesRemaining={messages_remaining}
         user={user}
