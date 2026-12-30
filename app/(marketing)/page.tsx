@@ -6,7 +6,7 @@ import ServiceSheet from "../components/landing/ServiceSheet";
 import SampleDiagnosis from "../components/landing/SampleDiagnosis";
 import ProblemGrid from "../components/landing/ProblemGrid";
 import MobileStickyCta from "../components/landing/MobileStickyCta";
-import { ButtonLink } from "../components/ui/Button";
+import RegisterLink from "../components/marketing/RegisterLink";
 import JsonLd, { faqPage } from "../components/marketing/JsonLd";
 import { CONTACT_EMAIL, PRO_PRICE, SITE_URL } from "../lib/site";
 
@@ -341,13 +341,12 @@ const Landing = () => (
               ))}
             </ul>
             <div className="flex px-3 pt-3 pb-5 sm:px-6 sm:pb-6">
-              <ButtonLink
-                href="/register"
+              <RegisterLink
                 variant={plan.highlighted ? "primary" : "outline"}
                 className="w-full px-2 text-balance"
               >
                 Start free diagnosis
-              </ButtonLink>
+              </RegisterLink>
             </div>
           </div>
         ))}
