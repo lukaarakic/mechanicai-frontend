@@ -1,5 +1,6 @@
 "use server";
 
+import { BOT_CHECK_ERROR, isLikelyBot } from "@/app/lib/bot-check";
 import { RegisterSchema } from "@/app/lib/validations/user-validation";
 import { apiFetch } from "@/app/lib/api";
 import { getGuestToken } from "@/app/lib/guest-chat";
@@ -39,6 +40,10 @@ export async function registerAction(
           "Please fix the errors below.",
       },
     };
+  }
+
+  if (await isLikelyBot("register", formData)) {
+    return { errors: { general: BOT_CHECK_ERROR } };
   }
 
   const res = await apiFetch("/register", {
