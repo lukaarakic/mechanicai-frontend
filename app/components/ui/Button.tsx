@@ -17,17 +17,17 @@ export const buttonClassName = (
   className?: string,
 ) =>
   cn(
-    "inline-flex cursor-pointer items-center justify-center gap-2",
-    "rounded-lg px-4 py-2.5 text-sm font-semibold",
-    "transition-all duration-150 active:scale-[0.98]",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40",
-    "disabled:pointer-events-none disabled:opacity-40",
+    "inline-flex min-h-13 min-w-11 max-w-full cursor-pointer items-center justify-center gap-2.5",
+    "rounded-sm border-2 px-6 py-3 text-center text-[1.0625rem] leading-tight font-bold wrap-anywhere",
+    "transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.98]",
+    "disabled:pointer-events-none disabled:border-ink-muted disabled:bg-rule disabled:text-ink",
 
-    variant === "primary" && "bg-white text-black hover:bg-white/90",
+    variant === "primary" &&
+      "border-(color:--button-fill) bg-(--button-fill) text-(color:--button-text) hover:bg-(--button-text) hover:text-(color:--button-fill)",
     variant === "destructive" &&
-      "border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300",
+      "border-error bg-error text-paper hover:bg-paper hover:text-error",
     variant === "outline" &&
-      "border border-white/10 bg-white/[0.04] text-white/70 hover:border-white/20 hover:bg-white/[0.08] hover:text-white",
+      "border-(color:--button-outline) bg-transparent text-(color:--button-outline) hover:bg-(--button-outline) hover:text-(color:--button-text)",
 
     className,
   );

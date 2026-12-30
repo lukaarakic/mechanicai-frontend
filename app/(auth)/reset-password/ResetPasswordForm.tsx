@@ -19,7 +19,7 @@ const ResetPasswordForm = ({ resetKey }: { resetKey: string }) => {
     <>
       <AuthHeader
         title="Reset your password"
-        subtitle="No worries, it happens to the best of us."
+        subtitle="Choose a new password for your DashClue account."
       />
 
       <form
@@ -31,7 +31,7 @@ const ResetPasswordForm = ({ resetKey }: { resetKey: string }) => {
           <Field
             id="password"
             name="password"
-            label="New Password"
+            label="New password"
             type="password"
             autoComplete="new-password"
             required
@@ -45,7 +45,7 @@ const ResetPasswordForm = ({ resetKey }: { resetKey: string }) => {
             id="password-confirm"
             type="password"
             name="password-confirm"
-            label="Confirm Password"
+            label="Confirm password"
             autoComplete="new-password"
             required
             placeholder="Confirm your new password"
@@ -56,7 +56,7 @@ const ResetPasswordForm = ({ resetKey }: { resetKey: string }) => {
         <FormMessage error={state.errors?.general} />
 
         <Button className="mt-2 w-full" type="submit" disabled={isPending}>
-          {isPending ? "Resetting password…" : "Reset Password"}
+          {isPending ? "Resetting password…" : "Reset password"}
         </Button>
       </form>
     </>

@@ -1,5 +1,7 @@
 "use client";
 
+import { Dices } from "lucide-react";
+import Button from "@/app/components/ui/Button";
 import Field from "@/app/components/ui/Field";
 import Image from "next/image";
 import { avatarUrl, randomSeed } from "@/app/utils/random-seed";
@@ -45,7 +47,7 @@ const ProfileForm = ({
   return (
     <form
       id={id}
-      className="flex flex-col gap-6"
+      className="flex flex-col gap-4"
       // The dialog validates and shows its own messages.
       noValidate
       onSubmit={(e) => {
@@ -53,33 +55,27 @@ const ProfileForm = ({
         onSubmit();
       }}
     >
-      <div className="flex flex-col items-center gap-4 rounded-xl border border-white/6 bg-white/3 py-6 px-4">
-        <div className="relative">
-          <div className="absolute -inset-1 rounded-full bg-linear-to-br from-white/20 to-white/0 blur-sm" />
-          <div className="relative rounded-full border border-white/15 bg-white/5 p-1">
-            <Image
-              src={data.profile.avatar}
-              alt="Your avatar"
-              width={96}
-              height={96}
-              className="rounded-full"
-              unoptimized
-            />
-          </div>
-        </div>
-
-        <div className="text-center">
-          <p className="text-xs text-white/30 mb-2">Your avatar</p>
-          <button
+      <div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Image
+            src={data.profile.avatar}
+            alt="Your avatar"
+            width={96}
+            height={96}
+            className="size-14 rounded-sm border-2 border-ink"
+            unoptimized
+          />
+          <Button
             type="button"
             onClick={handleRandomAvatar}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/60 transition-all hover:border-white/20 hover:bg-white/10 hover:text-white active:scale-95"
+            variant="outline"
+            className="min-h-11 px-3 py-2 text-base"
           >
-            <span aria-hidden>🎲</span>
+            <Dices aria-hidden className="size-5" />
             Reroll avatar
-          </button>
-          <FormMessage error={errors?.avatar} />
+          </Button>
         </div>
+        <FormMessage error={errors?.avatar} />
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

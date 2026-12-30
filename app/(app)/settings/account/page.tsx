@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Check } from "lucide-react";
 import Field from "@/app/components/ui/Field";
 import { getUser } from "@/app/lib/get-user";
 import Avatar from "@/app/components/ui/Avatar";
@@ -18,43 +19,35 @@ const AccountSettings = async () => {
 
   return (
     <div className="flex flex-col">
-      <div className="mb-8 pb-6 border-b border-white/[0.06]">
-        <div className="flex items-center gap-4">
-          <Avatar
-            src={user.avatar}
-            name={user.first_name}
-            size={56}
-            className="rounded-2xl border border-white/10"
-          />
-          <div>
-            <p className="text-base font-medium text-white">
-              {user?.first_name} {user?.last_name}
-            </p>
-            <p className="text-sm text-white/40">{user?.email}</p>
-          </div>
+      <header className="flex items-center gap-4 pb-6">
+        <Avatar src={user.avatar} name={user.first_name} size={56} />
+        <div className="min-w-0 wrap-anywhere">
+          <h2 className="section-heading text-3xl">
+            {user?.first_name} {user?.last_name}
+          </h2>
+          <p className="mt-1 text-base text-ink-muted">{user?.email}</p>
         </div>
-      </div>
+      </header>
 
       <Section title="Profile" description="Update your display name.">
         <ProfileForm user={user} />
       </Section>
 
       <Section title="Email address" description="Your login email address.">
-        <div className="flex items-center gap-3">
-          <Field
-            type="email"
-            name="email"
-            defaultValue={user.email}
-            aria-label="Email address"
-            disabled
-          />
-          <span className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/30">
+        <Field
+          type="email"
+          name="email"
+          defaultValue={user.email}
+          aria-label="Email address"
+          disabled
+        />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
+          <span className="inline-flex items-center gap-1 rounded-sm bg-success-bg px-2 py-1 font-bold text-success">
+            <Check className="size-4" aria-hidden />
             Verified
           </span>
+          <p className="text-ink-muted">Contact support to change your email.</p>
         </div>
-        <p className="text-xs text-white/20">
-          Email changes require contacting support.
-        </p>
       </Section>
 
       <Section
@@ -68,7 +61,7 @@ const AccountSettings = async () => {
         <ChangePasswordForm />
       </Section>
 
-      <Section title="Danger zone">
+      <Section title="Delete account">
         <DeleteAccount />
       </Section>
     </div>

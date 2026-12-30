@@ -7,11 +7,11 @@ interface AuthHeaderProps {
 
 const AuthHeader: FC<AuthHeaderProps> = ({ title, subtitle }) => {
   return (
-    <div className="mb-6">
-      <h1 className="text-xl font-semibold tracking-tight text-white">
+    <div className="mb-5">
+      <h1 className="section-heading text-[clamp(2.4rem,10vw,3.35rem)] text-balance">
         {title}
       </h1>
-      <p className="mt-1 text-sm leading-relaxed text-white/40">{subtitle}</p>
+      <p className="mt-3 text-base leading-snug text-ink-muted sm:text-lg">{subtitle}</p>
     </div>
   );
 };

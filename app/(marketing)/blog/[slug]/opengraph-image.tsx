@@ -9,8 +9,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i;
 
-// Posts use their Sanity cover (made with mechanicai-studio/covers in the same
-// design as the page cards), center-cropped from 16:9 to the OG size. A post
+// Posts use their Sanity cover, center-cropped from 16:9 to the OG size. A post
 // without a cover gets a text card instead.
 export default async function Image({ params }: Props) {
   const { slug } = await params;

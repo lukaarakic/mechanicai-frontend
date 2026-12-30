@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
+import Button from "../ui/Button";
 
 // On phones, keep a way back to the problem box once the hero scrolls away.
 // Hidden while any of `hideWhenVisibleIds` (the hero, the final CTA) is on
@@ -37,8 +39,8 @@ const MobileStickyCta = ({
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black/90 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
-      <button
+    <div className="slide-up fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-accent px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+      <Button
         type="button"
         onClick={() => {
           document
@@ -46,10 +48,11 @@ const MobileStickyCta = ({
             ?.scrollIntoView({ behavior: "smooth" });
           document.getElementById(inputId)?.focus({ preventScroll: true });
         }}
-        className="h-12 w-full cursor-pointer rounded-lg bg-white text-sm font-semibold text-black active:scale-[0.98]"
+        className="min-h-12 w-full text-base"
       >
         Start free diagnosis
-      </button>
+        <ArrowUp className="size-5" aria-hidden />
+      </Button>
     </div>
   );
 };

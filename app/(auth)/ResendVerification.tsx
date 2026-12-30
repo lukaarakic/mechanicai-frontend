@@ -16,14 +16,13 @@ const ResendVerification = ({ email }: { email: string }) => {
       <button
         type="submit"
         disabled={isPending}
-        className="w-fit cursor-pointer text-xs text-white/60 underline underline-offset-2 hover:text-white disabled:opacity-40"
+        className="auth-link cursor-pointer disabled:cursor-wait disabled:no-underline"
       >
         {isPending ? "Sending..." : "Resend verification email"}
       </button>
       <FormMessage
         error={state.error}
         success={state.message}
-        className="text-xs"
       />
     </form>
   );

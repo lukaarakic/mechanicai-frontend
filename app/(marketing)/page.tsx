@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import {
-  Check,
-  DollarSign,
-  ListChecks,
-  MessageSquare,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Wrench,
-  X,
-} from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import ProblemInput from "../components/landing/ProblemInput";
-import PhoneMock from "../components/landing/PhoneMock";
+import ExampleConversation from "../components/landing/ExampleConversation";
+import styles from "../components/landing/Landing.module.css";
+import Reveal from "../components/ui/Reveal";
 import SampleDiagnosis from "../components/landing/SampleDiagnosis";
 import ProblemGrid from "../components/landing/ProblemGrid";
 import MobileStickyCta from "../components/landing/MobileStickyCta";
@@ -35,51 +28,9 @@ const FINAL_CTA_ID = "get-started";
 // Stable reference so the sticky CTA doesn't re-subscribe on every render.
 const STICKY_CTA_HIDE_IDS = [HERO_ID, FINAL_CTA_ID, "site-footer"];
 
-const STEPS = [
-  {
-    icon: MessageSquare,
-    title: "Describe the problem",
-    text: "Tell us what's happening with your car in plain words.",
-  },
-  {
-    icon: ListChecks,
-    title: "Answer a few questions",
-    text: "We ask up to 3 short questions, just like a mechanic would.",
-  },
-  {
-    icon: Sparkles,
-    title: "Get your diagnosis",
-    text: "See what's likely wrong, how serious it is, and what it should cost.",
-  },
-];
-
-const ANSWERS = [
-  {
-    icon: ShieldCheck,
-    title: "Is it safe to drive?",
-    text: "Know whether you can keep driving or should stop and get help.",
-  },
-  {
-    icon: Search,
-    title: "What's likely wrong?",
-    text: "The most likely causes, ranked, with a quick check for each.",
-  },
-  {
-    icon: Wrench,
-    title: "Can I fix it myself?",
-    text: "How hard the job is, which tools you need, and the main steps.",
-  },
-  {
-    icon: DollarSign,
-    title: "What will it cost?",
-    text: "A repair cost range so you know what to expect at the shop.",
-  },
-];
-
 const PLANS = [
   {
     name: "Free",
-    tagline: "For the occasional problem.",
     price: "$0",
     features: [
       { text: "3 diagnostics per month", included: true },
@@ -92,7 +43,6 @@ const PLANS = [
   },
   {
     name: "Pro",
-    tagline: "For drivers who want answers anytime.",
     price: PRO_PRICE,
     features: [
       { text: "Unlimited diagnostics", included: true },
@@ -105,6 +55,11 @@ const PLANS = [
   },
 ];
 
+const mechanicQuestion = {
+  q: "Does it replace a mechanic?",
+  a: "No. It helps you understand the problem, decide how urgent it is, and talk to a mechanic with confidence.",
+};
+
 const FAQ = [
   {
     q: "Is it really free?",
@@ -114,10 +69,7 @@ const FAQ = [
     q: "How accurate is it?",
     a: "DashClue uses your car's details and your answers to narrow down the most likely causes. It's a strong starting point, but it can't inspect your car and can be wrong, so confirm with a mechanic before expensive or safety-related repairs.",
   },
-  {
-    q: "Does it replace a mechanic?",
-    a: "No. It helps you understand the problem, decide how urgent it is, and talk to a mechanic with confidence.",
-  },
+  mechanicQuestion,
   {
     q: "Which cars does it work with?",
     a: "Most passenger cars. You add the make, model, year, engine size and power once, and every diagnosis is tailored to it.",
@@ -170,14 +122,13 @@ const organizationJsonLd = {
   description: "AI car diagnosis for drivers: likely causes, safety and repair costs.",
 };
 
-const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-3 text-xs font-semibold tracking-widest text-blue-300 uppercase">
-    {children}
-  </p>
-);
+const lead =
+  "text-[1.15rem] leading-[1.38] tracking-[-0.026em] md:text-[clamp(1.2rem,1.6vw,1.5rem)]";
+const policyLinkClassName =
+  "flex min-h-11 items-center underline underline-offset-4 transition-colors hover:bg-ink hover:text-paper";
 
 const Landing = () => (
-  <>
+  <div className="bg-paper text-ink [--gutter:clamp(1.25rem,3vw,3.5rem)] [&_:is(a,button,summary)]:scroll-my-24">
     <JsonLd
       data={[
         appJsonLd,
@@ -186,258 +137,232 @@ const Landing = () => (
       ]}
     />
 
-    {/* Hero */}
     <section
       id={HERO_ID}
-      className="relative overflow-hidden border-b border-white/6"
+      className="scroll-mt-24 bg-accent px-(--gutter) pt-3 pb-6 text-accent-ink md:pt-5 md:pb-12"
     >
-      <div className="pointer-events-none absolute -top-48 right-0 h-[36rem] w-[36rem] rounded-full bg-blue-600/15 blur-3xl" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:py-24 lg:grid-cols-[1.2fr_1fr]">
-        <div>
-          <Eyebrow>Your AI mechanic</Eyebrow>
-          <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Know what&apos;s wrong with your car{" "}
-            <span className="by-the-sea">before the garage tells you.</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-white/70">
-            Describe the problem, answer a few quick questions, and see
-            what&apos;s likely wrong, how serious it is, and what it should cost
-            to fix.
-          </p>
-          <ProblemInput inputId={HERO_INPUT_ID} className="mt-8 max-w-xl" />
-        </div>
-        <div className="hidden lg:block">
-          <PhoneMock />
+      <h1 className="poster-headline">What’s that noise?</h1>
+      <div className={styles.heroGrid}>
+        <p className={lead}>
+          Describe what your car is doing. Find out what’s likely wrong,
+          whether it’s safe to drive and what the repair should cost.
+        </p>
+        <ProblemInput
+          inputId={HERO_INPUT_ID}
+          className={`${styles.heroInput} bg-accent p-0`}
+        />
+        <div className={styles.car}>
+          <Image
+            src="/images/car.webp"
+            alt=""
+            width={1200}
+            height={800}
+            sizes="(min-width: 768px) 54vw, 100vw"
+            className="h-auto w-full"
+            preload
+          />
+          <svg
+            viewBox="0 0 1536 1024"
+            aria-hidden
+            className="absolute inset-0 hidden size-full fill-accent stroke-ink md:block"
+            strokeWidth="7"
+          >
+            <path
+              className={styles.pinLines}
+              d="M304 486L110 155M874 400L1235 122M905 730L1230 940"
+              pathLength="1"
+              vectorEffect="non-scaling-stroke"
+              strokeWidth="2"
+            />
+            <circle cx="304" cy="486" r="13" />
+            <circle cx="874" cy="400" r="13" />
+            <circle cx="905" cy="730" r="13" />
+          </svg>
         </div>
       </div>
     </section>
 
-    {/* Sample diagnosis */}
-    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:py-24 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
+    <section className="grid items-center gap-[4vw] bg-ink px-(--gutter) py-[clamp(3rem,6vw,6rem)] text-paper md:grid-cols-[1fr_1.15fr]">
       <div>
-        <Eyebrow>Example diagnosis</Eyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          A clear answer, not just a guess.
+        <h2 className="poster-headline text-[23vw] text-accent md:text-[clamp(4rem,9.6vw,10rem)] md:leading-[0.88]">
+          Can I<br />
+          drive it?
         </h2>
-        <p className="mt-4 text-white/70">
-          This is what you get after a few questions: practical advice you can
-          act on, in plain language.
+        <p className={`mt-8 mb-6 ${lead}`}>
+          That’s the first thing we answer. Here’s an example.
         </p>
-        <p className="mt-6 rounded-xl border border-white/8 bg-white/[0.02] p-4 text-sm text-white/60">
+        <ul className="text-[1.2rem] font-semibold tracking-[-0.03em] text-rule">
+          <li className="flex items-center gap-3 py-2.5 text-paper">
+            <span className="size-[1.1rem] rounded-full bg-warning-bg" aria-hidden />
+            Drive with caution
+          </li>
+          <li className="flex items-center gap-3 py-2.5">
+            <span className="size-[1.1rem] rounded-full bg-success-bg" aria-hidden />
+            Safe to drive for now
+          </li>
+          <li className="flex items-center gap-3 py-2.5">
+            <span className="size-[1.1rem] rounded-full bg-error" aria-hidden />
+            Stop driving
+          </li>
+        </ul>
+        <p className="mt-6 max-w-lg text-base leading-[1.55] text-rule">
           DashClue gives guidance, not a professional inspection. If your
           brakes, steering or a warning light feel unsafe, stop driving and
           contact a mechanic.
         </p>
       </div>
-      <SampleDiagnosis />
+      <Reveal>
+        <SampleDiagnosis />
+      </Reveal>
     </section>
 
-    {/* How it works */}
     <section
       id="how-it-works"
-      className="scroll-mt-24 border-t border-white/6 bg-white/[0.01]"
+      className="grid scroll-mt-24 gap-8 px-(--gutter) py-[clamp(4rem,7vw,7rem)] md:grid-cols-2 md:gap-[5vw]"
     >
-      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24 sm:px-6">
-        <Eyebrow>How it works</Eyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Your diagnosis in 3 simple steps.
+      <div className="self-start md:sticky md:top-28">
+        <h2 className="section-heading text-[12.4vw] leading-[0.94] md:text-[clamp(3rem,6vw,6rem)]">
+          Three questions, tops.
         </h2>
-        <ol className="mt-12 grid gap-4 md:grid-cols-3">
-          {STEPS.map(({ icon: Icon, title, text }, i) => (
-            <li
-              key={title}
-              className="rounded-2xl border border-white/8 bg-white/[0.02] p-6"
-            >
-              <Icon className="h-6 w-6 text-blue-300" aria-hidden />
-              <h3 className="mt-4 font-medium text-white">
-                {i + 1}. {title}
-              </h3>
-              <p className="mt-2 text-sm text-white/60">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    {/* What you get */}
-    <section className="mx-auto max-w-6xl px-4 py-16 md:py-24 sm:px-6">
-      <Eyebrow>What you get</Eyebrow>
-      <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-        The answers every driver wants.
-      </h2>
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {ANSWERS.map(({ icon: Icon, title, text }) => (
-          <li
-            key={title}
-            className="rounded-2xl border border-white/8 bg-white/[0.02] p-6"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5">
-              <Icon className="h-5 w-5 text-white" aria-hidden />
-            </span>
-            <h3 className="mt-4 font-medium text-white">{title}</h3>
-            <p className="mt-2 text-sm text-white/60">{text}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    {/* Problems we cover */}
-    <section className="border-t border-white/6 bg-white/[0.01]">
-      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24 sm:px-6">
-        <Eyebrow>Problems we cover</Eyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Diagnose any car problem.
-        </h2>
-        <p className="mt-3 mb-12 text-white/70">
-          From warning lights to strange noises. Pick an area to start.
+        <p className={`mt-6 max-w-[22em] ${lead}`}>
+          Tell us what’s happening in plain words. DashClue asks up to three
+          questions, just like a mechanic, then ranks the likely causes and
+          gives you a quick check for each.
         </p>
+        <p className="mt-4 max-w-[26em] text-ink-muted">
+          You’ll get a repair cost range for the shop. For a DIY fix, you’ll
+          see the difficulty, tools and main steps.
+        </p>
+      </div>
+      <Reveal>
+        <ExampleConversation />
+      </Reveal>
+    </section>
+
+    <section className="bg-accent px-(--gutter) py-[clamp(3rem,6vw,6rem)] text-accent-ink">
+      <div className="mb-40 flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
+        <h2 className="poster-headline text-[17vw] md:text-[clamp(3.5rem,9vw,9.5rem)] md:leading-[0.88]">
+          What lit up?
+        </h2>
+        <p className={`max-w-[20em] md:max-w-[40%] lg:max-w-[20em] ${lead}`}>
+          Pick a warning and start there. No light, just a noise? Type it in
+          instead.
+        </p>
+      </div>
+      <Reveal>
         <ProblemGrid />
-      </div>
+      </Reveal>
     </section>
 
-    {/* Pricing */}
-    <section
-      id="pricing"
-      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 md:py-24 sm:px-6"
-    >
-      <Eyebrow>Pricing</Eyebrow>
-      <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-        Simple and transparent.
-      </h2>
-      <p className="mt-3 text-white/70">
-        Start for free and upgrade anytime if you need more.
-      </p>
-      <div className="mt-12 grid gap-4 md:grid-cols-2">
-        {PLANS.map((plan) => (
-          <div
-            key={plan.name}
-            className={
-              plan.highlighted
-                ? "relative rounded-2xl border border-blue-400/40 bg-gradient-to-br from-blue-500/10 to-fuchsia-500/10 p-6 sm:p-8"
-                : "rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8"
-            }
+    <section id="pricing" className="grid scroll-mt-24 md:grid-cols-[1fr_1.5fr]">
+      <h2 className="sr-only">Pricing</h2>
+      {PLANS.map((plan) => (
+        <div
+          key={plan.name}
+          className={`min-w-0 px-(--gutter) py-[clamp(3rem,5vw,5rem)] ${
+            plan.highlighted ? "bg-ink text-paper" : "bg-paper text-ink"
+          }`}
+        >
+          <h3 className="section-heading text-[clamp(1.8rem,2.6vw,2.6rem)]">
+            {plan.name}
+          </h3>
+          <p
+            className={`mt-2 mb-6 flex flex-wrap items-baseline gap-x-4 leading-[0.95] font-bold ${
+              plan.highlighted ? "text-accent" : ""
+            }`}
           >
-            {plan.highlighted && (
-              <span className="absolute -top-3 left-6 rounded-full bg-blue-500 px-3 py-1 text-xs font-semibold text-white">
-                Recommended
-              </span>
-            )}
-            <h3 className="text-lg font-semibold text-white">{plan.name}</h3>
-            <p className="mt-1 text-sm text-white/60">{plan.tagline}</p>
-            <p className="mt-5 text-4xl font-semibold text-white">
+            <span className="-ml-[0.04em] text-[36vw] tracking-[-0.075em] md:text-[clamp(6rem,14vw,14rem)]">
               {plan.price}
-              <span className="text-base font-normal text-white/50">
-                {" "}
-                / month
-              </span>
-            </p>
-            <ul className="mt-6 flex flex-col gap-2.5">
-              {plan.features.map((feature) => (
-                <li
-                  key={feature.text}
-                  className={`flex items-center gap-2 text-sm ${feature.included ? "text-white/80" : "text-white/40"}`}
-                >
-                  {feature.included ? (
-                    <Check className="h-4 w-4 text-emerald-400" aria-hidden />
-                  ) : (
-                    <X className="h-4 w-4 text-white/30" aria-hidden />
-                  )}
-                  <span className={feature.included ? "" : "line-through"}>
-                    {feature.text}
+            </span>
+            <span className={plan.highlighted ? "text-[1.4rem] tracking-tight" : "sr-only"}>
+              a month
+            </span>
+          </p>
+          <ul className="mb-7 text-[1.15rem]">
+            {plan.features.map((feature) => (
+              <li
+                key={feature.text}
+                className={`border-t py-2.5 ${
+                  plan.highlighted ? "border-paper/25" : "border-ink/20"
+                }`}
+              >
+                {feature.included ? (
+                  feature.text
+                ) : (
+                  <span className="text-ink-muted">
+                    <span aria-hidden>No {feature.text.toLowerCase()}</span>
+                    <span className="sr-only">{feature.text} (not included)</span>
                   </span>
-                  {!feature.included && (
-                    <span className="sr-only">(not included)</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <StartLink className="mt-8 w-full">
-              Start free diagnosis
-            </StartLink>
-            {plan.highlighted && (
-              <p className="mt-3 text-center text-xs text-white/50">
-                Start free, upgrade anytime. 14-day refund on your first
-                payment.
-              </p>
-            )}
-          </div>
-        ))}
-      </div>
+                )}
+              </li>
+            ))}
+          </ul>
+          <StartLink variant={plan.highlighted ? "primary" : "outline"}>
+            Start free diagnosis
+          </StartLink>
+          {plan.highlighted && (
+            <p className="mt-4 text-base text-rule">
+              Start free, upgrade anytime. 14-day refund on your first payment.
+            </p>
+          )}
+        </div>
+      ))}
     </section>
 
-    {/* FAQ */}
     <section
       id="faq"
-      className="scroll-mt-24 border-t border-white/6 bg-white/[0.01]"
+      className="scroll-mt-24 px-(--gutter) py-[clamp(3.5rem,6vw,6rem)]"
     >
-      <div className="mx-auto max-w-4xl px-4 py-16 md:py-24 sm:px-6">
-        <Eyebrow>FAQ</Eyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Got questions?
-        </h2>
-        <div className="mt-12 flex flex-col gap-3">
-          {FAQ.map(({ q, a }) => (
-            <details
-              key={q}
-              className="group rounded-xl border border-white/8 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-white [&::-webkit-details-marker]:hidden">
-                {q}
-                <span
-                  aria-hidden
-                  className="text-xl leading-none text-white/50 transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-white/70">{a}</p>
-            </details>
-          ))}
+      <h2 className="section-heading mb-40 text-[clamp(2.6rem,6vw,6rem)]">
+        Fair questions
+      </h2>
+      <div className="grid items-start md:grid-cols-[1fr_1.25fr] md:gap-[4vw]">
+        <details open className="rounded-sm border-2 border-ink p-6 lg:p-8">
+          <summary className="section-heading flex min-h-11 cursor-pointer list-none items-center text-[clamp(1.8rem,2.6vw,2.5rem)] hover:underline [&::-webkit-details-marker]:hidden">
+            {mechanicQuestion.q}
+          </summary>
+          <p className="mt-4">{mechanicQuestion.a}</p>
+        </details>
+        <div>
+          <div className="divide-y divide-rule">
+            {FAQ.filter((item) => item !== mechanicQuestion).map(({ q, a }) => (
+              <details key={q} className="group">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl leading-snug font-bold tracking-[-0.035em] hover:underline md:group-first:pt-0 lg:text-[1.35rem] [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <Plus className="size-5 shrink-0 group-open:hidden" aria-hidden />
+                  <Minus className="hidden size-5 shrink-0 group-open:block" aria-hidden />
+                </summary>
+                <p className="max-w-prose pb-5 text-ink-muted">{a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-5 text-base font-medium">
+            <Link href="/terms" className={policyLinkClassName}>
+              Terms
+            </Link>
+            <Link href="/privacy" className={policyLinkClassName}>
+              Privacy Policy
+            </Link>
+            <Link href="/refund-policy" className={policyLinkClassName}>
+              Refund Policy
+            </Link>
+          </div>
         </div>
-        <p className="mt-6 text-sm text-white/60">
-          More details in our{" "}
-          <Link
-            href="/terms"
-            className="underline underline-offset-2 hover:text-white"
-          >
-            Terms
-          </Link>
-          ,{" "}
-          <Link
-            href="/privacy"
-            className="underline underline-offset-2 hover:text-white"
-          >
-            Privacy Policy
-          </Link>{" "}
-          and{" "}
-          <Link
-            href="/refund-policy"
-            className="underline underline-offset-2 hover:text-white"
-          >
-            Refund Policy
-          </Link>
-          .
-        </p>
       </div>
     </section>
 
-    {/* Final CTA */}
     <section
       id={FINAL_CTA_ID}
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24"
+      className="scroll-mt-24 bg-accent px-(--gutter) py-[clamp(3rem,5vw,5rem)] text-accent-ink"
     >
-      <div className="grid items-center gap-8 rounded-3xl bg-gradient-to-br from-blue-600 via-blue-500 to-fuchsia-500 p-6 sm:p-12 lg:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Find out what&apos;s wrong with your car now.
-          </h2>
-          <p className="mt-3 text-white/90">
-            Type your problem and get a diagnosis in about 2 minutes.
-          </p>
-        </div>
-        <div className="rounded-2xl bg-black/70 p-4 backdrop-blur-sm">
-          <ProblemInput />
-        </div>
+      <h2 className="poster-headline text-[18vw] leading-[0.9]">
+        Get a clue.
+      </h2>
+      <div className="grid gap-5 pt-40 md:grid-cols-2 md:gap-8">
+        <p className={`${lead} md:pt-24`}>
+          Type the problem. Get an answer in about 2 minutes.
+        </p>
+        <ProblemInput className="bg-accent p-0" />
       </div>
     </section>
 
@@ -446,7 +371,7 @@ const Landing = () => (
       heroId={HERO_ID}
       inputId={HERO_INPUT_ID}
     />
-  </>
+  </div>
 );
 
 export default Landing;

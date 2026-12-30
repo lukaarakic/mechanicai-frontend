@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import Link from "next/link";
-import Button from "@/app/components/ui/Button";
+import Button, { ButtonLink } from "@/app/components/ui/Button";
 import { verifyAccountAction } from "@/app/lib/actions/auth/verify-account";
 
 // Verifies from the browser instead of while rendering the page: mail scanners
@@ -33,31 +32,26 @@ const VerifyAccount = ({ verificationKey }: { verificationKey: string }) => {
 
   if (!error) {
     return (
-      <p role="status" className="text-center text-sm text-white/50">
+      <p role="status" className="section-heading text-[2rem]">
         Verifying your email…
       </p>
     );
   }
 
   return (
-    <div className="text-center">
-      <h1 className="text-base font-semibold text-white">
+    <div>
+      <h1 className="section-heading text-balance">
         {error === "invalid"
           ? "This link no longer works"
           : "We couldn't verify your email"}
       </h1>
-      <p role="alert" className="mt-1.5 mb-6 text-sm text-white/50">
+      <p role="alert" className="my-5 rounded-sm bg-error px-4 py-3 text-base font-medium text-paper">
         {error === "invalid"
           ? "It may have been used already. Try logging in. If your email still needs verifying, you can get a new link there."
           : "Something went wrong on our side. Please try again."}
       </p>
       {error === "invalid" ? (
-        <Link
-          href="/login"
-          className="text-sm text-white/70 underline underline-offset-2 hover:text-white"
-        >
-          Go to log in
-        </Link>
+        <ButtonLink href="/login">Go to log in</ButtonLink>
       ) : (
         <Button
           onClick={() => {

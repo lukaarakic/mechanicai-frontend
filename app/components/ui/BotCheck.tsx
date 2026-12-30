@@ -82,7 +82,7 @@ const TurnstileWidget = ({
 
     const id = turnstile.render(containerRef.current, {
       sitekey: siteKey,
-      theme: "auto",
+      theme: "light",
     });
     return () => {
       if (id) turnstile.remove(id);

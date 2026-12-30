@@ -1,8 +1,9 @@
 "use client";
 
+import { PRO_PRICE } from "@/app/lib/site";
 import Markdown, { Components } from "react-markdown";
 import MessageForm from "./MessageForm";
-import LogoWhite from "@/app/assets/logo-white.svg";
+import { Clock3 } from "lucide-react";
 import {
   useEffect,
   useOptimistic,
@@ -12,7 +13,7 @@ import {
 } from "react";
 import { ChatMessagesProps, Message, SendMessageState } from "@/app/types/chat";
 import { QUESTIONS_BEFORE_DIAGNOSIS } from "@/app/lib/validations/chat-validation";
-import Avatar from "@/app/components/ui/Avatar";
+import { cn } from "@/app/lib/cn";
 import { ButtonLink } from "@/app/components/ui/Button";
 import DiagnosisCard from "@/app/components/chat/DiagnosisCard";
 
@@ -24,7 +25,7 @@ const markdownComponents: Components = {
       {...props}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className="underline underline-offset-2 hover:text-white"
+      className="underline underline-offset-2"
     />
   ),
 };
@@ -38,7 +39,6 @@ const scrollToBottom = (el: HTMLElement | null, behavior: ScrollBehavior) => {
 const ChatMessages = ({
   messages,
   messagesRemaining,
-  user,
   sendMessage,
   footer,
 }: ChatMessagesProps) => {
@@ -104,65 +104,60 @@ const ChatMessages = ({
 
   return (
     <>
-      <div ref={listRef} aria-live="polite" className="flex flex-col">
+      <div
+        ref={listRef}
+        aria-live="polite"
+        className="flex flex-col gap-4 py-4 sm:gap-[1.3rem] sm:py-[1.3rem]"
+      >
         {optimisticMessages.map((message) => (
           <div
             key={message.id}
             ref={message.id === lastMessage?.id ? lastMessageRef : undefined}
-            // Clears the sticky chat header when scrolled into view.
-            className="flex scroll-mt-16 flex-col gap-4 py-8"
+            // Clear the sticky header and leave room for context on the public page.
+            className={cn(
+              "flex scroll-mt-[var(--chat-offset,6.5rem)] flex-col",
+              // A sent message gets a new id once it is saved, so only its
+              // first appearance animates.
+              message.id === lastMessage?.id &&
+                (message.role === "assistant" || isPending) &&
+                "rise-in",
+            )}
           >
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center justify-center h-8 w-8 rounded-lg border border-white/10 bg-white/5 overflow-hidden">
-                  {message.role === "user" ? (
-                    <Avatar
-                      src={user.avatar}
-                      name={user.first_name}
-                      size={28}
-                    />
-                  ) : (
-                    <LogoWhite className="w-6 h-6" />
-                  )}
-                </div>
-                <span className="text-xs text-white/30">
-                  {message.role === "user" ? "You" : "DashClue"}
-                </span>
+            <span className="sr-only">
+              {message.role === "user" ? "You" : "DashClue"}
+            </span>
+            {message.diagnosis ? (
+              <DiagnosisCard diagnosis={message.diagnosis} />
+            ) : (
+              <div
+                className={cn(
+                  "markdown leading-[1.45]",
+                  message.role === "user"
+                    ? [
+                        "max-w-[88%] self-end rounded-sm bg-ink px-3.5 py-2.5 text-base text-paper",
+                        "sm:max-w-[75%] sm:px-[1.1rem] sm:py-[0.8rem] sm:text-lg",
+                        "[&_a]:text-paper [&_a:hover]:bg-paper [&_a:hover]:text-ink",
+                        "[&_blockquote]:border-paper [&_blockquote]:text-paper",
+                      ]
+                    : "max-w-[38rem] text-[1.0625rem] sm:text-[1.2rem]",
+                )}
+              >
+                <Markdown components={markdownComponents}>
+                  {message.content}
+                </Markdown>
               </div>
-
-              {message.diagnosis ? (
-                <div className="sm:ml-9">
-                  <DiagnosisCard diagnosis={message.diagnosis} />
-                </div>
-              ) : (
-                <div className="ml-9 rounded-2xl rounded-tl-sm border border-white/[0.06] bg-white/[0.03] px-4 py-4">
-                  <div className="markdown max-w-none break-words text-sm text-white/80">
-                    <Markdown components={markdownComponents}>
-                      {message.content}
-                    </Markdown>
-                  </div>
-                </div>
-              )}
-            </div>
+            )}
           </div>
         ))}
 
         {isPending && (
-          <div className="flex flex-col gap-2" role="status">
-            <div className="flex items-center gap-2">
-              <div className="flex items-center justify-center h-8 w-8 rounded-lg border border-white/10 bg-white/5">
-                <LogoWhite className="w-6 h-6" />
-              </div>
-              <span className="text-xs text-white/30">DashClue</span>
-            </div>
-            <div className="ml-9 rounded-2xl rounded-tl-sm border border-white/[0.06] bg-white/[0.03] px-4 py-4">
-              <span className="sr-only">DashClue is typing…</span>
-              <div className="flex gap-1 items-center h-5">
-                <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-bounce [animation-delay:0ms]" />
-                <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-bounce [animation-delay:150ms]" />
-                <span className="h-1.5 w-1.5 rounded-full bg-white/30 animate-bounce [animation-delay:300ms]" />
-              </div>
-            </div>
+          <div
+            className="rise-in flex items-center gap-2 text-base font-semibold"
+            role="status"
+          >
+            <Clock3 className="size-5 shrink-0 animate-[spin_2.5s_linear_infinite]" aria-hidden />
+            <span className="sr-only">DashClue is typing…</span>
+            <span aria-hidden>DashClue is thinking…</span>
           </div>
         )}
       </div>
@@ -170,11 +165,18 @@ const ChatMessages = ({
       {footer ? (
         footer
       ) : limitReached ? (
-        <div className="sticky bottom-0 mt-auto flex flex-col items-center gap-3 bg-black/80 pb-6 pt-4 text-center backdrop-blur-sm">
-          <p className="text-sm text-white/50">
-            You&apos;ve used all free messages in this chat.
-          </p>
-          <ButtonLink href="/settings/subscription">Upgrade to Pro</ButtonLink>
+        <div className="section-rule sticky bottom-0 mt-auto flex flex-col gap-3 bg-paper py-4 sm:flex-row sm:items-center sm:justify-between sm:py-5">
+          <div>
+            <p className="text-lg leading-tight font-bold tracking-tight">
+              You&apos;ve used all free messages in this chat.
+            </p>
+            <p className="mt-1 text-base text-ink-muted">
+              Keep asking questions with Pro for {PRO_PRICE} a month.
+            </p>
+          </div>
+          <ButtonLink href="/settings/subscription" className="shrink-0">
+            Upgrade to Pro
+          </ButtonLink>
         </div>
       ) : (
         <MessageForm

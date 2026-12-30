@@ -1,190 +1,180 @@
-import {
-  OctagonAlert,
-  ShieldAlert,
-  ShieldCheck,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
-import LogoWhite from "@/app/assets/logo-white.svg";
+import { Minus, OctagonAlert, Plus } from "lucide-react";
+import LogoDark from "@/app/assets/logo-dark.svg";
 import type { Diagnosis } from "@/app/types/chat";
-
-const SEVERITY_STYLE: Record<Diagnosis["severity"], string> = {
-  Low: "bg-emerald-500/15 text-emerald-300",
-  Moderate: "bg-amber-500/15 text-amber-300",
-  High: "bg-orange-500/15 text-orange-300",
-  Critical: "bg-red-500/15 text-red-300",
-};
 
 const DRIVE_SAFETY: Record<
   Diagnosis["drive_safety"],
-  { label: string; icon: LucideIcon; className: string }
+  { label: string; className: string }
 > = {
-  safe: { label: "Safe to drive for now", icon: ShieldCheck, className: "text-emerald-300" },
-  caution: { label: "Drive with caution", icon: ShieldAlert, className: "text-amber-300" },
-  stop: { label: "Stop driving", icon: OctagonAlert, className: "text-red-300" },
+  safe: {
+    label: "Safe to drive for now",
+    className: "bg-success-bg text-success",
+  },
+  caution: {
+    label: "Drive with caution",
+    className: "bg-warning-bg text-warning",
+  },
+  stop: {
+    label: "Stop driving",
+    className: "bg-error text-paper",
+  },
 };
 
-const LIKELIHOOD_STYLE: Record<Diagnosis["causes"][number]["likelihood"], string> = {
-  High: "bg-red-500/15 text-red-300",
-  Medium: "bg-amber-500/15 text-amber-300",
-  Low: "bg-white/10 text-white/70",
-};
-
-const DIY: Record<Diagnosis["diy"]["verdict"], { label: string; className: string }> = {
-  yes: { label: "Yes, it's a reasonable DIY job", className: "text-emerald-300" },
-  maybe: { label: "Possible with some experience", className: "text-amber-300" },
-  no: { label: "Leave this one to a mechanic", className: "text-white/80" },
+const DIY: Record<Diagnosis["diy"]["verdict"], string> = {
+  yes: "Yes, it's a reasonable DIY job",
+  maybe: "Possible with some experience",
+  no: "Leave this one to a mechanic",
 };
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-const Panel = ({
-  title,
-  className = "",
-  children,
-}: {
-  title: string;
-  className?: string;
-  children: React.ReactNode;
-}) => (
-  <div className={`rounded-xl border border-white/6 bg-white/[0.02] p-4 ${className}`}>
-    <h4 className="text-sm font-medium text-white">{title}</h4>
-    {children}
-  </div>
-);
-
-// The diagnosis as a card: shown in the chat for the reply that diagnoses the
-// problem, and on the landing page with sample data.
 const DiagnosisCard = ({ diagnosis }: { diagnosis: Diagnosis }) => {
   const safety = DRIVE_SAFETY[diagnosis.drive_safety];
-  const SafetyIcon = safety.icon;
   const diy = DIY[diagnosis.diy.verdict];
-  const [mainCost, ...otherCosts] = diagnosis.costs;
+  const [mainCost] = diagnosis.costs;
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0b0b0b] p-4 shadow-2xl shadow-black/50 sm:p-6">
-      <div className="flex items-center gap-2 text-xs text-white/60">
-        <LogoWhite className="h-5 w-5" aria-hidden />
-        DashClue diagnosis
+    <div className="@container w-full min-w-0 overflow-hidden rounded-sm border-2 border-ink bg-paper text-left text-base leading-[1.55] wrap-anywhere text-ink">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-4 @lg:px-7 @lg:py-5 ${safety.className}`}
+      >
+        <h3 className="flex items-center gap-2 text-[clamp(1.9rem,5.25cqw,3.2rem)] leading-[1.02] font-bold tracking-[-0.055em]">
+          {diagnosis.drive_safety === "stop" && (
+            <OctagonAlert aria-hidden className="size-[0.95em] shrink-0" />
+          )}
+          {safety.label}
+        </h3>
+        <span className="font-semibold @lg:rounded-sm @lg:border-2 @lg:border-current @lg:px-3.5 @lg:py-1 @lg:text-lg @lg:font-bold">
+          <span className="@lg:sr-only">Severity: </span>
+          {diagnosis.severity}
+        </span>
       </div>
 
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h3 className="text-lg font-semibold text-white">{diagnosis.summary}</h3>
-          <p className="mt-1 text-sm text-white/60">{diagnosis.vehicle}</p>
-        </div>
-        <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
-          <span
-            className={`rounded-md px-2 py-1 text-xs font-semibold ${SEVERITY_STYLE[diagnosis.severity]}`}
-          >
-            Severity: {diagnosis.severity}
-          </span>
-          <span className={`inline-flex items-center gap-1 text-xs ${safety.className}`}>
-            <SafetyIcon className="h-3.5 w-3.5" aria-hidden />
-            {safety.label}
-          </span>
-        </div>
-      </div>
-
-      {diagnosis.safety_note && (
-        <p
-          className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
-            diagnosis.drive_safety === "stop"
-              ? "border-red-500/30 bg-red-500/10 text-red-100"
-              : "border-white/6 bg-white/[0.02] text-white/70"
-          }`}
-        >
-          {diagnosis.safety_note}
-        </p>
-      )}
-
-      {/* Full width with the causes side by side, so a long list doesn't make
-          one tall column next to two short boxes. */}
-      <Panel title="Most likely causes" className="mt-4">
-        <ol className="mt-3 grid gap-x-6 gap-y-4 md:grid-cols-2">
-          {diagnosis.causes.map((cause, i) => (
-            <li key={cause.name} className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs text-white/70">
-                {i + 1}
-              </span>
-              <div>
-                <p className="flex flex-wrap items-center gap-2 text-sm text-white">
-                  {cause.name}
-                  <span
-                    className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${LIKELIHOOD_STYLE[cause.likelihood]}`}
-                  >
-                    {cause.likelihood}
-                  </span>
+      <div className="px-4 @lg:px-7">
+        <div className="py-4 @lg:py-6">
+          <div className="flex flex-col gap-4 @lg:flex-row @lg:gap-6">
+            <div className="min-w-0 @lg:flex-[1.4]">
+              <h4 className="text-[1.6rem] leading-[1.15] font-bold tracking-[-0.04em]">
+                {diagnosis.summary}
+              </h4>
+              <p className="mt-1.5 text-ink-muted">{diagnosis.vehicle}</p>
+            </div>
+            {mainCost && (
+              <div className="min-w-0 @lg:flex-1">
+                <p className="text-ink-muted">Estimated repair cost</p>
+                <p className="text-[1.9rem] leading-[1.15] font-bold tracking-[-0.045em]">
+                  {usd(mainCost.low)} – {usd(mainCost.high)}
                 </p>
-                {cause.detail && (
-                  <p className="mt-0.5 text-sm text-white/60">{cause.detail}</p>
-                )}
-                {cause.check && (
-                  <p className="mt-1.5 text-sm text-white/60">
-                    <span className="text-white/80">Quick check:</span> {cause.check}
-                  </p>
-                )}
+                <p className="text-ink-muted">{mainCost.repair}</p>
               </div>
-            </li>
-          ))}
-        </ol>
-      </Panel>
+            )}
+          </div>
+          {diagnosis.safety_note && (
+            <p className="mt-4 border-t border-rule pt-4 font-medium">
+              {diagnosis.safety_note}
+            </p>
+          )}
+        </div>
 
-      {/* Grid rows stretch both boxes to the taller one, so their bottoms line up.
-          Open DIY steps make that box much taller, so stop stretching then. */}
-      <div className="mt-3 grid gap-3 md:grid-cols-2 md:has-[details[open]]:items-start">
-        <Panel title="Can you fix it yourself?">
-          <p className={`mt-2 inline-flex items-center gap-1.5 text-sm ${diy.className}`}>
-            <Wrench className="h-4 w-4" aria-hidden />
-            {diy.label}
-          </p>
-          <p className="mt-1 text-sm text-white/60">
-            Difficulty: {diagnosis.diy.difficulty}.
-            {diagnosis.diy.summary && ` ${diagnosis.diy.summary}`}
-          </p>
+        <div className="section-rule">
+          <h4 className="sr-only">Most likely causes</h4>
+          <ol className="divide-y divide-rule">
+            {diagnosis.causes.map((cause, i) => (
+              <li
+                key={cause.name}
+                className="grid grid-cols-[1.6rem_1fr] items-baseline gap-x-3 gap-y-2 py-4 @lg:grid-cols-[2rem_1fr_auto]"
+              >
+                <span className="text-lg font-bold">{i + 1}</span>
+                <div>
+                  <p className="text-[1.2rem] leading-snug font-bold tracking-[-0.03em]">
+                    {cause.name}
+                  </p>
+                  {cause.detail && (
+                    <p className="mt-1 text-ink-muted">{cause.detail}</p>
+                  )}
+                  {cause.check && (
+                    <p className="mt-2">
+                      <span className="font-bold">Quick check:</span> {cause.check}
+                    </p>
+                  )}
+                </div>
+                <span className="col-start-2 text-ink-muted @lg:col-start-3">
+                  {cause.likelihood} likelihood
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="section-rule py-5">
+          <h4 className="text-2xl leading-tight font-bold tracking-[-0.04em]">
+            Can you fix it yourself?
+          </h4>
+          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <p className="text-lg font-bold tracking-tight">{diy}</p>
+            <p className="text-ink-muted">
+              Difficulty: {diagnosis.diy.difficulty}
+            </p>
+          </div>
+          {diagnosis.diy.summary && (
+            <p className="mt-1 text-ink-muted">{diagnosis.diy.summary}</p>
+          )}
           {diagnosis.diy.steps.length > 0 && (
-            <details className="group mt-3">
-              <summary className="cursor-pointer text-sm text-blue-300 hover:text-blue-200">
-                <span className="group-open:hidden">Show the steps</span>
-                <span className="hidden group-open:inline">Hide the steps</span>
+            <details className="group/steps mt-4">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-sm border-2 border-ink px-4 py-2 font-bold transition-colors duration-150 hover:bg-ink hover:text-paper [&::-webkit-details-marker]:hidden">
+                <span className="group-open/steps:hidden">Show the steps</span>
+                <span className="hidden group-open/steps:inline">Hide the steps</span>
+                <Plus className="size-5 group-open/steps:hidden" aria-hidden />
+                <Minus className="hidden size-5 group-open/steps:block" aria-hidden />
               </summary>
-              <ol className="mt-2 list-decimal pl-5 text-sm text-white/70 marker:text-white/40">
-                {diagnosis.diy.steps.map((step) => (
-                  <li key={step} className="mb-1">
+              <ol className="divide-y divide-rule">
+                {diagnosis.diy.steps.map((step, i) => (
+                  <li key={step} className="flex gap-3 py-3 last:pb-0">
+                    <span className="w-6 shrink-0 font-bold">{i + 1}</span>
                     {step}
                   </li>
                 ))}
               </ol>
             </details>
           )}
-        </Panel>
+        </div>
 
         {mainCost && (
-          <Panel title="Estimated repair cost" className="flex flex-col">
-            <p className="mt-2 text-2xl font-semibold text-white">
-              {usd(mainCost.low)} – {usd(mainCost.high)}
-            </p>
-            <p className="mt-1 text-sm text-white/60">
-              {mainCost.repair}
-              {mainCost.note && `: ${mainCost.note}`}
-            </p>
-            {otherCosts.length > 0 && (
-              <ul className="mt-3 flex flex-col gap-1.5 border-t border-white/6 pt-3 text-sm">
-                {otherCosts.map((cost) => (
-                  <li key={cost.repair} className="flex justify-between gap-3">
-                    <span className="text-white/60">{cost.repair}</span>
-                    <span className="shrink-0 text-white/80">
-                      {usd(cost.low)} – {usd(cost.high)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
+          <div className="section-rule py-5">
+            <h4 className="text-2xl leading-tight font-bold tracking-[-0.04em]">
+              Repair estimates
+            </h4>
+            <ul className="divide-y divide-rule">
+              {diagnosis.costs.map((cost, i) => (
+                <li
+                  key={cost.repair}
+                  className="grid items-baseline gap-x-6 gap-y-1 py-3 last:pb-0 @lg:grid-cols-[1fr_auto]"
+                >
+                  <div>
+                    <p className="font-semibold">{cost.repair}</p>
+                    {i === 0 && cost.note && (
+                      <p className="mt-1 text-ink-muted">{cost.note}</p>
+                    )}
+                  </div>
+                  <span className="text-lg font-bold tracking-tight tabular-nums">
+                    {usd(cost.low)} – {usd(cost.high)}
+                  </span>
+                </li>
+              ))}
+            </ul>
             {diagnosis.cost_note && (
-              <p className="mt-auto pt-3 text-xs text-white/40">{diagnosis.cost_note}</p>
+              <p className="mt-3 border-t border-rule pt-3 text-ink-muted">
+                {diagnosis.cost_note}
+              </p>
             )}
-          </Panel>
+          </div>
         )}
+
+        <div className="flex items-center gap-2 border-t border-rule py-3">
+          <LogoDark className="size-7" aria-hidden />
+          <span className="font-bold tracking-tight">DashClue</span>
+          <span className="text-ink-muted">Diagnosis</span>
+        </div>
       </div>
     </div>
   );

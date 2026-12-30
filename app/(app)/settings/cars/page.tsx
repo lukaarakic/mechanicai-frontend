@@ -18,40 +18,32 @@ const CarSettings = async () => {
 
   return (
     <div className="flex flex-col">
-      <div className="mb-8 pb-6 border-b border-white/6">
-        <p className="text-base font-medium text-white">My Cars</p>
-        <p className="text-sm text-white/40 mt-0.5">
-          Manage the vehicles linked to your account.
-        </p>
-      </div>
-
-      <Section
-        title="Your vehicles"
-        description="Remove cars you no longer drive."
-      >
+      <Section title="Your cars">
         {cars.length === 0 ? (
-          <p className="text-sm text-white/20">No cars added yet.</p>
+          <p className="text-base text-ink-muted">No cars added yet.</p>
         ) : (
-          <div className="flex flex-col gap-3">
+          <ul className="divide-y divide-rule">
             {cars.map((car: Car) => (
-              <RemoveCarForm key={car.id} car={car} />
+              <li key={car.id} className="py-5 first:pt-0 last:pb-0">
+                <RemoveCarForm car={car} />
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </Section>
 
       <Section
-        title="Add a vehicle"
+        title="Add a car"
         description={
           canAddCar
-            ? "Add a new car to your account."
+            ? "Engine size and power are optional."
             : "The free plan includes one car. Upgrade to Pro to add more."
         }
       >
         {canAddCar ? (
           <AddCar />
         ) : (
-          <ButtonLink href="/settings/subscription" className="w-fit">
+          <ButtonLink href="/settings/subscription" className="w-full sm:w-fit">
             Upgrade to Pro
           </ButtonLink>
         )}

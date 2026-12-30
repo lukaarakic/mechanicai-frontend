@@ -1,42 +1,13 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  ArrowUpDown,
-  BatteryCharging,
-  CircleDot,
-  CircleQuestionMark,
-  Cog,
-  Disc3,
-  Fuel,
-  Navigation,
-  Radar,
-  Settings2,
-  Thermometer,
-  Wind,
-  Zap,
-} from "lucide-react";
 import { savePendingProblem } from "@/app/lib/pending-problem";
 import { startHref } from "@/app/lib/signup-path";
+import WarningLight, { warningNames } from "./WarningLight";
+import styles from "./Landing.module.css";
 
-const PROBLEMS = [
-  { label: "Brakes", icon: Disc3 },
-  { label: "Engine", icon: Cog },
-  { label: "Battery", icon: BatteryCharging },
-  { label: "Cooling", icon: Thermometer },
-  { label: "Electrical", icon: Zap },
-  { label: "Suspension", icon: ArrowUpDown },
-  { label: "Steering", icon: Navigation },
-  { label: "Transmission", icon: Settings2 },
-  { label: "Fuel system", icon: Fuel },
-  { label: "Exhaust", icon: Wind },
-  { label: "Tires", icon: CircleDot },
-  { label: "Sensors", icon: Radar },
-  { label: "Something else", icon: CircleQuestionMark },
-];
-
-// Each tile starts a diagnosis with the area pre-filled.
+// Each area starts a diagnosis with the area pre-filled.
 const ProblemGrid = () => {
   const router = useRouter();
   const pathname = usePathname();
@@ -51,26 +22,37 @@ const ProblemGrid = () => {
   };
 
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-      {PROBLEMS.map(({ label, icon: Icon }) => (
-        <li key={label}>
-          <button
-            type="button"
-            onClick={() => start(label)}
-            className="group flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.02] px-4 py-4 text-left text-sm text-white/80 transition-colors hover:border-white/20 hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+    <>
+      <ul
+        data-reveal="lights"
+        className={`${styles.lights} grid grid-cols-3 rounded-sm bg-ink p-2 text-paper md:grid-cols-6 lg:p-6`}
+      >
+        {warningNames.map((label, i) => (
+          <li
+            key={label}
+            className="min-w-0"
+            style={{ "--light": i } as CSSProperties}
           >
-            <span className="flex items-center gap-3">
-              <Icon className="h-5 w-5 text-white/60" aria-hidden />
+            <button
+              type="button"
+              onClick={() => start(label)}
+              className="relative grid size-full cursor-pointer justify-items-center gap-3 rounded-sm px-0.5 py-[1.1rem] text-[clamp(0.75rem,3.8vw,0.95rem)] font-semibold tracking-tight wrap-anywhere transition-colors focus-visible:z-10 md:text-[clamp(0.875rem,1.55vw,1.1rem)] lg:pt-8 lg:pb-6"
+            >
+              <WarningLight name={label} />
               {label}
-            </span>
-            <ArrowRight
-              className="h-4 w-4 text-white/30 transition-transform group-hover:translate-x-0.5 group-hover:text-white/70"
-              aria-hidden
-            />
-          </button>
-        </li>
-      ))}
-    </ul>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        onClick={() => start("Something else")}
+        className="mt-4 min-h-11 cursor-pointer rounded-sm text-left text-xl font-semibold tracking-[-0.03em] transition-colors hover:bg-ink hover:text-paper"
+      >
+        Something else?{" "}
+        <span className="underline underline-offset-4">Describe it in your own words</span>
+      </button>
+    </>
   );
 };
 

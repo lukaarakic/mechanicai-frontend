@@ -1,9 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import { Inter } from "next/font/google";
 import { useEffect } from "react";
-import WhiteLogo from "@/app/assets/logo-white.svg";
+import LogoDark from "@/app/assets/logo-dark.svg";
+import Button, { ButtonLink } from "./components/ui/Button";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export default function Error({
   error,
@@ -17,59 +20,33 @@ export default function Error({
   }, [error]);
 
   return (
-    <html lang="en">
-      <body className="bg-black">
-        <div className="relative flex min-h-dvh flex-col items-center justify-center gap-6 px-4 py-12">
-          <div
-            className="pointer-events-none fixed inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage:
-                "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
-          />
-          <div className="pointer-events-none fixed left-1/2 top-1/3 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.03] blur-3xl" />
-
-          <div className="relative w-full max-w-sm">
-            <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
-            <div className="relative rounded-2xl border border-white/10 bg-[#0a0a0a] p-8 shadow-2xl shadow-black/60">
-              <WhiteLogo className="mb-6 h-8 w-8" />
-
-              <div className="flex flex-col items-center gap-4">
-                <h1 className="text-2xl font-semibold text-white">
-                  Something went wrong
-                </h1>
-                <p className="max-w-xs text-sm text-white/40">
-                  An unexpected error occurred. You can try again or go back
-                  home.
-                </p>
-
-                {error.message && process.env.NODE_ENV === "development" && (
-                  <div className="w-full rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3 text-left">
-                    <code className="text-sm text-red-400/80">
-                      {error.message}
-                    </code>
-                  </div>
-                )}
-
-                <div className="flex items-center gap-3">
-                  <Link
-                    href="/dashboard"
-                    className="rounded-xl border border-white/10 bg-white/[0.05] px-5 py-2.5 text-sm font-medium text-white/80 transition hover:bg-white/[0.08] hover:text-white"
-                  >
-                    Go home
-                  </Link>
-                  <button
-                    onClick={reset}
-                    className="cursor-pointer rounded-xl bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:bg-white/90"
-                  >
-                    Try again
-                  </button>
-                </div>
-              </div>
-            </div>
+    <html lang="en" className={inter.variable}>
+      <body className="antialiased">
+        <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center px-5 py-12">
+          <div className="mb-5 flex items-center gap-2 text-[1.6rem] font-extrabold tracking-[-0.05em]">
+            <LogoDark className="size-[2.4rem]" aria-hidden />
+            DashClue
           </div>
-        </div>
+          <h1 className="section-rule section-heading pt-5">
+            Something went wrong
+          </h1>
+          <p role="alert" className="my-5 rounded-sm bg-error px-4 py-3 text-paper">
+            An unexpected error occurred. You can try again or go back home.
+          </p>
+
+          {error.message && process.env.NODE_ENV === "development" && (
+            <code className="mb-5 text-base wrap-anywhere text-ink-muted">
+              {error.message}
+            </code>
+          )}
+
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/dashboard" variant="outline">
+              Go home
+            </ButtonLink>
+            <Button onClick={reset}>Try again</Button>
+          </div>
+        </main>
       </body>
     </html>
   );

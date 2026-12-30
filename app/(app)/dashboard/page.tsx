@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "../../components/ui/Button";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import LogoDark from "@/app/assets/logo-dark.svg";
+import { ButtonLink } from "../../components/ui/Button";
 import { getUser } from "../../lib/get-user";
 import { getGuestToken } from "../../lib/guest-chat";
 import HistoryList from "../../components/history/HistoryList";
@@ -25,39 +28,66 @@ const Index = async () => {
     : latest
       ? [latest]
       : [];
+  const remaining = user.free_chats_remaining;
 
   return (
-    <div className="flex min-h-full w-full flex-col items-center justify-center px-6 py-10">
+    <div className="@container w-full max-w-6xl px-[clamp(1.25rem,4vw,3.5rem)] pb-12 text-ink md:pb-16">
       <PendingProblemRedirect />
-      <div className="pointer-events-none fixed left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.02] blur-3xl" />
 
-      <div className="relative text-center mb-12">
-        <h1 className="by-the-sea mb-3 text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
-          {user.first_name ? `Hi there, ${user.first_name}.` : "Hi there."}
-        </h1>
-        <p className="text-lg text-white/40">
-          What would you like to fix today?
-        </p>
+      <div className="flex min-h-16 items-center gap-2 border-b-2 border-ink text-2xl font-extrabold tracking-[-0.05em] md:hidden">
+        <LogoDark className="size-8" aria-hidden />
+        DashClue
       </div>
 
-      <ButtonLink href="/chat" className="mb-16">
-        Start a new diagnostic
-      </ButtonLink>
-
-      <div className="w-full max-w-3xl">
-        <p className="mb-3 text-xs font-medium uppercase tracking-widest text-white/30">
-          Recent
+      <header className="py-9 md:py-14 xl:py-16">
+        <h1 className="section-heading text-[clamp(3rem,9cqw,5rem)] tracking-[-0.06em]">
+          {user.first_name ? `Hi, ${user.first_name}.` : "Hi there."}
+        </h1>
+        <p className="mt-4 max-w-xl text-lg leading-snug tracking-tight text-pretty md:text-xl">
+          Describe what your car is doing to see likely causes, whether
+          it&apos;s safe to drive and what repairs could cost.
         </p>
 
-        {user.subscribed ? (
-          <HistoryList solutions={chats} />
-        ) : (
-          <div className="flex flex-col gap-3">
-            {chats.length > 0 && <HistoryList solutions={chats} />}
-            <LockedHistory />
+        <ButtonLink
+          href="/chat"
+          className="mt-6 min-h-14 w-full justify-between gap-3 px-5 text-lg tracking-tight sm:w-auto sm:gap-12 sm:px-6 sm:text-xl"
+        >
+          Start a new diagnostic
+          <ArrowRight className="size-6 shrink-0" aria-hidden />
+        </ButtonLink>
+
+        {!user.subscribed && remaining !== null && (
+          <div className="mt-3 text-base text-ink-muted">
+            <p>
+              <strong className="text-ink">
+                {remaining} free {remaining === 1 ? "diagnostic" : "diagnostics"}
+              </strong>{" "}
+              left this month.
+            </p>
+            {remaining === 0 && (
+              <div className="flex flex-wrap items-center gap-x-3">
+                <p>Free diagnostics reset next month.</p>
+                <Link
+                  href="/settings/subscription"
+                  className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4 transition-colors duration-150 hover:bg-accent"
+                >
+                  Get unlimited diagnostics with Pro
+                </Link>
+              </div>
+            )}
           </div>
         )}
-      </div>
+      </header>
+
+      <section className="section-rule grid grid-cols-1 gap-5 pt-6 @xl:grid-cols-[1fr_1.8fr] @xl:gap-8 @xl:pt-8">
+        <h2 className="section-heading text-[clamp(2rem,4.5cqw,2.75rem)]">
+          Recent diagnostics
+        </h2>
+        <div className="min-w-0">
+          <HistoryList solutions={chats} />
+          {!user.subscribed && <LockedHistory />}
+        </div>
+      </section>
     </div>
   );
 };

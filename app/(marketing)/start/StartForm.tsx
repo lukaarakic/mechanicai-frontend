@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, useTransition } from "react";
+import { ArrowRight } from "lucide-react";
 import CarForm from "@/app/components/onboarding/CarForm";
 import Button, { ButtonLink } from "@/app/components/ui/Button";
 import FormMessage from "@/app/components/ui/FormMessage";
@@ -41,6 +42,8 @@ const StartForm = ({ from }: { from?: string }) => {
   const router = useRouter();
 
   const submit = () => {
+    // Enter in a car field also lands here, past the disabled button.
+    if (isPending || limitReached) return;
     const car = CarSchema.safeParse(data.car);
     const message = MessageContentSchema.safeParse(problem);
     const errors: OnboardingErrorState = {};
@@ -69,52 +72,59 @@ const StartForm = ({ from }: { from?: string }) => {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">
-          Tell us about your car
+    <div className="grid gap-5 md:border-t-2 md:border-ink md:grid-cols-[1fr_1.65fr] md:gap-8 md:pt-8 lg:gap-14">
+      <header>
+        <h1 className="section-heading text-[clamp(2.5rem,5vw,4.5rem)] tracking-[-0.06em] text-balance">
+          Start your diagnosis
         </h1>
-        <p className="mt-1.5 text-sm text-white/60">
-          Then answer three short questions. No account needed to start.
+        <p className="mt-2 text-base leading-snug text-pretty text-ink-muted md:mt-4 md:text-lg">
+          We&apos;ll ask up to three short questions. No account needed to start.
         </p>
-      </div>
+      </header>
 
-      <div>
-        <label htmlFor="problem" className="mb-1.5 block text-sm text-white/60">
-          What&apos;s wrong with your car?
-        </label>
-        <Textarea
-          id="problem"
-          value={problem}
-          maxLength={MESSAGE_MAX_LENGTH}
-          onChange={(e) => setTyped(e.target.value)}
-          placeholder="e.g. Grinding noise from the front left when braking"
+      <div className="flex min-w-0 flex-col gap-4 md:gap-5">
+        <div>
+          <label
+            htmlFor="problem"
+            className="mb-2 block text-xl font-bold tracking-tight"
+          >
+            What&apos;s happening with your car?
+          </label>
+          <Textarea
+            id="problem"
+            value={problem}
+            maxLength={MESSAGE_MAX_LENGTH}
+            onChange={(e) => setTyped(e.target.value)}
+            placeholder="e.g. Grinding noise from the front left when braking"
+            className="min-h-24 py-3 md:min-h-32"
+          />
+        </div>
+
+        <CarForm
+          id="start-car"
+          onSubmit={submit}
+          data={data}
+          setData={setData}
+          errors={carErrors}
         />
+
+        <FormMessage error={error} className="mt-0" />
+
+        {limitReached ? (
+          <ButtonLink href={registerHref(from)}>
+            Continue with a free account
+          </ButtonLink>
+        ) : (
+          <Button
+            type="submit"
+            form="start-car"
+            disabled={!hydrated || isPending}
+          >
+            {isPending ? "Starting…" : "Continue"}
+            {!isPending && <ArrowRight className="size-5" aria-hidden />}
+          </Button>
+        )}
       </div>
-
-      <CarForm
-        id="start-car"
-        onSubmit={submit}
-        data={data}
-        setData={setData}
-        errors={carErrors}
-      />
-
-      <FormMessage error={error} />
-
-      {limitReached ? (
-        <ButtonLink href={registerHref(from)}>
-          Continue with a free account
-        </ButtonLink>
-      ) : (
-        <Button
-          type="submit"
-          form="start-car"
-          disabled={!hydrated || isPending}
-        >
-          {isPending ? "Starting..." : "Continue →"}
-        </Button>
-      )}
     </div>
   );
 };

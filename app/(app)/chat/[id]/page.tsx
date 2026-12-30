@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ArrowLeft from "@/app/assets/icons/arrow-left.svg";
+import { ArrowLeft } from "lucide-react";
 import { apiFetch } from "@/app/lib/api";
 import sendMessageAction from "@/app/lib/actions/chat/send-message";
 import { getUser } from "@/app/lib/get-user";
@@ -36,19 +36,19 @@ const Chat = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { chat, messages, messages_remaining } = res.data;
 
   return (
-    <div className="flex min-h-full w-full max-w-3xl flex-col mx-auto px-4 lg:px-8">
-      <div className="sticky top-0 z-10 flex items-center gap-3 py-4 bg-black/80 backdrop-blur-sm border-b border-white/[0.06]">
+    <div className="mx-auto flex min-h-full w-full max-w-[52rem] flex-col px-4 sm:px-8">
+      <header className="sticky top-0 z-10 flex items-center gap-3 border-b-2 border-ink bg-paper py-2 sm:gap-4 sm:py-3">
         <Link
           href="/dashboard"
           aria-label="Back to dashboard"
-          className="flex items-center justify-center h-8 w-8 rounded-lg border border-white/10 bg-white/5 transition-colors hover:bg-white/10 hover:border-white/20"
+          className="grid size-11 shrink-0 place-items-center rounded-sm border-2 border-ink transition-colors hover:bg-ink hover:text-paper"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="size-5" aria-hidden />
         </Link>
-        <h1 className="truncate text-sm text-white/40">
+        <h1 className="line-clamp-2 min-w-0 text-2xl leading-[1.08] font-bold tracking-[-0.05em] wrap-anywhere sm:text-[1.9rem]">
           {chat.title || "Diagnostic session"}
         </h1>
-      </div>
+      </header>
 
       <ChatMessages
         key={id}

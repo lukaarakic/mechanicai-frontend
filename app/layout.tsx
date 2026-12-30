@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: "#7fa9bf",
   // Lets the mobile nav pad itself for the iPhone home indicator.
   viewportFit: "cover",
 };
@@ -44,8 +44,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} antialiased`}>
+    <html lang="en" className={inter.variable}>
+      <body className="antialiased">
         {children}
         {process.env.ON_VERCEL && <SiteAnalytics />}
       </body>

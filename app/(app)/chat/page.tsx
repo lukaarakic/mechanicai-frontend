@@ -12,7 +12,7 @@ const NewChat = async () => {
   const [cars, user] = await Promise.all([getCars(), getUser()]);
 
   return (
-    <div className="flex min-h-full flex-col items-center justify-center px-4 py-12">
+    <div className="@container w-full max-w-6xl px-[clamp(1.25rem,4vw,3.5rem)] py-8 md:py-14">
       <NewChatForm cars={cars} freeChatsRemaining={user.free_chats_remaining} />
     </div>
   );

@@ -1,6 +1,8 @@
 "use client";
 
+import { PRO_PRICE } from "@/app/lib/site";
 import { useState, useSyncExternalStore, useTransition } from "react";
+import { ArrowRight, Check } from "lucide-react";
 import Button, { ButtonLink } from "@/app/components/ui/Button";
 import FormMessage from "@/app/components/ui/FormMessage";
 import createChatAction from "@/app/lib/actions/chat/create-chat";
@@ -63,85 +65,108 @@ const NewChatForm = ({
   };
 
   return (
-    <div className="w-full max-w-lg">
-      <div className="mb-8">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          <span className="text-xs text-white/50 tracking-wide">
-            New diagnostic
-          </span>
-        </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">
-          What&apos;s the problem?
-        </h1>
-        <p className="mt-1.5 text-sm text-white/40">
+    <div className="section-rule grid grid-cols-1 gap-6 pt-5 @2xl:grid-cols-[1fr_1.8fr] @2xl:gap-8 @2xl:pt-8">
+      <header>
+        <h1 className="section-heading text-[clamp(2.5rem,5cqw,3.5rem)]">
           {freeChatsRemaining === 0
-            ? "Your free diagnostics will reset next month."
-            : "Select your vehicle and describe the issue."}
-          {freeChatsRemaining !== null &&
-            freeChatsRemaining > 0 &&
-            ` ${freeChatsRemaining} free ${freeChatsRemaining === 1 ? "diagnostic" : "diagnostics"} left this month.`}
-        </p>
-      </div>
+            ? "No free diagnostics left"
+            : cars.length === 0
+              ? "Add your car first"
+              : "New diagnosis"}
+        </h1>
+        {freeChatsRemaining !== null && freeChatsRemaining > 0 && (
+          <p className="mt-3 text-base text-ink-muted">
+            <strong className="text-ink">
+              {freeChatsRemaining} free{" "}
+              {freeChatsRemaining === 1 ? "diagnostic" : "diagnostics"}
+            </strong>{" "}
+            left this month.
+          </p>
+        )}
+      </header>
 
       {freeChatsRemaining === 0 ? (
-        <div className="flex flex-col items-start gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5">
-          <p className="text-sm text-white/50">
-            You&apos;ve used your free diagnostics for this month. Upgrade to
-            Pro for unlimited diagnostics, or come back next month.
+        <div>
+          <p className="max-w-md leading-snug">
+            Your free diagnostics reset next month. Get unlimited diagnostics
+            with Pro for {PRO_PRICE} a month.
           </p>
-          <ButtonLink href="/settings/subscription">Upgrade to Pro</ButtonLink>
+          <ButtonLink
+            href="/settings/subscription"
+            className="mt-5 w-full sm:w-auto"
+          >
+            Upgrade to Pro
+          </ButtonLink>
         </div>
       ) : cars.length === 0 ? (
-        <div className="flex flex-col items-start gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5">
-          <p className="text-sm text-white/50">
-            Add a vehicle first so DashClue knows what it&apos;s diagnosing.
+        <div>
+          <p className="max-w-md leading-snug">
+            Tell us what you drive so DashClue can tailor the diagnosis to your
+            car.
           </p>
-          <ButtonLink href="/settings/cars">Add a car</ButtonLink>
+          <ButtonLink href="/settings/cars" className="mt-5 w-full sm:w-auto">
+            Add a car
+            <ArrowRight className="size-5" aria-hidden />
+          </ButtonLink>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div
-            role="radiogroup"
-            aria-label="Vehicle"
-            className="flex flex-wrap gap-2"
-          >
-            {cars.map((car) => (
-              <button
-                key={car.id}
-                type="button"
-                role="radio"
-                aria-checked={selectedCarId === car.id}
-                onClick={() => setSelectedCarId(car.id)}
-                className={cn(
-                  "rounded-xl border px-4 py-2 text-sm transition-all cursor-pointer",
-                  selectedCarId === car.id
-                    ? "border-white/30 bg-white/10 text-white"
-                    : "border-white/10 bg-white/[0.03] text-white/40 hover:border-white/20 hover:text-white/70",
-                )}
-              >
-                {car.make} {car.model} · {car.year}
-              </button>
-            ))}
+        <form onSubmit={handleSubmit} className="flex min-w-0 flex-col gap-5">
+          <div>
+            <h2 className="mb-2 text-lg font-bold tracking-tight">Your car</h2>
+            <div
+              role="radiogroup"
+              aria-label="Vehicle"
+              className="flex flex-wrap gap-2"
+            >
+              {cars.map((car) => (
+                <button
+                  key={car.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selectedCarId === car.id}
+                  onClick={() => setSelectedCarId(car.id)}
+                  className={cn(
+                    "flex min-h-12 max-w-full cursor-pointer items-center gap-2 rounded-sm border-2 border-ink px-3 py-2 text-left text-base font-semibold wrap-anywhere transition-colors",
+                    selectedCarId === car.id
+                      ? "bg-accent text-accent-ink"
+                      : "bg-paper hover:bg-ink hover:text-paper",
+                  )}
+                >
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-current">
+                    {selectedCarId === car.id && (
+                      <Check className="size-3.5" strokeWidth={3} aria-hidden />
+                    )}
+                  </span>
+                  <span>
+                    {car.make} {car.model} · {car.year}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
 
-          <label htmlFor="problem" className="sr-only">
-            Describe the problem
-          </label>
-          <textarea
-            id="problem"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="e.g. Grinding noise from the front left when braking, started last week"
-            rows={4}
-            maxLength={MESSAGE_MAX_LENGTH}
-            className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-base text-white sm:text-sm placeholder:text-white/30 focus:border-white/20 focus:outline-none transition-colors resize-none"
-          />
-
-          <FormMessage error={error} />
+          <div>
+            <h2 className="mb-3 text-2xl leading-tight font-bold tracking-[-0.04em] sm:text-3xl">
+              What&apos;s happening?
+            </h2>
+            <label htmlFor="problem" className="sr-only">
+              Describe the problem
+            </label>
+            <textarea
+              id="problem"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="e.g. Grinding noise from the front left when braking, started last week"
+              rows={4}
+              maxLength={MESSAGE_MAX_LENGTH}
+              className="form-control block min-h-[10rem] resize-none p-4 sm:min-h-48 sm:text-lg"
+            />
+            <FormMessage error={error} />
+          </div>
 
           <Button type="submit" disabled={!hydrated || isPending}>
-            {isPending ? "Starting..." : "Start diagnostic →"}
+            {isPending ? "Starting…" : "Start diagnosis"}
+            {!isPending && <ArrowRight className="size-5" aria-hidden />}
           </Button>
         </form>
       )}

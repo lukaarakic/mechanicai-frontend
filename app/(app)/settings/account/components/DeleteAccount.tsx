@@ -14,28 +14,28 @@ const DeleteAccount = () => {
   });
 
   return (
-    <div className="rounded-xl border border-red-500/15 bg-red-500/4 p-4 flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-red-400">Delete account</p>
-          <p className="text-xs text-white/30 mt-0.5">
-            Permanently delete your account, cars and diagnostics. An active
-            subscription is cancelled immediately. This cannot be undone.
-          </p>
-        </div>
-        {!confirmed && (
-          <Button
-            variant="destructive"
-            onClick={() => setConfirmed(true)}
-            type="button"
-          >
-            Delete
-          </Button>
-        )}
-      </div>
+    <div className="flex flex-col items-start gap-5">
+      <p className="text-base">
+        This permanently deletes your account, cars and diagnostics. An active
+        subscription is cancelled immediately.{" "}
+        <strong>This cannot be undone.</strong>
+      </p>
+      {!confirmed && (
+        <Button
+          variant="destructive"
+          className="border-ink bg-paper text-ink hover:border-error hover:bg-error hover:text-paper"
+          onClick={() => setConfirmed(true)}
+          type="button"
+        >
+          Delete account
+        </Button>
+      )}
 
       {confirmed && (
-        <form action={action} className="flex flex-col gap-3">
+        <form
+          action={action}
+          className="flex w-full flex-col gap-4 border-t border-rule pt-5"
+        >
           <Field
             name="password"
             label="Enter your password to confirm"
@@ -46,12 +46,13 @@ const DeleteAccount = () => {
           />
           <FormMessage error={state.errors.password} />
           <FormMessage error={state.errors.general} />
-          <div className="flex gap-2">
-            <Button variant="destructive" disabled={isPending}>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="destructive" className="px-4" disabled={isPending}>
               {isPending ? "Deleting..." : "Confirm delete"}
             </Button>
             <Button
               variant="outline"
+              className="px-4"
               type="button"
               onClick={() => setConfirmed(false)}
             >

@@ -1,28 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --color-white: #f1f1f1;
-  --color-black: #080808;
-  --color-light-black: #0f0f0f;
+  --font-sans: var(--font-inter), sans-serif;
 
-  --gradient-by-the-sea: linear-gradient(
-    92deg,
-    #007bff 1.02%,
-    #6dc3f7 53.94%,
-    #c57cc6 99.69%
-  );
+  --color-paper: #fffcf3;
+  --color-surface: var(--color-paper);
+  --color-ink: #171611;
+  --color-ink-muted: #565348;
+  --color-rule: #c9c6ba;
+  --color-accent: #7fa9bf;
+  --color-accent-hover: #709bb2;
+  --color-accent-ink: var(--color-ink);
 
-  --color-blue-50: #edfaff;
-  --color-blue-100: #d6f2ff;
-  --color-blue-200: #b5eaff;
-  --color-blue-300: #83dfff;
-  --color-blue-400: #48cbff;
-  --color-blue-500: #1eadff;
-  --color-blue-600: #068fff;
-  --color-blue-700: #007bff;
-  --color-blue-800: #085ec5;
-  --color-blue-900: #0d519b;
-  --color-blue-950: #0e315d;
+  --color-success: var(--color-ink);
+  --color-success-bg: #8dcea1;
+  --color-warning: var(--color-ink);
+  --color-warning-bg: #f2c14e;
+  --color-high: var(--color-ink);
+  --color-high-bg: #f39a58;
+  --color-error: #b12223;
+  --color-error-bg: var(--color-paper);
+
+  /* Legacy token names map to the workshop palette. */
+  --color-white: var(--color-paper);
+  --color-black: var(--color-ink);
+  --color-light-black: var(--color-ink);
+  --color-blue-50: var(--color-paper);
+  --color-blue-100: var(--color-paper);
+  --color-blue-200: var(--color-paper);
+  --color-blue-300: var(--color-rule);
+  --color-blue-400: var(--color-accent);
+  --color-blue-500: var(--color-accent);
+  --color-blue-600: var(--color-accent-hover);
+  --color-blue-700: var(--color-ink-muted);
+  --color-blue-800: var(--color-ink);
+  --color-blue-900: var(--color-ink);
+  --color-blue-950: var(--color-ink);
 
   --shadow-small: 0px 4px 4px rgba(0, 0, 0, 0.25);
 
@@ -55,15 +68,8 @@
   --spacing-15: 0.938rem;
   --spacing-10: 0.625rem;
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-}
-
-@utility by-the-sea {
-  background: var(--gradient-by-the-sea);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  --animate-accordion-down: none;
+  --animate-accordion-up: none;
 }
 
 @layer base {
@@ -75,158 +81,402 @@
 
   body {
     position: relative;
-    background-color: var(--color-black);
-    color: var(--color-white);
-    font-family: var(--font-inter), sans-serif;
-  }
-
-  .markdown {
-    line-height: 1.6;
-    color: #e2e8f0;
-  }
-
-  .markdown h2 {
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    font-size: 1.375rem;
-    font-weight: 700;
-    border-bottom: 1px solid #333;
-    padding-bottom: 0.5rem;
-  }
-
-  .markdown h2:first-of-type {
-    margin-top: 0rem;
-  }
-
-  .markdown h3 {
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
     font-size: 1.125rem;
-    font-weight: 600;
-    color: #ffffff;
+    line-height: 1.55;
+    letter-spacing: -0.018em;
   }
 
-  .markdown p {
-    margin-bottom: 1rem;
+  /* Inherit the nearest block's button colours, even on nested paper panels. */
+  :root,
+  .bg-paper,
+  .bg-surface,
+  .bg-accent {
+    --button-fill: var(--color-ink);
+    --button-text: var(--color-paper);
+    --button-outline: var(--color-ink);
   }
 
-  .markdown p:last-child {
-    margin-bottom: 0;
+  .bg-ink {
+    --button-fill: var(--color-accent);
+    --button-text: var(--color-ink);
+    --button-outline: var(--color-paper);
   }
 
-  .markdown ol,
-  .markdown ul {
-    padding-left: 1.5rem;
-    margin-bottom: 1rem;
-    list-style-position: outside;
-  }
-
-  .markdown ol {
-    list-style-type: decimal;
-  }
-
-  .markdown ul {
-    list-style-type: disc;
-  }
-
-  .markdown li {
-    margin-bottom: 0.5rem;
-  }
-
-  .markdown strong {
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .markdown blockquote {
-    border-left: 4px solid #f1f1f126;
-    padding-left: 1rem;
-    margin: 1.5rem 0;
-    color: #ccc;
-    font-style: italic;
-    background: rgba(255, 212, 59, 0.05);
+  :focus-visible {
+    box-shadow: 0 0 0 4px var(--color-paper);
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
   }
 
   .scrollbar {
     overflow-y: scroll;
-    scrollbar-color: #f1f1f126 transparent;
+    scrollbar-color: var(--color-ink-muted) transparent;
     scrollbar-width: thin;
   }
 
-  .card:hover {
-    background: rgba(255, 255, 255, 0.03);
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+  code,
+  pre {
+    font-family: inherit;
   }
 }
 
-@keyframes accordion-up {
+/* Entrances. Reveal.tsx sets data-reveal-state; without it nothing is hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="wait"]:not([data-reveal="lights"]) {
+    opacity: 0;
+  }
+
+  [data-reveal-state="in"] {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-reveal="right"][data-reveal-state="in"] {
+    animation-name: from-right;
+  }
+
+  [data-reveal="left"][data-reveal-state="in"] {
+    animation-name: from-left;
+  }
+
+  [data-reveal="drop"][data-reveal-state="in"] {
+    animation-name: drop;
+    animation-duration: 0.6s;
+  }
+
+  [data-reveal="stamp"][data-reveal-state="in"] {
+    animation-name: stamp;
+    animation-duration: 0.35s;
+  }
+
+  [data-reveal="lights"][data-reveal-state="in"] {
+    animation: none;
+  }
+
+  [data-reveal-state="in"] .reveal-fill {
+    transform-origin: left;
+    animation: fill 0.3s ease-out 0.55s backwards;
+  }
+
+  [data-reveal-state="in"] .reveal-fill + .reveal-fill {
+    animation-delay: 0.75s;
+  }
+
+  [data-reveal-state="in"] .reveal-fill + .reveal-fill + .reveal-fill {
+    animation-delay: 0.95s;
+  }
+
+  .rise-in {
+    animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+
+  .slide-up {
+    animation: slide-up 0.25s ease-out;
+  }
+
+  /* Arrows lean towards where the button leads. */
+  :is(a, button) > .lucide-arrow-right {
+    transition: translate 150ms;
+  }
+
+  :is(a, button):hover > .lucide-arrow-right {
+    translate: 4px;
+  }
+
+  /* Questions and repair steps open smoothly where the browser supports it. */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 200ms ease-out,
+      content-visibility 200ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@keyframes rise {
   from {
-    height: var(--radix-accordion-content-height);
-  }
-  to {
-    height: 0;
+    opacity: 0;
+    translate: 0 14px;
   }
 }
 
-@keyframes accordion-down {
+@keyframes from-right {
   from {
-    height: 0;
-  }
-  to {
-    height: var(--radix-accordion-content-height);
+    opacity: 0;
+    translate: 18px;
   }
 }
 
-/* Legal pages (Terms, Privacy, ...) rendered from markdown. */
+@keyframes from-left {
+  from {
+    opacity: 0;
+    translate: -18px;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -32px;
+    rotate: 5deg;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer components {
-  .legal {
-    color: rgb(241 241 241 / 0.8);
-    font-size: 0.9375rem;
-    line-height: 1.7;
+  .poster-headline,
+  .section-heading {
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    overflow-wrap: anywhere;
   }
-  .legal h2 {
-    margin: 2.5rem 0 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--color-white);
+
+  .poster-headline {
+    margin-inline-start: -0.05em;
+    font-size: 19vw;
+    line-height: 0.88;
+    letter-spacing: -0.066em;
   }
-  .legal p,
-  .legal ul,
-  .legal table {
+
+  @media (width >= 48rem) {
+    .poster-headline {
+      font-size: 11.4vw;
+      line-height: 1.02;
+    }
+  }
+
+  .section-heading {
+    font-size: clamp(2.4rem, 4vw, 3.75rem);
+  }
+
+  .section-rule {
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .auth-form {
+    @apply flex w-full flex-col gap-4;
+  }
+
+  /* Reserve the widget's space while its empty mount loads. */
+  .auth-form > div:empty {
+    min-height: 65px;
+  }
+
+  .auth-link {
+    @apply inline-flex min-h-11 min-w-11 w-fit items-center justify-center text-base font-bold text-ink;
+    @apply underline underline-offset-4 transition-colors duration-150 hover:bg-ink hover:text-paper;
+  }
+
+  .page-wrap {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3vw, 3.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .page-title {
+    margin-inline-start: -0.05em;
+    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.06em;
+    text-wrap: balance;
+  }
+
+  .page-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+
+  @media (width >= 48rem) {
+    .page-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+      gap: 3vw;
+    }
+  }
+
+  .index-link {
+    @apply flex min-h-12 items-center justify-between gap-3 py-3 leading-snug font-semibold tracking-tight;
+    @apply transition-colors duration-150 hover:bg-ink hover:text-paper;
+  }
+
+  .form-control {
+    @apply min-h-12 w-full min-w-0 rounded-sm border-2 border-ink bg-paper px-4 py-3;
+    @apply text-base text-ink transition-colors duration-150 placeholder:text-ink-muted;
+    @apply disabled:cursor-not-allowed disabled:border-ink-muted disabled:bg-rule disabled:text-ink;
+  }
+
+  :is(.markdown, .legal) {
+    color: var(--color-ink);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.markdown, .legal) :is(h1, h2, h3, h4) {
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  :is(.markdown, .legal) :is(h1, h2) {
+    margin: 2.5rem 0 1rem;
+    border-top: 2px solid var(--color-ink);
+    padding-top: 1.25rem;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    letter-spacing: -0.05em;
+  }
+
+  :is(.markdown, .legal) :is(h3, h4) {
+    margin: 1.75rem 0 0.625rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+  }
+
+  :is(.markdown, .legal) > :first-child {
+    margin-top: 0;
+  }
+
+  :is(.markdown, .legal) :is(p, ol, ul, table, pre) {
     margin-bottom: 1rem;
   }
-  .legal ul {
-    padding-left: 1.25rem;
+
+  :is(.markdown, .legal) :is(ol, ul) {
+    padding-left: 1.5rem;
     list-style: disc;
   }
-  .legal li {
-    margin-bottom: 0.375rem;
+
+  :is(.markdown, .legal) ol {
+    list-style-type: decimal;
   }
-  .legal strong {
-    color: var(--color-white);
+
+  :is(.markdown, .legal) li + li {
+    margin-top: 0.5rem;
   }
-  .legal a {
-    color: var(--color-white);
+
+  :is(.markdown, .legal) li::marker {
+    font-weight: 700;
+  }
+
+  :is(.markdown, .legal) blockquote {
+    margin: 1.5rem 0;
+    border-left: 2px solid var(--color-ink);
+    padding-left: 1rem;
+    color: var(--color-ink-muted);
+  }
+
+  :is(.markdown, .legal) a {
+    color: var(--color-ink);
+    font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    transition: color 150ms, background-color 150ms;
   }
-  .legal table {
-    display: block;
+
+  :is(.markdown, .legal) a:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :is(.markdown, .legal) pre {
+    white-space: pre-wrap;
+  }
+
+  :is(.markdown, .legal) table {
     width: 100%;
-    overflow-x: auto;
     border-collapse: collapse;
-    font-size: 0.875rem;
+    border-block: 2px solid var(--color-ink);
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    line-height: 1.5;
   }
-  .legal th,
-  .legal td {
-    border: 1px solid rgb(255 255 255 / 0.1);
-    padding: 0.5rem 0.75rem;
+
+  :is(.markdown, .legal) :is(th, td) {
+    border-bottom: 1px solid var(--color-rule);
+    padding: 0.75rem clamp(0.25rem, 1.5vw, 0.875rem);
     text-align: left;
     vertical-align: top;
   }
-  .legal th {
-    color: var(--color-white);
-    background: rgb(255 255 255 / 0.04);
+
+  :is(.markdown, .legal) th {
+    background-color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  :is(.markdown, .legal) > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Keep the CMS and Markdown output in reading order. Each new heading
+     starts a row on the left, with its first paragraph alongside it. */
+  @media (width >= 56rem) {
+    .reading-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, min(64%, 42rem));
+      align-items: start;
+    }
+
+    .reading-body > * {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .reading-body > h2 {
+      grid-column: 1;
+      padding-right: clamp(2rem, 3vw, 3.5rem);
+    }
+
+    .reading-body > h2 + :not(h2) {
+      margin-top: 2.5rem;
+      border-top: 2px solid var(--color-ink);
+      padding-top: 1.25rem;
+    }
+
+    .reading-body > h2:first-child + * {
+      margin-top: 0;
+    }
   }
 }
 

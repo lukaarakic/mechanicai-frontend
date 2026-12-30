@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import LockedHistory from "@/app/components/history/LockedHistory";
 import PaginatedHistory from "@/app/components/history/PaginatedHistory";
+import { ButtonLink } from "@/app/components/ui/Button";
 import { getChats } from "@/app/lib/actions/chat/get-chats";
 import { getUser } from "@/app/lib/get-user";
 
@@ -14,27 +14,33 @@ const History = async () => {
   const chats = subscribed ? await getChats() : [];
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8">
-      <div className="mb-8">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          <span className="text-xs text-white/50 tracking-wide">
-            Diagnostic history
-          </span>
-        </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">
-          Your history
+    <div className="@container w-full max-w-6xl px-[clamp(1.25rem,4vw,3.5rem)] pt-6 pb-12 md:pt-8 md:pb-16">
+      <div className="section-rule grid grid-cols-1 gap-6 pt-5 @2xl:grid-cols-[1fr_1.8fr] @2xl:gap-8 @2xl:pt-8">
+        <h1 className="section-heading text-[clamp(2.5rem,5cqw,3.5rem)]">
+          History
         </h1>
-        <p className="mt-1.5 text-sm text-white/40">
-          All your past vehicle diagnostics in one place.
-        </p>
+        <div className="min-w-0">
+          {subscribed ? (
+            <PaginatedHistory initialChats={chats} />
+          ) : (
+            <div className="max-w-xl">
+              <h2 className="section-heading text-[1.75rem]">
+                Every past diagnosis, with Pro
+              </h2>
+              <p className="mt-3 text-lg">
+                Look back at what was wrong and what it should have cost. On
+                the free plan, your latest diagnostic stays on your Home page.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ButtonLink href="/settings/subscription">See Pro</ButtonLink>
+                <ButtonLink href="/dashboard" variant="outline">
+                  Go to Home
+                </ButtonLink>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
-
-      {subscribed ? (
-        <PaginatedHistory initialChats={chats} />
-      ) : (
-        <LockedHistory />
-      )}
     </div>
   );
 };

@@ -15,29 +15,20 @@ export default function Error({
   }, [error]);
 
   return (
-    <div>
-      <div className="flex flex-col items-center gap-6 rounded-2xl px-10 py-8 text-center backdrop-blur-sm">
-        <div className="flex flex-col items-center gap-2">
-          <h1 className="text-2xl font-semibold text-white">
-            Something went wrong
-          </h1>
-          <p className="max-w-xs text-sm text-white/40">
-            An unexpected error occurred. Please try again.
-          </p>
-        </div>
+    <div className="flex flex-col items-start gap-5">
+      <h1 className="section-heading">Something went wrong</h1>
+      <p role="alert" className="rounded-sm bg-error px-4 py-3 text-base text-paper">
+        An unexpected error occurred. Please try again.
+      </p>
 
-        {error?.message && process.env.NODE_ENV === "development" && (
-          <code className="w-full rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3 text-left text-xs text-red-400">
-            {error.message}
-          </code>
-        )}
+      {error?.message && process.env.NODE_ENV === "development" && (
+        <code className="w-full text-base wrap-anywhere text-ink-muted">
+          {error.message}
+        </code>
+      )}
 
-        <div className="flex items-center gap-3">
-          <Button onClick={reset}>Try again</Button>
-        </div>
-
-        <p className="text-xs text-white/20">DashClue · Unexpected error</p>
-      </div>
+      <Button onClick={reset}>Try again</Button>
+      <p className="text-sm text-ink-muted">DashClue · Unexpected error</p>
     </div>
   );
 }

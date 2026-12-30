@@ -8,38 +8,22 @@ const links = [
 
 const SettingsLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="mt-10 mb-24 w-full px-4 py-8 sm:mt-32 sm:px-6 sm:py-10 lg:mt-40">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-8">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="text-xs text-white/50 tracking-wide">
-              Preferences
-            </span>
-          </div>
-          <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            Settings
-          </h1>
-          <p className="mt-1.5 text-sm text-white/40">
-            Manage your account and preferences
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
-          <aside className="w-full shrink-0 lg:w-48">
-            <nav className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0">
-              {links.map((link) => (
-                <SettingsLink key={link.href} href={link.href}>
-                  {link.label}
-                </SettingsLink>
-              ))}
-            </nav>
-          </aside>
-
-          <div className="min-w-0 flex-1 rounded-2xl border border-white/6 bg-white/2 p-4 sm:p-6 lg:p-8">
-            {children}
-          </div>
-        </div>
+    <div className="w-full max-w-6xl px-[clamp(1.25rem,4vw,3.5rem)] pt-5 pb-12 md:pt-8 md:pb-16">
+      <h1 className="section-heading mb-4 text-[clamp(2.5rem,4vw,3.5rem)] lg:mb-5">
+        Settings
+      </h1>
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-8 lg:border-t-2 lg:border-ink lg:pt-6">
+        <nav
+          aria-label="Settings"
+          className="grid grid-cols-[1fr_0.7fr_1.4fr] gap-1 border-b-2 border-ink pb-3 lg:grid-cols-1 lg:border-0 lg:pb-0"
+        >
+          {links.map((link) => (
+            <SettingsLink key={link.href} href={link.href}>
+              {link.label}
+            </SettingsLink>
+          ))}
+        </nav>
+        <div className="min-w-0">{children}</div>
       </div>
     </div>
   );

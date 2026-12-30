@@ -2,15 +2,17 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useId, useRef, useState, useTransition } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { savePendingProblem } from "@/app/lib/pending-problem";
 import { startHref } from "@/app/lib/signup-path";
 import {
   MESSAGE_MAX_LENGTH,
   MessageContentSchema,
 } from "@/app/lib/validations/chat-validation";
+import Button from "../ui/Button";
 import FormMessage from "../ui/FormMessage";
 import { cn } from "@/app/lib/cn";
+import styles from "./Landing.module.css";
 
 const EXAMPLES = [
   "Squealing when I brake",
@@ -52,51 +54,64 @@ const ProblemInput = ({
   };
 
   return (
-    <div className={className}>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
-        }}
-        className="relative"
-      >
-        <label htmlFor={id} className="sr-only">
-          What&apos;s wrong with your car?
-        </label>
-        <textarea
-          id={id}
-          ref={textareaRef}
-          value={text}
-          rows={2}
-          maxLength={MESSAGE_MAX_LENGTH}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (
-              e.key === "Enter" &&
-              !e.shiftKey &&
-              !e.nativeEvent.isComposing
-            ) {
-              e.preventDefault();
-              submit();
-            }
+    <div className={cn("min-w-0 rounded-sm bg-paper p-4 text-ink", className)}>
+      <div className="min-w-0">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit();
           }}
-          placeholder="What's wrong with your car?"
-          aria-describedby={error ? `${id}-error` : undefined}
-          className="block w-full resize-none rounded-2xl border border-white/15 bg-white/[0.04] py-4 pr-16 pl-4 text-base text-white shadow-2xl shadow-black/40 outline-none transition-colors placeholder:text-white/40 focus:border-white/30 focus:bg-white/[0.07]"
-        />
-        <button
-          type="submit"
-          disabled={isPending}
-          aria-label="Diagnose my car"
-          className="absolute top-1/2 right-3 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl bg-white text-black transition-transform hover:bg-white/90 active:scale-95 disabled:opacity-50"
+          className="flex flex-col"
         >
-          <ArrowRight className="h-5 w-5" aria-hidden />
-        </button>
-      </form>
+          <label htmlFor={id} className="sr-only">
+            What&apos;s wrong with your car?
+          </label>
+          <textarea
+            id={id}
+            ref={textareaRef}
+            value={text}
+            rows={2}
+            maxLength={MESSAGE_MAX_LENGTH}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                !e.shiftKey &&
+                !e.nativeEvent.isComposing
+              ) {
+                e.preventDefault();
+                submit();
+              }
+            }}
+            placeholder={
+              inputId
+                ? "Grinding from the front left when I brake…"
+                : "What’s wrong with your car?"
+            }
+            aria-describedby={error ? `${id}-error` : undefined}
+            className="form-control scroll-mt-24 resize-none rounded-b-none border-b-0 p-4 focus-visible:-outline-offset-4 md:px-5 md:text-lg"
+          />
+          <Button
+            type="submit"
+            disabled={isPending}
+            aria-label="Diagnose my car"
+            className="relative w-full gap-1 rounded-t-none px-3"
+          >
+            Diagnose my car
+            <ArrowRight className="size-5 shrink-0" aria-hidden />
+          </Button>
+        </form>
 
-      <FormMessage id={`${id}-error`} error={error} />
+        <FormMessage id={`${id}-error`} error={error} className="mt-2" />
 
-      <div className="mt-3 flex flex-wrap gap-2">
+        <p className="mt-4 flex flex-wrap gap-x-[clamp(0.75rem,4vw,1.4rem)] gap-y-1 text-[clamp(0.875rem,4vw,1rem)] font-[550]">
+          <span>Free</span>
+          <span>No card needed</span>
+          <span>About 2 minutes</span>
+        </p>
+      </div>
+
+      <div className={`${styles.examples} mt-4 flex flex-wrap gap-2`}>
         {EXAMPLES.map((example) => (
           <button
             key={example}
@@ -106,24 +121,12 @@ const ProblemInput = ({
               setError(null);
               textareaRef.current?.focus();
             }}
-            className={cn(
-              "min-h-9 cursor-pointer rounded-full border border-white/10 bg-white/[0.04] px-3 text-sm text-white/70 transition-colors",
-              "hover:border-white/25 hover:text-white",
-            )}
+            className="min-h-11 max-w-full cursor-pointer rounded-sm border-2 border-ink bg-paper px-2 py-2 text-left text-sm leading-tight font-semibold wrap-anywhere transition-colors hover:bg-ink hover:text-paper"
           >
             {example}
           </button>
         ))}
       </div>
-
-      <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/60">
-        {["Free", "No card needed", "Answer in about 2 minutes"].map((item) => (
-          <span key={item} className="inline-flex items-center gap-1.5">
-            <Check className="h-4 w-4 text-emerald-400" aria-hidden />
-            {item}
-          </span>
-        ))}
-      </p>
     </div>
   );
 };

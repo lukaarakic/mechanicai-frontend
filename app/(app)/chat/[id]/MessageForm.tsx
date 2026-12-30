@@ -1,7 +1,6 @@
 "use client";
 
 import Button from "@/app/components/ui/Button";
-import ArrowLeft from "@/app/assets/icons/arrow-left.svg";
 import { useState } from "react";
 import { Textarea } from "@/app/components/ui/Textarea";
 import FormMessage from "@/app/components/ui/FormMessage";
@@ -46,11 +45,13 @@ const MessageForm = ({
   };
 
   return (
-    <div className="sticky bottom-0 pb-6 pt-3 mt-auto bg-black/80 backdrop-blur-sm">
+    <div className="sticky bottom-0 mt-auto bg-paper pt-3 pb-3 sm:pb-5">
       {question && (
-        <p className="mb-2 text-xs text-white/50">
-          Question {question} of {QUESTIONS_BEFORE_DIAGNOSIS} before your
-          diagnosis
+        <p className="mb-2 text-base leading-tight">
+          <strong>
+            Question {question} of {QUESTIONS_BEFORE_DIAGNOSIS}
+          </strong>{" "}
+          before your diagnosis
         </p>
       )}
       <form
@@ -58,7 +59,7 @@ const MessageForm = ({
           e.preventDefault();
           submit();
         }}
-        className="relative"
+        className="flex items-end gap-2 rounded-sm border-2 border-ink bg-paper p-1.5 has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-3"
       >
         <label htmlFor="message" className="sr-only">
           Message
@@ -80,16 +81,18 @@ const MessageForm = ({
               submit();
             }
           }}
-          placeholder="Reply or ask a follow-up question..."
-          className="pr-12"
+          placeholder={
+            question ? "Type your answer" : "Ask a follow-up question"
+          }
+          className="min-h-11 flex-1 border-0 px-2 py-2.5 focus-visible:shadow-none focus-visible:outline-none"
         />
         <Button
           type="submit"
           aria-label="Send message"
           disabled={isPending}
-          className="absolute bottom-2.5 right-2.5 h-7 w-7 rounded-lg bg-white hover:bg-white/90 p-0 flex items-center justify-center transition-all active:scale-95 disabled:opacity-40"
+          className="min-h-11 shrink-0 px-4 py-2"
         >
-          <ArrowLeft className="rotate-90 w-5 h-5" style={{ fill: "#000" }} />
+          Send
         </Button>
       </form>
 
@@ -97,9 +100,14 @@ const MessageForm = ({
       <FormMessage error={serverError?.content} />
       <FormMessage error={serverError?.general} />
 
-      <p className="text-center text-white/20 text-xs mt-3">
-        {messagesRemaining !== null &&
-          `${messagesRemaining} free ${messagesRemaining === 1 ? "message" : "messages"} left in this chat · `}
+      <p className="mt-2 text-center text-sm leading-snug text-ink-muted max-[22rem]:text-[0.8125rem]">
+        {messagesRemaining !== null && (
+          <span className="font-semibold text-ink">
+            {messagesRemaining} free{" "}
+            {messagesRemaining === 1 ? "message" : "messages"} left
+            <span className="max-[23rem]:hidden"> in this chat</span> ·{" "}
+          </span>
+        )}
         DashClue can make mistakes. Always consult a professional.
       </p>
     </div>

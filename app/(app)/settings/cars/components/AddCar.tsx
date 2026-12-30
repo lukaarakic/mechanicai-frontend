@@ -20,8 +20,8 @@ const AddCar = () => {
   );
 
   return (
-    <form action={action} className="flex flex-col gap-3">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <form action={action} className="@container flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-4 @xs:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <Field
             name="make"
@@ -44,8 +44,8 @@ const AddCar = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="flex flex-col gap-1.5">
+      <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @lg:grid-cols-[0.7fr_1fr_1fr]">
+        <div className="flex flex-col gap-1.5 @sm:col-span-2 @lg:col-span-1">
           <Field
             name="year"
             defaultValue={state.values?.year}
@@ -88,7 +88,7 @@ const AddCar = () => {
         success={state.success ? "Car added successfully!" : undefined}
       />
 
-      <Button className="w-fit" disabled={isPending}>
+      <Button className="w-full @sm:w-fit" disabled={isPending}>
         {isPending ? "Adding..." : "Add car"}
       </Button>
     </form>

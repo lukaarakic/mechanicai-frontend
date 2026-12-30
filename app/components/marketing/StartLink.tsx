@@ -7,12 +7,14 @@ import { ButtonLink } from "../ui/Button";
 // A "start diagnosis" button that remembers which page it was clicked on.
 const StartLink = ({
   className,
+  variant,
   children,
 }: {
   className?: string;
+  variant?: "primary" | "outline";
   children: React.ReactNode;
 }) => (
-  <ButtonLink href={startHref(usePathname())} className={className}>
+  <ButtonLink href={startHref(usePathname())} variant={variant} className={className}>
     {children}
   </ButtonLink>
 );

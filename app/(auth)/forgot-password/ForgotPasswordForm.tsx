@@ -18,9 +18,9 @@ const ForgotPasswordForm = () => {
       <form
         action={action}
         aria-label="Forgot password form"
-        className="inline-block w-full"
+        className="auth-form"
       >
-        <div className="mb-4">
+        <div>
           <Field
             placeholder="name@example.com"
             type="email"
@@ -36,7 +36,7 @@ const ForgotPasswordForm = () => {
         <FormMessage error={state.errors.general} />
         <FormMessage success={state.success} />
 
-        <Button className="w-full mt-4" type="submit" disabled={isPending}>
+        <Button className="w-full" type="submit" disabled={isPending}>
           {isPending ? "Sending…" : "Send reset link"}
         </Button>
       </form>
