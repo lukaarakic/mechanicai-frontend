@@ -1,6 +1,5 @@
 "use client";
 
-import { PRO_PRICE } from "@/app/lib/site";
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import Button, { ButtonLink } from "@/app/components/ui/Button";
@@ -9,6 +8,7 @@ import createChatAction from "@/app/lib/actions/chat/create-chat";
 import { MESSAGE_MAX_LENGTH } from "@/app/lib/validations/chat-validation";
 import { Car } from "@/app/types/car";
 import { cn } from "@/app/lib/cn";
+import { PRO_MESSAGES_PER_MONTH } from "@/app/lib/site";
 import {
   clearPendingProblem,
   savePendingProblem,
@@ -88,8 +88,9 @@ const NewChatForm = ({
       {freeChatsRemaining === 0 ? (
         <div>
           <p className="max-w-md leading-snug">
-            Your free diagnostics reset next month. Get unlimited diagnostics
-            with Pro for {PRO_PRICE} a month.
+            You&apos;ve used your free diagnostics for this month. Get Pro for up
+            to {PRO_MESSAGES_PER_MONTH} messages a month, or come back next
+            month.
           </p>
           <ButtonLink
             href="/settings/subscription"

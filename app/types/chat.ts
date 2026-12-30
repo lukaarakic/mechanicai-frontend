@@ -31,15 +31,22 @@ export type Message = {
   diagnosis?: Diagnosis | null;
 };
 
+// "report": the Shop Report for this chat was bought.
+export type ChatPlan = "free" | "report" | "pro";
+
 export type ChatMessagesProps = {
   messages: Message[];
-  // null for Pro users (no limit).
+  // null when no limit is near.
   messagesRemaining: number | null;
+  // Which limit messagesRemaining counts against.
+  plan?: ChatPlan;
   user: {
     avatar: string | null;
     first_name: string | null;
   };
   sendMessage: (content: string) => Promise<SendMessageState>;
+  // Shown right under the diagnosis.
+  afterDiagnosis?: ReactNode;
   // Shown instead of the message box.
   footer?: ReactNode;
 };

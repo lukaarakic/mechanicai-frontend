@@ -11,7 +11,7 @@ const NAV = [
 ];
 
 const MarketingHeader = () => (
-  <header className="sticky top-0 z-40 bg-accent text-accent-ink">
+  <header className="sticky top-0 z-40 bg-accent text-accent-ink print:hidden">
     <div className="grid min-h-[4.5rem] grid-cols-[1fr_auto] items-center gap-2 px-[clamp(1.25rem,3vw,3.5rem)] py-2 text-sm font-bold max-[22rem]:px-3 sm:text-base md:min-h-[5.5rem] md:grid-cols-[1fr_auto_1fr]">
       <Link
         href="/"

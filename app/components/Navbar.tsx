@@ -110,7 +110,7 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 z-50 hidden h-dvh w-16 flex-col overflow-y-auto border-r-2 border-ink bg-accent px-2 py-6 text-accent-ink md:flex lg:w-[15rem] lg:px-[1.1rem]">
+      <nav className="fixed top-0 left-0 z-50 hidden h-dvh w-16 flex-col overflow-y-auto border-r-2 border-ink bg-accent px-2 py-6 text-accent-ink md:flex lg:w-[15rem] lg:px-[1.1rem] print:hidden">
         <Link
           href="/dashboard"
           aria-label="DashClue home"
@@ -181,7 +181,7 @@ const Navbar: FC<NavbarProps> = ({ user }) => {
         </Popover>
       </nav>
 
-      <nav className="order-last grid w-full shrink-0 grid-cols-5 gap-1 border-t-2 border-ink bg-accent px-1.5 pt-1.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-accent-ink md:hidden">
+      <nav className="order-last grid w-full shrink-0 grid-cols-5 gap-1 border-t-2 border-ink bg-accent px-1.5 pt-1.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-accent-ink md:hidden print:hidden">
         <NavLink
           href="/dashboard"
           icon={House}

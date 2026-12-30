@@ -71,7 +71,7 @@ const Index = async () => {
                   href="/settings/subscription"
                   className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4 transition-colors duration-150 hover:bg-accent"
                 >
-                  Get unlimited diagnostics with Pro
+                  Get more diagnostics with Pro
                 </Link>
               </div>
             )}

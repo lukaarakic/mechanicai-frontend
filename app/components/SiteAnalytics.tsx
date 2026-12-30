@@ -3,10 +3,12 @@
 import { Analytics } from "@vercel/analytics/next";
 
 // Password reset and email verification links carry their one-time token as
-// ?key=..., which must not end up in the page views sent to Vercel.
+// ?key=..., and a shared Shop Report is open to anyone with its link. Neither
+// may end up in the page views sent to Vercel.
 const removeToken = (event: { type: "pageview" | "event"; url: string }) => {
   const url = new URL(event.url);
   url.searchParams.delete("key");
+  url.pathname = url.pathname.replace(/^\/report\/.+/, "/report/shared");
   return { ...event, url: url.toString() };
 };
 

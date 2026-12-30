@@ -105,8 +105,7 @@ Copy `.env.example` to `.env.local` and fill it in:
 | `INTERNAL_API_SECRET` | Shared with the API so it can rate-limit by the real client IP |
 | `NEXT_PUBLIC_PADDLE_ENV` | `sandbox` or `production` |
 | `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` | Paddle client-side token |
-| `NEXT_PUBLIC_PADDLE_PRICE_ID` | Paddle price for the Pro plan |
-| `NEXT_PUBLIC_PRO_PRICE_LABEL` | Price shown on the subscription page (e.g. `$7`) |
+| `NEXT_PUBLIC_PADDLE_YEARLY_PRICE_ID` | Paddle price for the yearly Pro plan. The Shop Report's price is `PADDLE_REPORT_PRICE_ID` on the API |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Optional Cloudflare Turnstile bot check on signup and password reset; off until both are set |
 
 ---
