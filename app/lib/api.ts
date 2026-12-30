@@ -65,7 +65,10 @@ async function clientIpHeaders(): Promise<Record<string, string>> {
   const ip = process.env.ON_NETLIFY
     ? h.get("x-nf-client-connection-ip")
     : h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip");
-  return ip ? { "X-Client-IP": ip, "X-Internal-Secret": secret } : {};
+  return {
+    "X-Internal-Secret": secret,
+    ...(ip ? { "X-Client-IP": ip } : {}),
+  };
 }
 
 export async function getToken() {
