@@ -17,6 +17,8 @@ export type ShopReportContent = {
       fits_problem: "yes" | "unsure" | "no";
       note: string | null;
     }[];
+    // What the quote adds up to in US dollars. Missing in reports from before 2027.
+    total?: number | null;
     missing: string[];
   } | null;
   questions: { question: string; good_answer: string | null }[];

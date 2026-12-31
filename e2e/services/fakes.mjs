@@ -65,13 +65,14 @@ const REPORT = {
       {
         item: "Front brake pads",
         quoted: "$400",
+        amount: 400,
         low: 120,
         high: 250,
-        verdict: "high",
         fits_problem: "yes",
         note: "Ask which brand they fit.",
       },
     ],
+    stated_total: 0,
     missing: ["Warranty on the work"],
   },
   questions: [

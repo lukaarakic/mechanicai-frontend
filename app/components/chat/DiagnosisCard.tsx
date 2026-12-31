@@ -2,7 +2,7 @@ import { Minus, OctagonAlert, Plus } from "lucide-react";
 import LogoDark from "@/app/assets/logo-dark.svg";
 import type { Diagnosis } from "@/app/types/chat";
 
-const DRIVE_SAFETY: Record<
+export const DRIVE_SAFETY: Record<
   Diagnosis["drive_safety"],
   { label: string; className: string }
 > = {
