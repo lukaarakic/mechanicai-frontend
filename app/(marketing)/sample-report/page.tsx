@@ -64,6 +64,7 @@ const SAMPLE: ShopReportContent = {
     "It's a 2019 Volkswagen Golf 1.5 TSI. The front wheels squeal when I brake gently at low speed, and it's worst on the first few stops in the morning. The pedal feels normal and the car doesn't pull to one side.",
   quote_check: {
     verdict: "high",
+    total: 790,
     summary:
       "The pads look fairly priced. The discs and the brake fluid need a reason, because nothing you described points to them yet.",
     items: [

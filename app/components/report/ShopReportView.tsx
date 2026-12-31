@@ -1,4 +1,6 @@
-import DiagnosisCard from "@/app/components/chat/DiagnosisCard";
+import DiagnosisCard, {
+  DRIVE_SAFETY,
+} from "@/app/components/chat/DiagnosisCard";
 import type { Diagnosis } from "@/app/types/chat";
 import type { ShopReportContent, Verdict } from "@/app/types/shop-report";
 
@@ -40,6 +42,34 @@ const Lines = ({ lines }: { lines: string[] }) => (
   </ul>
 );
 
+// The quote's total next to what the diagnosis estimated.
+const QuoteTotal = ({
+  total,
+  estimate,
+}: {
+  total: number;
+  estimate: Diagnosis["costs"][number] | undefined;
+}) => (
+  <div className="mt-6 border-t border-rule pt-4">
+    <p className="text-xl font-bold tracking-tight tabular-nums @lg:text-2xl">
+      This quote comes to about {usd(total)}
+    </p>
+    {estimate && (
+      <p className="mt-2">
+        {total > estimate.high
+          ? "That's more than"
+          : total < estimate.low
+            ? "That's less than"
+            : "That's within"}{" "}
+        the {usd(estimate.low)} – {usd(estimate.high)} your diagnosis estimated
+        for the most likely repair ({estimate.repair}).
+        {total > estimate.high &&
+          " Ask the shop to explain each line that goes beyond that repair."}
+      </p>
+    )}
+  </div>
+);
+
 // The finished report: in the app, at a shared link, and as the sample.
 const ShopReportView = ({
   diagnosis,
@@ -49,9 +79,21 @@ const ShopReportView = ({
   content: ShopReportContent;
 }) => {
   const check = content.quote_check;
+  const safety = DRIVE_SAFETY[diagnosis.drive_safety];
 
   return (
     <div className="space-y-6 wrap-anywhere text-ink">
+      {diagnosis.drive_safety !== "safe" && (
+        <div
+          role="note"
+          className={`break-inside-avoid rounded-sm border-2 border-ink p-4 text-lg leading-snug ${safety.className}`}
+        >
+          <p className="text-2xl font-bold tracking-tight">{safety.label}</p>
+          {diagnosis.safety_note && (
+            <p className="mt-2">{diagnosis.safety_note}</p>
+          )}
+        </div>
+      )}
       <div className="report-sheet @container rounded-sm border-2 border-ink bg-paper text-lg leading-snug">
         <Block title="Tell the shop">
           <p className="text-[clamp(1.35rem,3.8cqw,1.875rem)] leading-[1.3] font-semibold tracking-[-0.035em]">
@@ -69,6 +111,9 @@ const ShopReportView = ({
               </strong>{" "}
               {check.summary}
             </p>
+            {check.total && (
+              <QuoteTotal total={check.total} estimate={diagnosis.costs[0]} />
+            )}
             {check.items.length > 0 && (
               <ul className="mt-6 divide-y divide-rule border-t border-rule">
                 {check.items.map((item, i) => (

@@ -74,6 +74,11 @@ test.describe("the Shop Report, $9", () => {
     await button(page, "Write my report").click();
     await expect(page.getByText("The pads cost more than usual.")).toBeVisible();
     await expect(page.getByText("Can you show me the old pads?")).toBeVisible();
+    await expect(page.getByText("Looks high").last()).toBeVisible();
+    await expect(page.getByText("This quote comes to about $400")).toBeVisible();
+    await expect(page.getByText(/That's more than the \$120 – \$250/)).toBeVisible();
+    // The safety advice comes before the quote.
+    await expect(page.getByRole("note")).toContainText("Drive with caution");
   });
 
   test("stays locked when the checkout is closed without paying", async ({ page }) => {
