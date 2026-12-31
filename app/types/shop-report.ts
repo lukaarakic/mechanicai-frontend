@@ -13,6 +13,8 @@ export type ShopReportContent = {
       item: string;
       quoted: string | null;
       typical: { low: number; high: number } | null;
+      // What the amount pays for. Missing in reports from before 2027.
+      covers?: "parts_and_labor" | "parts" | "labor" | "other";
       verdict: Verdict;
       fits_problem: "yes" | "unsure" | "no";
       note: string | null;
