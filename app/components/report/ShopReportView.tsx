@@ -135,6 +135,8 @@ const ShopReportView = ({
                           <span className="hidden @2xl:inline">{" · "}</span>
                           Typically {usd(item.typical.low)} –{" "}
                           {usd(item.typical.high)}
+                          {item.covers === "parts" && " for the part alone"}
+                          {item.covers === "labor" && " for labor"}
                         </span>
                       )}
                       <span>
@@ -196,8 +198,8 @@ const ShopReportView = ({
       <p className="text-base leading-normal text-ink-muted">
         Written by AI from the owner&apos;s description. DashClue has not
         inspected the car, prices are rough US estimates that vary by region and
-        shop, and the report can be wrong. It does not replace a
-        mechanic&apos;s inspection.
+        shop, and the report can be wrong. It does not replace a mechanic&apos;s
+        inspection.
       </p>
     </div>
   );
