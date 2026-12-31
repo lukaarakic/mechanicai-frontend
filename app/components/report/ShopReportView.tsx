@@ -141,6 +141,8 @@ const ShopReportView = ({
                         <span className="tabular-nums">
                           <span className="hidden @2xl:inline">{" · "}</span>
                           Typically {moneyRange(item.typical, diagnosis.currency)}
+                          {item.covers === "parts" && " for the part alone"}
+                          {item.covers === "labor" && " for labor"}
                         </span>
                       )}
                       <span>
