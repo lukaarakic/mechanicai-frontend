@@ -1,5 +1,7 @@
 import { Minus, OctagonAlert, Plus } from "lucide-react";
 import LogoDark from "@/app/assets/logo-dark.svg";
+import { countryName } from "@/app/lib/countries";
+import { moneyRange } from "@/app/lib/money";
 import type { Diagnosis } from "@/app/types/chat";
 
 export const DRIVE_SAFETY: Record<
@@ -26,12 +28,11 @@ const DIY: Record<Diagnosis["diy"]["verdict"], string> = {
   no: "Leave this one to a mechanic",
 };
 
-const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
-
 const DiagnosisCard = ({ diagnosis }: { diagnosis: Diagnosis }) => {
   const safety = DRIVE_SAFETY[diagnosis.drive_safety];
   const diy = DIY[diagnosis.diy.verdict];
   const [mainCost] = diagnosis.costs;
+  const country = countryName(diagnosis.country);
 
   return (
     <div className="@container w-full min-w-0 overflow-hidden rounded-sm border-2 border-ink bg-paper text-left text-base leading-[1.55] wrap-anywhere text-ink">
@@ -61,9 +62,11 @@ const DiagnosisCard = ({ diagnosis }: { diagnosis: Diagnosis }) => {
             </div>
             {mainCost && (
               <div className="min-w-0 @lg:flex-1">
-                <p className="text-ink-muted">Estimated repair cost</p>
+                <p className="text-ink-muted">
+                  Estimated repair cost{country && ` (${country})`}
+                </p>
                 <p className="text-[1.9rem] leading-[1.15] font-bold tracking-[-0.045em]">
-                  {usd(mainCost.low)} – {usd(mainCost.high)}
+                  {moneyRange(mainCost, diagnosis.currency)}
                 </p>
                 <p className="text-ink-muted">{mainCost.repair}</p>
               </div>
@@ -157,7 +160,7 @@ const DiagnosisCard = ({ diagnosis }: { diagnosis: Diagnosis }) => {
                     )}
                   </div>
                   <span className="text-lg font-bold tracking-tight tabular-nums">
-                    {usd(cost.low)} – {usd(cost.high)}
+                    {moneyRange(cost, diagnosis.currency)}
                   </span>
                 </li>
               ))}

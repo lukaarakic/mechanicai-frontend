@@ -6,6 +6,7 @@ import { apiFetch } from "@/app/lib/api";
 
 const PreferencesSchema = z.object({
   distance_unit: z.enum(["km", "mi"]),
+  country: z.string().max(2),
 });
 
 export type UpdatePreferencesState = { error: string | null; success: boolean };
@@ -15,7 +16,7 @@ export async function updatePreferencesAction(
   formData: FormData,
 ): Promise<UpdatePreferencesState> {
   const parsed = PreferencesSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { error: "Choose kilometers or miles.", success: false };
+  if (!parsed.success) return { error: "Choose a distance unit and a country from the lists.", success: false };
 
   const res = await apiFetch("/update-user", {
     method: "PATCH",

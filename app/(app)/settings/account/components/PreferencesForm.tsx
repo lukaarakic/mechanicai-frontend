@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import Button from "@/app/components/ui/Button";
+import CountrySelect from "@/app/components/ui/CountrySelect";
 import FormMessage from "@/app/components/ui/FormMessage";
 import { updatePreferencesAction } from "@/app/lib/actions/settings/account/update-preferences";
 import { DistanceUnit } from "@/app/types/user";
@@ -12,7 +13,13 @@ const UNITS: { value: DistanceUnit; label: string }[] = [
   { value: "mi", label: "Miles (mi)" },
 ];
 
-const PreferencesForm = ({ distanceUnit }: { distanceUnit: DistanceUnit }) => {
+const PreferencesForm = ({
+  distanceUnit,
+  country,
+}: {
+  distanceUnit: DistanceUnit;
+  country: string;
+}) => {
   const [state, action, isPending] = useActionState(updatePreferencesAction, {
     error: null,
     success: false,
@@ -50,6 +57,23 @@ const PreferencesForm = ({ distanceUnit }: { distanceUnit: DistanceUnit }) => {
           ))}
         </div>
       </fieldset>
+
+      <div>
+        <label
+          htmlFor="country"
+          className="mb-2 block text-base leading-tight font-bold"
+        >
+          Country for repair prices
+        </label>
+        {/* The key keeps the saved choice when React resets the form. */}
+        <CountrySelect
+          key={country}
+          id="country"
+          name="country"
+          defaultValue={country}
+          className="max-w-sm"
+        />
+      </div>
 
       <FormMessage error={state.error} />
       <FormMessage success={state.success ? "Preferences saved." : null} />

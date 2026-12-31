@@ -54,6 +54,12 @@ export async function fillCar(page: Page) {
   await page.getByLabel("Year").fill(CAR.year);
 }
 
+export const countryBox = (page: Page) => page.getByLabel(/repair prices/i);
+
+export async function pickCountry(page: Page, name: string) {
+  await countryBox(page).selectOption({ label: name });
+}
+
 export async function onboard(page: Page) {
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("First name").fill("Robin");

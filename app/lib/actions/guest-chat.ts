@@ -16,6 +16,7 @@ import { SendMessageState } from "@/app/types/chat";
 export async function startGuestChatAction(
   carInput: Car,
   problem: string,
+  country: string,
 ): Promise<{ error: string | null; limitReached?: boolean }> {
   const car = CarSchema.safeParse(carInput);
   if (!car.success) return { error: car.error.issues[0].message };
@@ -25,7 +26,7 @@ export async function startGuestChatAction(
   const res = await apiFetch<{ token: string }>("/guest_chat", {
     method: "POST",
     auth: false,
-    body: { car: car.data, message: message.data },
+    body: { car: car.data, message: message.data, country: String(country) },
   });
 
   if (!res.ok || !res.data) {
