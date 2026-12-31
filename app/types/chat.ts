@@ -19,6 +19,10 @@ export type Diagnosis = {
     summary: string | null;
     steps: string[];
   };
+  // Where the prices are for. Missing in diagnoses from before 2027, which are
+  // in US dollars; country is null when the user didn't pick one.
+  country?: string | null;
+  currency?: string;
   costs: { repair: string; low: number; high: number; note: string | null }[];
   cost_note: string | null;
 };

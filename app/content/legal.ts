@@ -1,6 +1,6 @@
 // Legal texts for the public pages. Have them reviewed before launch, and
 // update LEGAL_UPDATED whenever the wording changes.
-export const LEGAL_UPDATED = "December 30, 2026";
+export const LEGAL_UPDATED = "December 31, 2026";
 
 const OWNER = "Luka Rakić, doing business as DashClue";
 const EMAIL = "[dashclue.contact@gmail.com](mailto:dashclue.contact@gmail.com)";
@@ -14,7 +14,7 @@ You must be at least 18 years old. You agree to use the Services only for lawful
 
 ## 2. What DashClue does
 
-DashClue uses artificial intelligence to suggest likely causes of car problems, how serious they may be, whether you could fix them yourself, and what repairs may cost. Answers are generated automatically from what you tell us and **may be wrong or incomplete**. This includes Shop Reports, which compare a quote you give us with typical prices. They are not a statement about any particular repair shop. Cost figures are rough estimates in US dollars and vary by region and repair shop.
+DashClue uses artificial intelligence to suggest likely causes of car problems, how serious they may be, whether you could fix them yourself, and what repairs may cost. Answers are generated automatically from what you tell us and **may be wrong or incomplete**. This includes Shop Reports, which compare a quote you give us with typical prices. They are not a statement about any particular repair shop. Cost figures are rough estimates, for the US unless you choose another country, and vary by region and repair shop.
 
 **DashClue is not a mechanic and does not inspect your vehicle.** It is not a substitute for a professional inspection or repair.
 
@@ -93,6 +93,7 @@ This Privacy Policy explains how ${OWNER} ("we", "us", "our") collects and uses 
 **You give us:**
 - Account details: email address and password (stored as a secure hash, never in plain text)
 - Profile: first name, last name and a generated avatar
+- Country, only if you choose one to get local repair prices
 - Vehicles: make, model, year, engine size and power
 - Diagnostics: the problems you describe, your answers and the AI's replies
 - Shop Reports: the repair quote you enter and the report written from it. A report is only visible to you unless you share its link.
@@ -124,7 +125,7 @@ We share data only with service providers who help us run DashClue, under contra
 
 | Provider | What they do | Data involved |
 | --- | --- | --- |
-| OpenAI | Generates diagnoses | Your car details, the messages in a diagnostic chat and a repair quote you enter |
+| OpenAI | Generates diagnoses | Your car details, the country you chose for prices, if any, the messages in a diagnostic chat and a repair quote you enter |
 | Paddle | Payments, invoices and tax (Merchant of Record) | Email, billing details, purchases |
 | Resend | Sends account emails | Email address |
 | Cloud hosting providers | Run our website, app and database | All data we store |
@@ -141,7 +142,7 @@ Some providers process data outside Serbia and the European Economic Area, inclu
 ## 5. How long we keep it
 
 - **Account, vehicles, diagnostics and Shop Reports:** until you delete them or close your account.
-- **Questions answered without an account:** your car details and answers are deleted after about 7 days, unless you sign up.
+- **Questions answered without an account:** your car details, answers and country, if you chose one, are deleted after about 7 days, unless you sign up.
 - **When you close your account:** your vehicles, diagnostics, Shop Reports, name and avatar are deleted immediately. We keep your email address and a closed-account record so billing records stay linked to an owner.
 - **Billing records:** as long as tax and accounting laws require; Paddle keeps its own records as Merchant of Record.
 - **Server logs:** up to 30 days.

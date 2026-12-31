@@ -1,6 +1,8 @@
 import DiagnosisCard, {
   DRIVE_SAFETY,
 } from "@/app/components/chat/DiagnosisCard";
+import { countryName } from "@/app/lib/countries";
+import { money, moneyRange } from "@/app/lib/money";
 import type { Diagnosis } from "@/app/types/chat";
 import type { ShopReportContent, Verdict } from "@/app/types/shop-report";
 
@@ -16,8 +18,6 @@ const FITS = {
   unsure: "Ask why it's needed",
   no: "Doesn't seem to fit the problem",
 };
-
-const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 const Block = ({
   title,
@@ -46,13 +46,15 @@ const Lines = ({ lines }: { lines: string[] }) => (
 const QuoteTotal = ({
   total,
   estimate,
+  currency,
 }: {
   total: number;
+  currency?: string;
   estimate: Diagnosis["costs"][number] | undefined;
 }) => (
   <div className="mt-6 border-t border-rule pt-4">
     <p className="text-xl font-bold tracking-tight tabular-nums @lg:text-2xl">
-      This quote comes to about {usd(total)}
+      This quote comes to about {money(total, currency)}
     </p>
     {estimate && (
       <p className="mt-2">
@@ -61,7 +63,7 @@ const QuoteTotal = ({
           : total < estimate.low
             ? "That's less than"
             : "That's within"}{" "}
-        the {usd(estimate.low)} – {usd(estimate.high)} your diagnosis estimated
+        the {moneyRange(estimate, currency)} your diagnosis estimated
         for the most likely repair ({estimate.repair}).
         {total > estimate.high &&
           " Ask the shop to explain each line that goes beyond that repair."}
@@ -79,6 +81,7 @@ const ShopReportView = ({
   content: ShopReportContent;
 }) => {
   const check = content.quote_check;
+  const country = countryName(diagnosis.country) ?? "the US";
   const safety = DRIVE_SAFETY[diagnosis.drive_safety];
 
   return (
@@ -112,7 +115,11 @@ const ShopReportView = ({
               {check.summary}
             </p>
             {check.total && (
-              <QuoteTotal total={check.total} estimate={diagnosis.costs[0]} />
+              <QuoteTotal
+                total={check.total}
+                estimate={diagnosis.costs[0]}
+                currency={diagnosis.currency}
+              />
             )}
             {check.items.length > 0 && (
               <ul className="mt-6 divide-y divide-rule border-t border-rule">
@@ -133,8 +140,7 @@ const ShopReportView = ({
                       {item.typical && (
                         <span className="tabular-nums">
                           <span className="hidden @2xl:inline">{" · "}</span>
-                          Typically {usd(item.typical.low)} –{" "}
-                          {usd(item.typical.high)}
+                          Typically {moneyRange(item.typical, diagnosis.currency)}
                         </span>
                       )}
                       <span>
@@ -195,8 +201,8 @@ const ShopReportView = ({
 
       <p className="text-base leading-normal text-ink-muted">
         Written by AI from the owner&apos;s description. DashClue has not
-        inspected the car, prices are rough US estimates that vary by region and
-        shop, and the report can be wrong. It does not replace a
+        inspected the car, prices are rough estimates for {country} that vary by
+        region and shop, and the report can be wrong. It does not replace a
         mechanic&apos;s inspection.
       </p>
     </div>

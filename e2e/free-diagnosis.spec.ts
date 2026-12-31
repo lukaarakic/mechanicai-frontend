@@ -2,11 +2,15 @@ import { createAccount, emailedLink, newEmail } from "./api";
 import { expect, test } from "./test";
 import {
   PROBLEM,
+  alert,
   answerQuestions,
+  button,
+  countryBox,
   expectDiagnosis,
   fillCar,
   logIn,
   onboard,
+  pickCountry,
   sendMessage,
   signUp,
   startFromHomepage,
@@ -44,6 +48,35 @@ test.describe("the free diagnosis, before signing up", () => {
     await logIn(page, email);
     await expect(page).toHaveURL(/\/chat\/[\w-]+$/);
     await expectDiagnosis(page);
+  });
+
+  test("gives prices for the country the visitor picked", async ({ page }) => {
+    const { email } = await createAccount();
+    await startFromHomepage(page, PROBLEM);
+    await fillCar(page);
+    await pickCountry(page, "Serbia");
+    await submitCar(page);
+    await answerQuestions(page);
+    await expect(page.getByRole("link", { name: "See my diagnosis" })).toBeVisible();
+
+    await page.goto("/login");
+    await logIn(page, email);
+    await expect(page).toHaveURL(/\/chat\/[\w-]+$/);
+    await expect(alert(page, /\(Serbia\)/)).toBeVisible();
+    await expect(alert(page, /120 – 250 RSD/)).toBeVisible();
+
+    // The account keeps it, and it can be changed or cleared from the garage.
+    await page.goto("/dashboard");
+    await expect(countryBox(page)).toHaveValue("RS");
+    await pickCountry(page, "Germany");
+    await expect(countryBox(page)).toBeEnabled();
+    await page.goto("/settings/account");
+    await expect(countryBox(page)).toHaveValue("DE");
+    await pickCountry(page, "Not set (US prices)");
+    await button(page, "Save preferences").click();
+    await expect(alert(page, "Preferences saved.")).toBeVisible();
+    await page.reload();
+    await expect(countryBox(page)).toHaveValue("");
   });
 
   test("keeps the conversation after a reload, and the text when the AI fails", async ({ page }) => {

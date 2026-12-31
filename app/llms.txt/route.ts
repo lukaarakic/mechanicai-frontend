@@ -20,7 +20,7 @@ export async function GET() {
   const body = [
     "# DashClue",
     "",
-    "> DashClue is a web app that helps drivers figure out what's wrong with their car before going to a mechanic. You describe the problem in plain words (a noise, a vibration, a warning light or an OBD2 code), answer up to 3 follow-up questions, and get the most likely causes for your exact car, how serious it is, whether it's safe to keep driving, whether it's a DIY job, and a repair cost range in US dollars.",
+    "> DashClue is a web app that helps drivers figure out what's wrong with their car before going to a mechanic. You describe the problem in plain words (a noise, a vibration, a warning light or an OBD2 code), answer up to 3 follow-up questions, and get the most likely causes for your exact car, how serious it is, whether it's safe to keep driving, whether it's a DIY job, and a repair cost range for your country (US prices by default).",
     "",
     `DashClue is not a repair shop and doesn't replace a mechanic; it helps drivers understand the problem and avoid overpaying. The free plan includes 3 diagnoses a month for one car, no card needed. A Shop Report costs ${REPORT_PRICE} once, for one problem: it checks a repair shop's quote and lists what to ask. Pro costs ${PRO_PRICE} a year for a Shop Report for every problem, up to ${PRO_MESSAGES_PER_MONTH} messages a month, several cars and diagnosis history. Contact: ${CONTACT_EMAIL}.`,
     "",

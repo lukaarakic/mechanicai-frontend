@@ -52,9 +52,12 @@ const AccountSettings = async () => {
 
       <Section
         title="Preferences"
-        description="Diagnoses show distances in this unit. Repair costs are in US dollars."
+        description="Used in new diagnoses. Set your country to get repair prices for where you live."
       >
-        <PreferencesForm distanceUnit={user.distance_unit} />
+        <PreferencesForm
+          distanceUnit={user.distance_unit}
+          country={user.country ?? ""}
+        />
       </Section>
 
       <Section title="Password" description="Change your account password.">

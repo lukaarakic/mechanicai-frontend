@@ -12,6 +12,7 @@ import { PRO_MESSAGES_PER_MONTH } from "../../lib/site";
 import HistoryList from "../../components/history/HistoryList";
 import LockedHistory from "../../components/history/LockedHistory";
 import { getChats, getLatestChat } from "../../lib/actions/chat/get-chats";
+import CountryPicker from "./CountryPicker";
 import ProblemForm from "./ProblemForm";
 
 export const metadata: Metadata = {
@@ -161,13 +162,19 @@ const Garage = async ({
       ) : (
         <ProblemForm carId={car.id} carName={car.model} />
       )}
-      {remaining !== null && remaining > 0 && (
-        <p className="page-wrap mt-2 text-sm text-ink-muted md:text-base">
-          <strong>
-            {remaining} free {remaining === 1 ? "diagnostic" : "diagnostics"}
-          </strong>{" "}
-          left this month.
-        </p>
+      {remaining !== 0 && (
+        <div className="page-wrap mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-ink-muted md:text-base">
+          <CountryPicker country={user.country ?? ""} />
+          {remaining !== null && (
+            <p>
+              <strong>
+                {remaining} free{" "}
+                {remaining === 1 ? "diagnostic" : "diagnostics"}
+              </strong>{" "}
+              left this month.
+            </p>
+          )}
+        </div>
       )}
 
       <section className="page-wrap grid gap-3 pt-6 pb-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2.7fr)] md:gap-8 md:pt-8">

@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore, useTransition } from "react";
 import { ArrowRight } from "lucide-react";
 import CarForm from "@/app/components/onboarding/CarForm";
 import Button, { ButtonLink } from "@/app/components/ui/Button";
+import CountrySelect from "@/app/components/ui/CountrySelect";
 import FormMessage from "@/app/components/ui/FormMessage";
 import { Textarea } from "@/app/components/ui/Textarea";
 import { startGuestChatAction } from "@/app/lib/actions/guest-chat";
@@ -35,6 +36,7 @@ const StartForm = ({ from }: { from?: string }) => {
   const pendingProblem = usePendingProblem();
   const [typed, setTyped] = useState<string | null>(null);
   const problem = typed ?? pendingProblem ?? "";
+  const [country, setCountry] = useState("");
   const [carErrors, setCarErrors] = useState<OnboardingErrorState>({});
   const [error, setError] = useState<string | null>(null);
   const [limitReached, setLimitReached] = useState(false);
@@ -61,7 +63,11 @@ const StartForm = ({ from }: { from?: string }) => {
     // Kept until the diagnosis is in an account, in case that doesn't work out.
     savePendingProblem(message.data);
     startTransition(async () => {
-      const result = await startGuestChatAction(data.car, message.data);
+      const result = await startGuestChatAction(
+        data.car,
+        message.data,
+        country,
+      );
       if (result.error) {
         setError(result.error);
         setLimitReached(result.limitReached ?? false);
@@ -107,6 +113,21 @@ const StartForm = ({ from }: { from?: string }) => {
           setData={setData}
           errors={carErrors}
         />
+
+        <div>
+          <label
+            htmlFor="country"
+            className="mb-2 block text-base leading-tight font-bold"
+          >
+            Country for repair prices (optional)
+          </label>
+          <CountrySelect
+            id="country"
+            autoComplete="country"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+          />
+        </div>
 
         <FormMessage error={error} className="mt-0" />
 
